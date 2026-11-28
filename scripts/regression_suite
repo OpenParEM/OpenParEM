@@ -1,0 +1,117 @@
+#!/bin/sh
+
+# start time
+start_time="$(date -u +%s)"
+
+#----------------------------------------------------
+# check that the script is being run from scripts
+#----------------------------------------------------
+
+if [ ! -f "regression_suite" ]; then
+   echo "ERROR: regression_suite must be run from the scripts directory"
+   exit 1
+fi
+
+#--------------------------------------------------------------------------
+# input processing
+#--------------------------------------------------------------------------
+
+# check for arguments
+if [ $# -gt 0 ]
+then
+   echo "ERROR: command line arguments provided"
+   exit 1
+fi
+
+#--------------------------------------------------------------------------
+# remove lock files
+#--------------------------------------------------------------------------
+
+cd ../regression
+find . -name ".*.lock" -exec rm {} \;
+
+#----------------------------------------------------
+# individual suites
+#----------------------------------------------------
+
+# builder ###########################################
+
+cd builder
+
+echo "#--------------------------------------------" > ../regression.log
+echo "# builder" >> ../regression.log
+echo "#--------------------------------------------" >> ../regression.log
+regression >> ../regression.log 2>&1
+
+echo "#--------------------------------------------" > ../regression_results.csv
+echo "# builder" >> ../regression_results.csv
+echo "#--------------------------------------------" >> ../regression_results.csv
+cat regression_results.csv >> ../regression_results.csv
+
+# OpenParEM2D #######################################
+
+cd ../OpenParEM2D
+
+echo "" >> ../regression.log
+echo "#--------------------------------------------" >> ../regression.log
+echo "# OpenParEM2D" >> ../regression.log
+echo "#--------------------------------------------" >> ../regression.log
+regression >> ../regression.log 2>&1
+
+echo "" >> ../regression_results.csv
+echo "#--------------------------------------------" >> ../regression_results.csv
+echo "# OpenParEM2D" >> ../regression_results.csv
+echo "#--------------------------------------------" >> ../regression_results.csv
+cat regression_results.csv >> ../regression_results.csv
+
+# OpenParEM3D #######################################
+
+cd ../OpenParEM3D
+
+echo "" >> ../regression.log
+echo "#--------------------------------------------" >> ../regression.log
+echo "# OpenParEM3D" >> ../regression.log
+echo "#--------------------------------------------" >> ../regression.log
+regression >> ../regression.log 2>&1
+
+echo "" >> ../regression_results.csv
+echo "#--------------------------------------------" >> ../regression_results.csv
+echo "# OpenParEM3D" >> ../regression_results.csv
+echo "#--------------------------------------------" >> ../regression_results.csv
+cat regression_results.csv >> ../regression_results.csv
+
+# OpenParEMg ########################################
+
+cd ../OpenParEMg
+echo "" >> ../regression.log
+echo "#--------------------------------------------" >> ../regression.log
+echo "# OpenParEMg regression" >> ../regression.log
+echo "#--------------------------------------------" >> ../regression.log
+OpenParEMg regression.opm >> ../regression.log 2>&1
+
+echo "" >> ../regression.log
+echo "#--------------------------------------------" >> ../regression.log
+echo "# OpenParEMg drawing stress test" >> ../regression.log
+echo "#--------------------------------------------" >> ../regression.log
+OpenParEMg stress_test.opm >> ../regression.log 2>&1
+
+cd ../OpenParEM3D/WR90/straight/macro_build
+echo "" >> ../regression.log
+echo "#--------------------------------------------" >> ../regression.log
+echo "# OpenParEMg macro build stress test" >> ../regression.log
+echo "#--------------------------------------------" >> ../regression.log
+OpenParEMg straight.opm >> ../../../../regression.log 2>&1
+
+#----------------------------------------------------
+# finish up with elapsed time
+#----------------------------------------------------
+
+cd ../../../../
+echo "" >> ../regression.log
+echo "#--------------------------------------------" >> regression.log
+end_time="$(date -u +%s)"
+elapsed=$(( end_time - start_time ))
+echo "Regression elapsed time (s): "$elapsed >> regression.log
+
+
+
