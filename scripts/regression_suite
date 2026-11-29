@@ -96,10 +96,10 @@ echo "#--------------------------------------------" >> ../regression.log
 OpenParEMg stress_test.opm >> ../regression.log 2>&1
 
 cd ../OpenParEM3D/WR90/straight/macro_build
-echo "" >> ../regression.log
-echo "#--------------------------------------------" >> ../regression.log
-echo "# OpenParEMg macro build stress test" >> ../regression.log
-echo "#--------------------------------------------" >> ../regression.log
+echo "" >> ../../../../regression.log
+echo "#--------------------------------------------" >> ../../../../regression.log
+echo "# OpenParEMg macro build stress test" >> ../../../../regression.log
+echo "#--------------------------------------------" >> ../../../../regression.log
 OpenParEMg straight.opm >> ../../../../regression.log 2>&1
 
 #----------------------------------------------------
