@@ -331,3 +331,4 @@ For i = 1 To 1000 Step 1
    forceCloseProject
 EndFor
 
+exit
