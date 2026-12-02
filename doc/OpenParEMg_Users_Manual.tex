@@ -25,7 +25,7 @@
    \vskip1cm
    {\Large Version 1.0} \\
    \vskip1cm
-   {\Large October 2026} \\
+   {\Large December 2026} \\
    \vskip1cm
    {\Large Brian Young} \\
 
@@ -52,6 +52,14 @@ OpenParEMg continues the design philosophy of relatively simple text-based input
 \section{Installation and Execution}
 
 Installation and execution instructions are provided in a separate document called \newline"Installation\_Execution.pdf".  The document is available at \texttt{https://openparem.org} and at \newline\texttt{https://github.com/OpenParEM/OpenParEMCommon} in the \texttt{doc} directory.
+
+\subsection{GUI Speed}
+
+At least for smaller drawings, the user experience should be that the response of the GUI is quick and snappy.  The speed of drawing rendering determines how quickly the GUI responds to the user's inputs, and rendering time is determined by the computer's GPU.  If the response time does not meet user expectations, an upgrade to the GPU installed on the computer is the method for addressing the issue.
+
+\subsection{Windows WSL2}
+
+When running under Windows WSL2, drawing operations are converted by Windows from Linux calls to Windows calls, and that takes time.  On any given computer, the GUI is noticeably slower when running under Windows WSL2 vs. running under Linux.  A faster GPU should help, and another solution is to run under Linux in a dual-boot configuration.
 
 \section{Configuration File}
 
@@ -998,6 +1006,9 @@ closeProject
 
 # Close project without saving 
 forceCloseProject
+
+# Exit OpenParEMg
+exit
 
 # Set the drawing plane with the origin at (x0,y0,z0), the u-direction (ux,uy,uz),
 # and the normal (nx,ny,nz)
