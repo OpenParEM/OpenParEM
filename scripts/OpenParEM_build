@@ -3313,22 +3313,22 @@ if [ "$create_binary_distribution" = "1" ]; then
    echo "Creating tar file ..."
    tar -czf build.tar.gz -T dependencies.txt scripts share lib plugins etc var regression tutorials doc/*.pdf
 
-   if [ -d "OpenParEM-2.2.1" ]; then
-      rm -Rf OpenParEM-2.2.1
+   if [ -d "OpenParEM-2.2.2" ]; then
+      rm -Rf OpenParEM-2.2.2
    fi
-   mkdir OpenParEM-2.2.1
-   mv build.tar.gz OpenParEM-2.2.1
-   cd OpenParEM-2.2.1
+   mkdir OpenParEM-2.2.2
+   mv build.tar.gz OpenParEM-2.2.2
+   cd OpenParEM-2.2.2
    tar -xf build.tar.gz
    rm -f build.tar.gz
    cd ..
-   tar -czf OpenParEM-2.2.1-bin.tar.gz OpenParEM-2.2.1
-   rm -Rf OpenParEM-2.2.1
+   tar -czf OpenParEM-2.2.2-bin.tar.gz OpenParEM-2.2.2
+   rm -Rf OpenParEM-2.2.2
 
    rm -f dependencies.txt
    echo ""
 
-   echo "Done. Created ../OpenParEM-2.2.1-bin.tar.gz"
+   echo "Done. Created ../OpenParEM-2.2.2-bin.tar.gz"
    echo ""
 fi
 
