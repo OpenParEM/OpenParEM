@@ -96,7 +96,7 @@
          \item Renamed the build directory for OpenParEMg from build2 to build.
       \end{itemize}
 
-   \item version 2.2.2 [12-3-2026]
+   \item version 2.2.2 [12-6-2026]
       \begin{itemize}[nosep]
          \item Fixed the form for setting option to force reciprocity.
          \item Changed the default pixel radius for selection from 3 to 30 to make point selection easier. Removed obsolete hard-coded setting of the pixel radius.
@@ -104,7 +104,9 @@
          \item Fedora 44 is now supported when compiling from source.  Latest update of Fedora 44 through at least November 2026 is required.
          \item Streamlined compiling by removing unused modules from Qt and most unused modules from OCCTs, resulting in about a 25\% faster compile time.
          \item Added command line processing to pass a project or macro name and optionally a log file name.
-         \item Added a new developer script to run all regression and stress tests from one script, called regression\_suite.  
+         \item Added a new developer script to run all regression and stress tests from one script, called regression\_suite.
+         \item Fixed handling user option to avoid compiling cmake and/or tkl/tk in the build script.
+         \item Also in the build script, fixed a version notation error for scotch and the jobs count for OpenParEMg compile.
          \item Updated manuals.
       \end{itemize}
 

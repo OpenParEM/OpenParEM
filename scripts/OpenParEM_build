@@ -21,14 +21,6 @@ if [ $? -ne 0 ]; then
    missing_requirement=1
 fi
 
-if [ "$with_cmake" = "0" ]; then
-which cmake > /dev/null 2>&1
-   if [ $? -ne 0 ]; then
-      echo "ERROR: \"cmake\" must be installed on the system to compile OpenParEM"
-      missing_requirement=1
-   fi
-fi
-
 which g++ > /dev/null 2>&1
 if [ $? -ne 0 ]; then
    echo "ERROR: \"g++\" must be installed on the system to compile OpenParEM"
@@ -72,27 +64,12 @@ if [ "$has_python3p10" = "1" ]; then
    fi
 fi
 
-if [ "$with_tk" = "0" ]; then
-   which tclsh > /dev/null 2>&1
-   if [ $? -ne 0 ]; then
-      echo "ERROR: \"tclsh\" must be installed on the system to compile OpenParEM"
-      missing_requirement=1
-   fi
-
-   which wish > /dev/null 2>&1
-   if [ $? -ne 0 ]; then
-      echo "ERROR: \"wish\" must be installed on the system to compile OpenParEM"
-      missing_requirement=1
-   fi
-fi
-
 which pkg-config > /dev/null 2>&1
 if [ $? -ne 0 ]; then
    echo "ERROR: \"pkg-config\" must be installed on the system to compile OpenParEM"
    missing_requirement=1
 fi
 
-   
 which autoconf > /dev/null 2>&1
 if [ $? -ne 0 ]; then
    echo "ERROR: \"autoconf\" must be installed on the system to compile OpenParEM"
@@ -421,7 +398,7 @@ fblaslapack="https://bitbucket.org/petsc/pkg-fblaslapack/get/v3.4.2-p3.tar.gz"
 metis="https://bitbucket.org/petsc/pkg-metis/get/v5.1.0-p12.tar.gz"
 mumps="https://web.cels.anl.gov/projects/petsc/download/externalpackages/MUMPS_5.9.1.tar.gz"
 scalapack="https://github.com/Reference-ScaLAPACK/scalapack/archive/v2.2.3.tar.gz"
-scotch="https://gitlab.inria.fr/scotch/scotch/-/archive/v7.0.6/scotch-v7.0.13.tar.gz"
+scotch="https://gitlab.inria.fr/scotch/scotch/-/archive/v7.0.13/scotch-v7.0.13.tar.gz"
 cmake="https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6.tar.gz"
 
 # Compile HYPRE separately because PETSc would compile it for complex, which
@@ -838,6 +815,39 @@ for arg in "$@"; do
       fi
    fi
 done
+
+echo "#----------------------------------------------------"
+echo "# check for additional build tools"
+echo "#----------------------------------------------------"
+
+missing_requirement=0
+
+if [ "$with_cmake" = "0" ]; then
+which cmake > /dev/null 2>&1
+   if [ $? -ne 0 ]; then
+      echo "ERROR: \"cmake\" must be installed on the system to compile OpenParEM"
+      missing_requirement=1
+   fi
+fi
+
+if [ "$with_tk" = "0" ]; then
+   which tclsh > /dev/null 2>&1
+   if [ $? -ne 0 ]; then
+      echo "ERROR: \"tclsh\" must be installed on the system to compile OpenParEM"
+      missing_requirement=1
+   fi
+
+   which wish > /dev/null 2>&1
+   if [ $? -ne 0 ]; then
+      echo "ERROR: \"wish\" must be installed on the system to compile OpenParEM"
+      missing_requirement=1
+   fi
+fi
+
+if [ "$missing_requirement" = "1" ]; then
+   exit 1
+fi
+
 
 #----------------------------------------------------
 # print help
@@ -2935,7 +2945,7 @@ if [ "$with_qt" = "1" ]; then
    cmake .. \
     -DCMAKE_INSTALL_PREFIX="$install_path" \
     -DCMAKE_INSTALL_LIBDIR=lib \
-    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_BUILD_TYPE=Release
    
    cmake --build . -j "$jobs"
    cmake --install .
@@ -3233,7 +3243,7 @@ if [ "$with_OpenParEMg" = "1" ]; then
          -DMPI_IMPLEMENTATION="${MPI_IMPL}" \
          || exit 1
 
-   cmake --build "$APP_BUILD" --verbose -j"$NPROC" || exit 1
+   cmake --build "$APP_BUILD" --verbose -j"$jobs" || exit 1
 
    cmake --install "$APP_BUILD" || exit 1
 
