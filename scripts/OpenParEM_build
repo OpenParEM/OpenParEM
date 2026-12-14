@@ -1,5 +1,8 @@
 #!/bin/sh
 
+WINDOWS=1
+
+
 # unset some variables that would interfere with this build
 unset PETSC_DIR
 unset PETSC_ARCH
@@ -104,6 +107,57 @@ which shasum > /dev/null 2>&1
 if [ $? -ne 0 ]; then
    echo "ERROR: \"shasum\" must be installed on the system to compile OpenParEM"
    missing_requirement=1
+fi
+
+
+if [ "$WINDOWS" = "1" ]; then
+
+   which makeinfo > /dev/null 2>&1
+   if [ $? -ne 0 ]; then
+      echo "ERROR: \"texinfo\" must be installed on the system to compile OpenParEM"
+      missing_requirement=1
+   fi
+
+   which ninja > /dev/null 2>&1
+   if [ $? -ne 0 ]; then
+      echo "ERROR: \"ninja\" must be installed on the system to compile OpenParEM"
+      missing_requirement=1
+   fi
+
+   which meson > /dev/null 2>&1
+   if [ $? -ne 0 ]; then
+      echo "ERROR: \"meson\" must be installed on the system to compile OpenParEM"
+      missing_requirement=1
+   fi
+
+   which flex > /dev/null 2>&1
+   if [ $? -ne 0 ]; then
+      echo "ERROR: \"flex\" must be installed on the system to compile OpenParEM"
+      missing_requirement=1
+   fi
+
+   which cmake > /dev/null 2>&1
+   if [ $? -ne 0 ]; then
+      echo "ERROR: \"cmake\" must be installed on the system to compile OpenParEM"
+      missing_requirement=1
+   fi
+
+   if [ ! -f "/usr/bin/cmake.exe" ]; then
+      echo "ERROR: The MSYS2 cmake must be installed on the system to compile OpenParEM"
+      missing_requirement=1
+   fi
+
+   if [ ! -f "/usr/bin/python.exe" ]; then
+      echo "ERROR: The MSYS2 POSIX version of Python must be installed on the system to compile OpenParEM"
+      missing_requirement=1
+   fi
+
+   which bison > /dev/null 2>&1
+   if [ $? -ne 0 ]; then
+      echo "ERROR: \"bison\" must be installed on the system to compile OpenParEM"
+      missing_requirement=1
+   fi
+
 fi
 
 if [ "$missing_requirement" = "1" ]; then
@@ -947,6 +1001,27 @@ export PKG_CONFIG_PATH=
 export CMAKE_PREFIX_PATH="$install_path"
 export CPPFLAGS="-I$install_path/include":$CPPFLAGS
 
+if [ "$WINDOWS" = "1" ]; then
+   export PATH=$PATH:"/c/Program Files/Microsoft MPI/Bin"
+
+   cd ..
+   if [ ! -d "bin" ]; then
+      mkdir bin
+   fi 
+
+   cd bin
+
+   # wrapper for the Windows mpiexec due to the space in the path
+   rm -f mpiexec
+   cat << 'EOF' > mpiexec
+#!/bin/sh
+exec "/c/Program Files/Microsoft MPI/Bin/mpiexec.exe" "$@"
+EOF
+chmod ugo+x mpiexec
+
+   cd ../scripts
+fi
+
 
 echo "#------------------------------------------------------------------------------------"
 echo "# OpenParEM_build: setup"
@@ -974,6 +1049,13 @@ if [ "$with_mpich" = "1" ]; then
    with_libevent=0
    with_pmix=0
    with_prrte=0
+fi
+
+# override for WINDOWS
+if [ "$WINDOWS" = "1" ]; then
+   with_meson=0
+   with_flex=0
+   with_cmake=0
 fi
 
 # show the setup
@@ -1625,7 +1707,11 @@ if [ "$with_meson" = "1" ]; then
 
    unpack_and_enter $ninja
 
-   ./configure.py --bootstrap
+   if [ "$WINDOWS" = "1" ]; then
+      python3 configure.py --bootstrap --platform=mingw
+   else
+      ./configure.py --bootstrap
+   fi
    if [ $? -ne 0 ]; then
       echo "OpenParEM_ERROR: ninja failed to build"
       exit 1
@@ -1698,10 +1784,19 @@ if [ "$with_tcl" = "1" ]; then
    cd external_packages
 
    unpack_and_enter "$tcl"
- 
-   cd unix
 
-   ./configure --prefix="$install_path" --libdir="$install_path/lib"
+
+   if [ "$WINDOWS" = "1" ]; then
+      cd win
+   else
+      cd unix
+   fi
+
+   if [ "$WINDOWS" = "1" ]; then
+      ./configure --prefix="$install_path" --libdir="$install_path/lib" --enable-64bit
+   else
+      ./configure --prefix="$install_path" --libdir="$install_path/lib"
+   fi
    if [ $? -ne 0 ]; then
       echo "OpenParEM_ERROR: tcl failed to configure"
       exit 1
@@ -1739,7 +1834,7 @@ if [ "$with_tcl" = "1" ]; then
       rm tclsh
    fi
 
-   tclsh=`ls tcl*`
+   tclsh=`ls tclsh*`
    if [ ! -f "$tclsh" ]; then
       echo "OpenParEM_ERROR: tcl failed to find tclsh"
       exit 1
@@ -1752,6 +1847,7 @@ if [ "$with_tcl" = "1" ]; then
    fi
 
    cd $current_dir
+
 fi
 
 # tk
@@ -1765,6 +1861,11 @@ if [ "$with_tk" = "1" ]; then
 
    unpack_and_enter $xorgproto
    package_name=xorgproto
+
+   if [ "$WINDOWS" = "1" ]; then
+      sed -i "/if cc.has_member('fd_set', 'fds_bits'/i\\if host_machine.system() == 'windows'\\n    fds_bits = 'fds_bits'\\nelse" include/X11/meson.build
+      sed -i "/error('Your fd_set is too weird.')/a\\endif" include/X11/meson.build
+   fi
 
    meson setup build --prefix="$install_path" --libdir="$install_path/lib"
    if [ $? -ne 0 ]; then
@@ -1859,6 +1960,50 @@ if [ "$with_tk" = "1" ]; then
    unpack_and_enter $libxcb
    package_name=libxcb
 
+if [ "$WINDOWS" = "1" ]; then
+    mkdir -p "$install_path/lib/pkgconfig"
+
+    cat > "$install_path/lib/pkgconfig/pthread-stubs.pc" <<'EOF'
+prefix=/ucrt64
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: pthread-stubs
+Description: pthread compatibility provided by MinGW-w64 WinPthreads
+Version: 0.4
+Libs: -L${libdir} -lwinpthread
+Cflags:
+EOF
+
+    export PKG_CONFIG_PATH="$install_path/lib/pkgconfig:$PKG_CONFIG_PATH"
+fi
+
+
+if [ "$WINDOWS" = "1" ]; then
+    python - <<'PY'
+from pathlib import Path
+
+p = Path("src/xcb_util.c")
+s = p.read_text()
+
+old = """    setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &on, sizeof(on));
+    setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, &on, sizeof(on));"""
+
+new = """#ifdef _WIN32
+    setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, (const char *)&on, (int)sizeof(on));
+    setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, (const char *)&on, (int)sizeof(on));
+#else
+    setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &on, sizeof(on));
+    setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, &on, sizeof(on));
+#endif"""
+
+if old not in s:
+    raise SystemExit("Could not find expected setsockopt statements in src/xcb_util.c")
+
+p.write_text(s.replace(old, new, 1))
+PY
+fi
+
    ./configure --prefix="$install_path" --libdir="$install_path/lib"
    if [ $? -ne 0 ]; then
       echo "OpenParEM_ERROR: $package_name failed to configure"
@@ -1921,6 +2066,124 @@ if [ "$with_tk" = "1" ]; then
    unpack_and_enter $libX11
    package_name=libX11
 
+
+
+
+
+if [ "$WINDOWS" = "1" ]; then
+    python - <<'PY'
+from pathlib import Path
+
+p = Path("modules/im/ximcp/imDefIc.c")
+s = p.read_text()
+
+old = "*input_style = (XIMStyle)p->value;"
+new = "*input_style = (XIMStyle)(uintptr_t)p->value;"
+
+if old not in s:
+    raise SystemExit("Could not find expected XIMStyle cast")
+
+if "#include <stdint.h>" not in s:
+    s = s.replace(
+        "#include <stdio.h>",
+        "#include <stdio.h>\n#include <stdint.h>",
+        1
+    )
+
+p.write_text(s.replace(old, new, 1))
+PY
+fi
+
+
+
+
+if [ "$WINDOWS" = "1" ]; then
+    python - <<'PY'
+from pathlib import Path
+
+p = Path("modules/im/ximcp/imDefIc.c")
+s = p.read_text()
+
+if "#include <stdint.h>" not in s:
+    s = s.replace(
+        "#include <",
+        "#include <stdint.h>\n#include <",
+        1
+    )
+    p.write_text(s)
+PY
+fi
+
+
+
+
+
+if [ "$WINDOWS" = "1" ]; then
+    python - <<'PY'
+from pathlib import Path
+import re
+
+files = [
+    "modules/im/ximcp/imRmAttr.c",
+    "modules/im/ximcp/imRm.c",
+    "src/xlibi18n/IMWrap.c",
+    "src/xlibi18n/XDefaultIMIF.c",
+]
+
+pattern = re.compile(
+    r'\((long|Window|Atom|XIMStyle|XIMResetState|XIMHotKeyState|Colormap|Pixmap|Cursor|XIMPreeditState|unsigned long)\)\s*'
+    r'([A-Za-z_][A-Za-z0-9_]*(?:->[A-Za-z_][A-Za-z0-9_]*)*)'
+)
+
+for filename in files:
+    p = Path(filename)
+
+    if not p.exists():
+        raise SystemExit(f"File not found: {filename}")
+
+    s = p.read_text()
+    s, count = pattern.subn(r'(\1)(uintptr_t)\2', s)
+
+    if count:
+        if "#include <stdint.h>" not in s:
+            s = '#include <stdint.h>\n' + s
+        p.write_text(s)
+
+    print(f"{filename}: {count} cast(s) patched")
+PY
+fi
+
+
+
+
+
+
+
+if [ "$WINDOWS" = "1" ]; then
+    python - <<'PY'
+from pathlib import Path
+
+p = Path("modules/im/ximcp/imDefIm.c")
+s = p.read_text()
+
+old = """    if (!(buf = Xcalloc(XIM_HEADER_SIZE + len, 1)))
+        goto free_detail_ptr;"""
+
+new = """    if (len < 0)
+        goto free_detail_ptr;
+
+    if (!(buf = Xcalloc((size_t)(XIM_HEADER_SIZE + len), 1)))
+        goto free_detail_ptr;"""
+
+if old not in s:
+    raise SystemExit("Could not find expected Xcalloc allocation")
+
+p.write_text(s.replace(old, new, 1))
+PY
+fi
+
+
+
    ./configure --prefix="$install_path" --libdir="$install_path/lib"
 
    if [ $? -ne 0 ]; then
@@ -1952,9 +2215,17 @@ if [ "$with_tk" = "1" ]; then
 
    unpack_and_enter "$tk"
 
-   cd unix
+   if [ "$WINDOWS" = "1" ]; then
+      cd win
+   else
+      cd unix
+   fi
 
-   CPPFLAGS="-I$install_path/include" ./configure --prefix="$install_path" --libdir="$install_path/lib" --with-tcl=$install_path/lib
+   if [ "$WINDOWS" = "1" ]; then
+      CPPFLAGS="-I$install_path/include" ./configure --prefix="$install_path" --libdir="$install_path/lib" --with-tcl=$install_path/lib --enable-64bit
+   else
+      CPPFLAGS="-I$install_path/include" ./configure --prefix="$install_path" --libdir="$install_path/lib" --with-tcl=$install_path/lib
+   fi
    if [ $? -ne 0 ]; then 
       echo "OpenParEM_ERROR: tk failed to configure"
       exit 1  
@@ -2338,21 +2609,69 @@ if [ "$with_hypre" = "1" ]; then
 
    unpack_and_enter "$hypre"
 
-   cd src
 
-   ./configure --prefix="$install_path" --enable-shared="$enable_shared" --libdir="$install_path/lib"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: hypre failed to configure"
-      exit 1
+   if [ "$WINDOWS" = "1" ]; then
+
+      rm -rf build
+      mkdir build
+      cd build || exit 1
+
+      export PATH="/c/Program Files/Microsoft MPI/Bin:$PATH"
+
+      MSYS2_ARG_CONV_EXCL="-DCMAKE_INSTALL_PREFIX=" \
+      cmake -G Ninja ../src \
+         -DCMAKE_C_FLAGS="-Dffs=__builtin_ffs -Dffsl=__builtin_ffsl -Dffsll=__builtin_ffsll" \
+         -DCMAKE_INSTALL_PREFIX="$install_path" \
+         -DCMAKE_BUILD_TYPE=Release \
+         -DCMAKE_C_COMPILER=gcc \
+         -DCMAKE_CXX_COMPILER=g++ \
+         -DMPI_C_COMPILER=mpicc \
+         -DMPI_CXX_COMPILER=mpicxx \
+         -DHYPRE_ENABLE_MPI=ON \
+         -DHYPRE_ENABLE_OPENMP=OFF \
+         -DBUILD_SHARED_LIBS=ON \
+         -DHYPRE_ENABLE_HYPRE_BLAS=ON \
+         -DHYPRE_ENABLE_HYPRE_LAPACK=ON
+
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: hypre failed to configure"
+         exit 1
+      fi
+
+      ninja -j "$jobs"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: hypre failed to build"
+         exit 1
+      fi
+
+      ninja install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: hypre failed to install"
+         exit 1
+      fi
+
+      cd ..
+   else 
+
+      cd src
+
+      ./configure --prefix="$install_path" --enable-shared="$enable_shared" --libdir="$install_path/lib"
+
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: hypre failed to configure"
+         exit 1
+      fi
+
+      make -j "$jobs" install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: hypre failed to make and install"
+         exit 1
+      fi
+
+      cd ..
    fi
 
-   make -j "$jobs" install
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: hypre failed to make and install"
-      exit 1
-   fi
-
-   cd ../..
+   cd ..
    remove_base_directory
    cd ..
 fi
@@ -2399,6 +2718,7 @@ if [ "$with_petsc" = "1" ]; then
    echo "# OpenParEM_build: petsc"
    echo "#------------------------------------------------------------------------------------"
 
+
    cd external_packages
 
    unpack_and_enter "$petsc"
@@ -2413,11 +2733,27 @@ if [ "$with_petsc" = "1" ]; then
 
    export CMAKE_POLICY_VERSION_MINIMUM=3.5
 
-   ./configure --prefix="$install_path" --libdir="$install_path/lib" PETSC_ARCH=linux_complex --with-clean --with-shared-libraries="$enable_shared" --with-debugging=0 --with-single-library=0 --with-scalar-type=complex --with-precision=double --with-64-bit-indices --download-cmake=no --download-zlib=no --download-openmpi=no --download-bison=no --download-hypre=no --download-metis="$metis" --download-slepc=yes --download-mfem=no --download-mumps="$mumps" --download-scalapack="$scalapack" --download-ptscotch="$scotch" --download-fblaslapack="$fblaslapack" --with-fortran-bindings=1 --COPTFLAGS="-O3 -std=gnu89 -fcommon -D_DEFAULT_SOURCE" --CXXOPTFLAGS="-O3 -std=c++11" --FOPTFLAGS="-O3 -fallow-argument-mismatch"
+#xxx
+   if [ "$WINDOWS" = "1" ]; then
+
+      # comment out some lines the cause problems
+      sed -i 's/^[[:space:]]*!GCC\$ ATTRIBUTES DLLIMPORT/! !GCC$ ATTRIBUTES DLLIMPORT/ig' /ucrt64/include/mpif.h /ucrt64/include/mpi.F90
+
+
+#      /usr/bin/python ./configure --prefix="$install_path" --libdir="$install_path/lib" PETSC_ARCH=linux_complex --with-cmake=1 --with-cmake-exec=/ucrt64/bin/cmake --with-clean --with-rpath=0 --with-shared-libraries=0 --with-debugging=0 --with-single-library=0 --with-scalar-type=complex --with-precision=double --with-64-bit-indices --download-cmake=no --download-zlib=no --download-openmpi=no --download-bison=no --download-hypre=no --download-metis="$metis" --download-slepc=yes --download-mfem=no --download-mumps="$mumps" --download-scalapack="$scalapack" --download-scalapack-cmake-arguments="-DLAPACK_LIBRARIES=$install_path/lib/libflapack.a -DBLAS_LIBRARIES=$install_path/lib/libfblas.a" --download-ptscotch="$scotch" --download-fblaslapack="$fblaslapack" --with-fortran-bindings=1 --COPTFLAGS="-O3 -fcommon -D_DEFAULT_SOURCE" --CXXOPTFLAGS="-O3 -std=c++11" --FOPTFLAGS="-O3 -fallow-argument-mismatch"
+   /usr/bin/python ./configure --prefix="$install_path" --libdir="$install_path/lib" PETSC_ARCH=linux_complex --with-cmake=1 --with-cmake-exec=/ucrt64/bin/cmake --with-clean --with-rpath=0 --with-shared-libraries=0 --with-debugging=0 --with-single-library=0 --with-scalar-type=complex --with-precision=double --with-64-bit-indices --download-cmake=no --download-zlib=no --download-openmpi=no --download-bison=no --download-hypre=no --download-metis="$metis" --download-metis-cmake-arguments="-DSHARED=OFF" --download-slepc=yes --download-mfem=no --download-mumps="$mumps" --download-scalapack="$scalapack" --download-scalapack-cmake-arguments="-DLAPACK_LIBRARIES=$install_path/lib/libflapack.a -DBLAS_LIBRARIES=$install_path/lib/libfblas.a" --download-ptscotch="$scotch" --download-fblaslapack="$fblaslapack" --with-fortran-bindings=1 --COPTFLAGS="-O3 -fcommon -D_DEFAULT_SOURCE" --CXXOPTFLAGS="-O3 -std=c++11" --FOPTFLAGS="-O3 -fallow-argument-mismatch"
+   else
+      ./configure --prefix="$install_path" --libdir="$install_path/lib" PETSC_ARCH=linux_complex --with-clean --with-shared-libraries="$enable_shared" --with-debugging=0 --with-single-library=0 --with-scalar-type=complex --with-precision=double --with-64-bit-indices --download-cmake=no --download-zlib=no --download-openmpi=no --download-bison=no --download-hypre=no --download-metis="$metis" --download-slepc=yes --download-mfem=no --download-mumps="$mumps" --download-scalapack="$scalapack" --download-ptscotch="$scotch" --download-fblaslapack="$fblaslapack" --with-fortran-bindings=1 --COPTFLAGS="-O3 -std=gnu89 -fcommon -D_DEFAULT_SOURCE" --CXXOPTFLAGS="-O3 -std=c++11" --FOPTFLAGS="-O3 -fallow-argument-mismatch"
+   fi
 
    if [ $? -ne 0 ]; then
       echo "OpenParEM_ERROR: petsc failed to configure"
       exit 1
+   fi
+
+   # force use of the mpiexec wrapper
+   if [ "$WINDOWS" = "1" ]; then
+      sed -i 's|^MPIEXEC = .*|MPIEXEC = /home/briany/OpenParEM/bin/mpiexec|' linux_complex/lib/petsc/conf/petscvariables
    fi
 
    make -j "$jobs" PETSC_DIR="$PWD" PETSC_ARCH=linux_complex all
