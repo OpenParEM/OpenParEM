@@ -999,7 +999,7 @@ export PKG_CONFIG_LIBDIR="$install_path/lib/pkgconfig:$install_path/share/pkgcon
 export PATH="$install_path/bin:$PATH"
 export PKG_CONFIG_PATH=
 export CMAKE_PREFIX_PATH="$install_path"
-export CPPFLAGS="-I$install_path/include":$CPPFLAGS
+export CPPFLAGS="-I$install_path/include${CPPFLAGS:+ $CPPFLAGS}"
 
 if [ "$WINDOWS" = "1" ]; then
    export PATH=$PATH:"/c/Program Files/Microsoft MPI/Bin"
@@ -1018,6 +1018,8 @@ if [ "$WINDOWS" = "1" ]; then
 exec "/c/Program Files/Microsoft MPI/Bin/mpiexec.exe" "$@"
 EOF
 chmod ugo+x mpiexec
+
+   ln -s mpiexec mpirun
 
    cd ../scripts
 fi
@@ -2616,12 +2618,10 @@ if [ "$with_hypre" = "1" ]; then
       mkdir build
       cd build || exit 1
 
-      export PATH="/c/Program Files/Microsoft MPI/Bin:$PATH"
-
       MSYS2_ARG_CONV_EXCL="-DCMAKE_INSTALL_PREFIX=" \
       cmake -G Ninja ../src \
          -DCMAKE_C_FLAGS="-Dffs=__builtin_ffs -Dffsl=__builtin_ffsl -Dffsll=__builtin_ffsll" \
-         -DCMAKE_INSTALL_PREFIX="$install_path" \
+         -DCMAKE_INSTALL_PREFIX=$(cygpath -m "$install_path") \
          -DCMAKE_BUILD_TYPE=Release \
          -DCMAKE_C_COMPILER=gcc \
          -DCMAKE_CXX_COMPILER=g++ \
@@ -2629,7 +2629,7 @@ if [ "$with_hypre" = "1" ]; then
          -DMPI_CXX_COMPILER=mpicxx \
          -DHYPRE_ENABLE_MPI=ON \
          -DHYPRE_ENABLE_OPENMP=OFF \
-         -DBUILD_SHARED_LIBS=ON \
+         -DBUILD_SHARED_LIBS=OFF \
          -DHYPRE_ENABLE_HYPRE_BLAS=ON \
          -DHYPRE_ENABLE_HYPRE_LAPACK=ON
 
@@ -2733,15 +2733,12 @@ if [ "$with_petsc" = "1" ]; then
 
    export CMAKE_POLICY_VERSION_MINIMUM=3.5
 
-#xxx
    if [ "$WINDOWS" = "1" ]; then
 
       # comment out some lines the cause problems
       sed -i 's/^[[:space:]]*!GCC\$ ATTRIBUTES DLLIMPORT/! !GCC$ ATTRIBUTES DLLIMPORT/ig' /ucrt64/include/mpif.h /ucrt64/include/mpi.F90
 
-
-#      /usr/bin/python ./configure --prefix="$install_path" --libdir="$install_path/lib" PETSC_ARCH=linux_complex --with-cmake=1 --with-cmake-exec=/ucrt64/bin/cmake --with-clean --with-rpath=0 --with-shared-libraries=0 --with-debugging=0 --with-single-library=0 --with-scalar-type=complex --with-precision=double --with-64-bit-indices --download-cmake=no --download-zlib=no --download-openmpi=no --download-bison=no --download-hypre=no --download-metis="$metis" --download-slepc=yes --download-mfem=no --download-mumps="$mumps" --download-scalapack="$scalapack" --download-scalapack-cmake-arguments="-DLAPACK_LIBRARIES=$install_path/lib/libflapack.a -DBLAS_LIBRARIES=$install_path/lib/libfblas.a" --download-ptscotch="$scotch" --download-fblaslapack="$fblaslapack" --with-fortran-bindings=1 --COPTFLAGS="-O3 -fcommon -D_DEFAULT_SOURCE" --CXXOPTFLAGS="-O3 -std=c++11" --FOPTFLAGS="-O3 -fallow-argument-mismatch"
-   /usr/bin/python ./configure --prefix="$install_path" --libdir="$install_path/lib" PETSC_ARCH=linux_complex --with-cmake=1 --with-cmake-exec=/ucrt64/bin/cmake --with-clean --with-rpath=0 --with-shared-libraries=0 --with-debugging=0 --with-single-library=0 --with-scalar-type=complex --with-precision=double --with-64-bit-indices --download-cmake=no --download-zlib=no --download-openmpi=no --download-bison=no --download-hypre=no --download-metis="$metis" --download-metis-cmake-arguments="-DSHARED=OFF" --download-slepc=yes --download-mfem=no --download-mumps="$mumps" --download-scalapack="$scalapack" --download-scalapack-cmake-arguments="-DLAPACK_LIBRARIES=$install_path/lib/libflapack.a -DBLAS_LIBRARIES=$install_path/lib/libfblas.a" --download-ptscotch="$scotch" --download-fblaslapack="$fblaslapack" --with-fortran-bindings=1 --COPTFLAGS="-O3 -fcommon -D_DEFAULT_SOURCE" --CXXOPTFLAGS="-O3 -std=c++11" --FOPTFLAGS="-O3 -fallow-argument-mismatch"
+      /usr/bin/python ./configure --prefix="$install_path" --libdir="$install_path/lib" PETSC_ARCH=linux_complex --with-cmake=1 --with-cmake-exec=/ucrt64/bin/cmake --with-clean --with-rpath=0 --with-shared-libraries=0 --with-debugging=0 --with-single-library=0 --with-scalar-type=complex --with-precision=double --with-64-bit-indices --download-cmake=no --download-zlib=no --download-openmpi=no --download-bison=no --download-hypre=no --download-metis="$metis" --download-metis-cmake-arguments="-DSHARED=OFF" --download-slepc=yes --download-mfem=no --download-mumps="$mumps" --download-scalapack="$scalapack" --download-scalapack-cmake-arguments="-DLAPACK_LIBRARIES=$install_path/lib/libflapack.a -DBLAS_LIBRARIES=$install_path/lib/libfblas.a" --download-ptscotch="$scotch" --download-fblaslapack="$fblaslapack" --with-fortran-bindings=1 --COPTFLAGS="-O3 -fcommon -D_DEFAULT_SOURCE" --CXXOPTFLAGS="-O3 -std=c++11" --FOPTFLAGS="-O3 -fallow-argument-mismatch"
    else
       ./configure --prefix="$install_path" --libdir="$install_path/lib" PETSC_ARCH=linux_complex --with-clean --with-shared-libraries="$enable_shared" --with-debugging=0 --with-single-library=0 --with-scalar-type=complex --with-precision=double --with-64-bit-indices --download-cmake=no --download-zlib=no --download-openmpi=no --download-bison=no --download-hypre=no --download-metis="$metis" --download-slepc=yes --download-mfem=no --download-mumps="$mumps" --download-scalapack="$scalapack" --download-ptscotch="$scotch" --download-fblaslapack="$fblaslapack" --with-fortran-bindings=1 --COPTFLAGS="-O3 -std=gnu89 -fcommon -D_DEFAULT_SOURCE" --CXXOPTFLAGS="-O3 -std=c++11" --FOPTFLAGS="-O3 -fallow-argument-mismatch"
    fi
@@ -2813,7 +2810,11 @@ if [ "$with_mfem" = "1" ]; then
       ENABLE_SHARED=YES
    fi
 
-   make parallel -j "$jobs" MFEM_USE_METIS_5=YES MFEM_USE_EXCEPTIONS=YES HYPRE_DIR=$install_path SHARED=$ENABLE_SHARED STATIC=$ENABLE_STATIC
+   if [ "$WINDOWS" = "1" ]; then
+      make parallel -j "$jobs" MFEM_USE_POSIX_CLOCKS=NO MFEM_TIMER_TYPE=0 MFEM_USE_METIS_5=YES MFEM_USE_EXCEPTIONS=YES HYPRE_DIR=$install_path HYPRE_OPT="-I$install_path/include" HYPRE_LIB="-L$install_path/lib -lHYPRE" SHARED=NO STATIC=YES EXT_LIBS="-lws2_32" CXXFLAGS="-O3 -std=c++17 -Dffs=__builtin_ffs -Dffsl=__builtin_ffsl -Dffsll=__builtin_ffsll"
+   else
+      make parallel -j "$jobs" MFEM_USE_METIS_5=YES MFEM_USE_EXCEPTIONS=YES HYPRE_DIR=$install_path SHARED=$ENABLE_SHARED STATIC=$ENABLE_STATIC
+   fi
    if [ $? -ne 0 ]; then
       echo "OpenParEM_ERROR: mfem failed to make"
       exit 1
@@ -3498,6 +3499,8 @@ if [ "$with_OpenParEM" = "1" ]; then
    echo "# OpenParEM_build: OpenParEM"
    echo "#------------------------------------------------------------------------------------"
 
+#xxx
+
    cd src
 
    ./autogen.sh
@@ -3511,8 +3514,12 @@ if [ "$with_OpenParEM" = "1" ]; then
       echo "OpenParEM_INFO: OpenParEM failed to make clean"
    fi
 
-   ./configure --prefix="$install_path"
-  
+   if [ "$WINDOWS" = "1" ]; then
+       ./configure --prefix="$install_path" CC=mpicc CXX=mpicxx FC=mpif90 LIBS="-lmsmpifec -lmsmpi -lws2_32 -lgdi32 -luser32 -ladvapi32"
+   else
+      ./configure --prefix="$install_path"
+   fi 
+ 
    # To avoid leak reports from OpenParEM2D to stopping OpenParEM3D, set 
    # export OMPI_MCA_orte_enable_recovery=true
    #./configure --prefix="$install_path" \
@@ -3525,7 +3532,11 @@ if [ "$with_OpenParEM" = "1" ]; then
       exit 1
    fi
 
-   make -j "$jobs"
+   if [ "$WINDOWS" = "1" ]; then
+       make -j "$jobs" CXXFLAGS="-O3 -std=c++17 -Dffs=__builtin_ffs -Dffsl=__builtin_ffsl -Dffsll=__builtin_ffsll"
+   else
+      make -j "$jobs"
+   fi
    if [ $? -ne 0 ]; then
       echo "OpenParEM_ERROR: OpenParEM failed to make"
       exit 1

@@ -180,26 +180,26 @@ bool load_mesh (struct projectData *projData, Mesh **mesh, ParMesh **pmesh, Mesh
    return false;
 }
 
-void process_mem_usage(double& vm_usage, double& resident_set)
-{
-    vm_usage     = 0.0;
-    resident_set = 0.0;
-
-    // the two fields we want
-    unsigned long vsize;
-    long rss;
-    {
-        std::string ignore;
-        std::ifstream ifs("/proc/self/stat", std::ios_base::in);
-        ifs >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore
-                >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore
-                >> ignore >> ignore >> vsize >> rss;
-    }
-
-    long page_size_kb = sysconf(_SC_PAGE_SIZE) / 1024; // in case x86-64 is configured to use 2MB pages
-    vm_usage = vsize / 1024.0;
-    resident_set = rss * page_size_kb;
-}
+//void process_mem_usage(double& vm_usage, double& resident_set)
+//{
+//    vm_usage     = 0.0;
+//    resident_set = 0.0;
+//
+//    // the two fields we want
+//    unsigned long vsize;
+//    long rss;
+//    {
+//        std::string ignore;
+//        std::ifstream ifs("/proc/self/stat", std::ios_base::in);
+//        ifs >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore
+//                >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore >> ignore
+//                >> ignore >> ignore >> vsize >> rss;
+//    }
+//
+//    long page_size_kb = sysconf(_SC_PAGE_SIZE) / 1024; // in case x86-64 is configured to use 2MB pages
+//    vm_usage = vsize / 1024.0;
+//    resident_set = rss * page_size_kb;
+//}
 
 void printSummary(double frequency, ResultDatabase *resultDatabase, int iteration)
 {
@@ -240,15 +240,15 @@ void printSummary(double frequency, ResultDatabase *resultDatabase, int iteratio
    return;
 }
 
-void show_memory (int show, string space)
-{
-   double vm_usage, resident_set;
-
-   if (show) {
-      process_mem_usage(vm_usage, resident_set);
-      prefix(); PetscPrintf(PETSC_COMM_WORLD,"%smemory (kB): %g  page size (kB): %g\n",space.c_str(),vm_usage,resident_set);
-   }
-}
+//void show_memory (int show, string space)
+//{
+//   double vm_usage, resident_set;
+//
+//   if (show) {
+//      process_mem_usage(vm_usage, resident_set);
+//      prefix(); PetscPrintf(PETSC_COMM_WORLD,"%smemory (kB): %g  page size (kB): %g\n",space.c_str(),vm_usage,resident_set);
+//   }
+//}
 
 void signalFinished (int status)
 {
@@ -543,7 +543,7 @@ int main(int argc, char *argv[])
       signalFinished(0);
       exit_job (job_start_time,lockfile,true,2);
    }
-   show_memory (projData.debug_show_memory, "   "); 
+   //show_memory (projData.debug_show_memory, "   "); 
 
    // materials
    if (materialDatabase.load_materials(projData.materials_global_path,projData.materials_global_name,
@@ -555,7 +555,7 @@ int main(int argc, char *argv[])
    }
    if (projData.debug_show_materials) {materialDatabase.print("   ");}
 
-   show_memory (projData.debug_show_memory, "   ");
+   //show_memory (projData.debug_show_memory, "   ");
 
    // get the boundary database indicating impedance integration paths and boundary conditions
    if (boundaryDatabase.load(projData.mode_definition_file,projData.solution_check_closed_loop)) {
@@ -644,7 +644,7 @@ int main(int argc, char *argv[])
 
    // loop for all frequencies
 
-   show_memory (projData.debug_show_memory, "");
+   //show_memory (projData.debug_show_memory, "");
 
    // set up the frequency plan
    if (frequencyPlan.assemble(projData.refinement_frequency,projData.inputFrequencyPlansCount,projData.inputFrequencyPlans)) {
@@ -742,7 +742,7 @@ int main(int argc, char *argv[])
       PWConstCoefficient w_mu(OmegaMu);
       PWConstCoefficient Inv_w_mu_e(InvOmegaMuEps);
 
-      show_memory (projData.debug_show_memory, "   ");
+      //show_memory (projData.debug_show_memory, "   ");
 
       // set up for convergence testing
       convergenceDatabase=new ConvergenceDatabase();
@@ -759,7 +759,7 @@ int main(int argc, char *argv[])
             iterate=false;
          }
          prefix(); PetscPrintf(PETSC_COMM_WORLD,"      mesh size: %d\n",GetGlobalNE(pmesh));
-         show_memory (projData.debug_show_memory, "      ");
+         //show_memory (projData.debug_show_memory, "      ");
 
          double h_min,h_max,kappa_min,kappa_max;
          pmesh->GetCharacteristics(h_min, h_max, kappa_min, kappa_max);
@@ -1031,7 +1031,7 @@ int main(int argc, char *argv[])
    chrono::duration<double> elapsed = job_end_time - job_start_time;
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"Elapsed time: %g s\n",elapsed.count());
 
-   show_memory (projData.debug_show_memory, "");
+   //show_memory (projData.debug_show_memory, "");
 
    PetscSynchronizedFlush(PETSC_COMM_WORLD,PETSC_STDOUT);
    MPI_Barrier(PETSC_COMM_WORLD);

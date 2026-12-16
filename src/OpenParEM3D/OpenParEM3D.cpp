@@ -430,7 +430,7 @@ int main(int argc, char *argv[])
       signalFinished(0);
       exit_job (job_start_time,lockfile,true,3);
    }
-   show_memory (projData.debug_show_memory, "   ");
+   //show_memory (projData.debug_show_memory, "   ");
 
    // frequency scaling for outputs
    resultDatabase.set_frequencyScale(&projData);
@@ -570,7 +570,7 @@ int main(int argc, char *argv[])
    Vector ReInvOmegaEr(mesh.attributes.Max());
    Vector ImInvOmegaEr(mesh.attributes.Max());
 
-   show_memory (projData.debug_show_memory,"");
+   //show_memory (projData.debug_show_memory,"");
 
    // set up the frequency plan
    checkForAbort();
@@ -977,7 +977,7 @@ int main(int argc, char *argv[])
 
    resultDatabase.save(&projData);
    free_project (&projData);
-   show_memory (projData.debug_show_memory, "");
+   //show_memory (projData.debug_show_memory, "");
 
    PetscSynchronizedFlush(PETSC_COMM_WORLD,PETSC_STDOUT);
    MPI_Barrier(PETSC_COMM_WORLD);

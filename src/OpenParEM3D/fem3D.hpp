@@ -56,14 +56,14 @@ extern "C" int matrixInverse (lapack_complex_double *, lapack_int);
 extern "C" void matrixMultiply (lapack_complex_double *, lapack_complex_double *, lapack_int);
 extern "C" void matrixSum (lapack_complex_double *, lapack_complex_double *, lapack_int);
 extern "C" lapack_complex_double* matrixClone (lapack_complex_double *, lapack_int);
-extern "C" void show_memory (int, const char *);
+//extern "C" void show_memory (int, const char *);
 extern "C" PetscErrorCode MatInvert (Mat *, int);
 
 int getGlobalNE (ParMesh *);
 int getGlobalNBE (ParMesh *);
 
 void process_mem_usage(double&, double&);
-void show_memory (int, string);
+//void show_memory (int, string);
 
 class BoundaryDatabase;
 

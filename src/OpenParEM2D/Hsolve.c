@@ -121,11 +121,11 @@ int Hsetup (struct projectData *projData, Mat *Mt, Mat *Cz, Mat *Zt, Mat *Mz, Ma
    int location,transpose,sign;
    int iMt,iCz,iZt,iMz,iCt;
    char *resultsDir;
-   long int MtHeight,MtWidth,MtSparseWidth;
-   long int CzHeight,CzWidth,CzSparseWidth;
-   long int ZtHeight,ZtWidth,ZtSparseWidth;
-   long int MzHeight,MzWidth,MzSparseWidth;
-   long int CtHeight,CtWidth,CtSparseWidth;
+   PetscInt MtHeight,MtWidth,MtSparseWidth;
+   PetscInt CzHeight,CzWidth,CzSparseWidth;
+   PetscInt ZtHeight,ZtWidth,ZtSparseWidth;
+   PetscInt MzHeight,MzWidth,MzSparseWidth;
+   PetscInt CtHeight,CtWidth,CtSparseWidth;
    PetscMPIInt rank,size;
 
    MPI_Comm_rank(PETSC_COMM_WORLD, &rank);

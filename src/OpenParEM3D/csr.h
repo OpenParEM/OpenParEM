@@ -24,7 +24,7 @@
 #include <petsc.h>
 #include <complex.h>
 #include <_hypre_parcsr_mv.h>
-#include <sys/resource.h>
+//#include <sys/resource.h>
 #include "prefix.h"
 
 void prefix ();

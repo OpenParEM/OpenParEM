@@ -5368,7 +5368,7 @@ void Port::save2Dsetup (struct projectData *projData, string *directory, double 
       out << "test.show.audit                          " << "false" << endl;
       out << "test.show.detailed.cases                 " << convertLogic(projData->test_show_detailed_cases) << endl << endl;
 
-      out << "debug.show.memory                        " << convertLogic(projData->debug_show_memory) << endl;
+      //out << "debug.show.memory                        " << convertLogic(projData->debug_show_memory) << endl;
       out << "debug.show.project                       " << convertLogic(projData->debug_show_project) << endl;
       out << "debug.show.frequency.plan                " << convertLogic(projData->debug_show_frequency_plan) << endl;
       out << "debug.show.materials                     " << convertLogic(projData->debug_show_materials) << endl;

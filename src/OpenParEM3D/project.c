@@ -1066,8 +1066,8 @@ void print_project (struct projectData *data, struct projectData *defaultData, c
    matched=0;  if (defaultData && data->test_show_detailed_cases == defaultData->test_show_detailed_cases) matched=1;
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%stest.show.detailed.cases %s\n",indent,comment[matched],logic[data->test_show_detailed_cases]);
 
-   matched=0;  if (defaultData && data->debug_show_memory == defaultData->debug_show_memory) matched=1;
-   prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sdebug.show.memory %s\n",indent,comment[matched],logic[data->debug_show_memory]);
+   //matched=0;  if (defaultData && data->debug_show_memory == defaultData->debug_show_memory) matched=1;
+   //prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sdebug.show.memory %s\n",indent,comment[matched],logic[data->debug_show_memory]);
 
    matched=0;  if (defaultData && data->debug_show_project == defaultData->debug_show_project) matched=1;
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sdebug.show.project %s\n",indent,comment[matched],logic[data->debug_show_project]);
@@ -1377,8 +1377,8 @@ int save_project (const char *filename, struct projectData *data, struct project
     matched=0;  if (defaultData && data->test_show_detailed_cases == defaultData->test_show_detailed_cases) matched=1;
     fprintf(fptr,"%s%stest.show.detailed.cases %s\n",indent,comment[matched],logic[data->test_show_detailed_cases]);
 
-    matched=0;  if (defaultData && data->debug_show_memory == defaultData->debug_show_memory) matched=1;
-    fprintf(fptr,"%s%sdebug.show.memory %s\n",indent,comment[matched],logic[data->debug_show_memory]);
+    //matched=0;  if (defaultData && data->debug_show_memory == defaultData->debug_show_memory) matched=1;
+    //fprintf(fptr,"%s%sdebug.show.memory %s\n",indent,comment[matched],logic[data->debug_show_memory]);
 
     matched=0;  if (defaultData && data->debug_show_project == defaultData->debug_show_project) matched=1;
     fprintf(fptr,"%s%sdebug.show.project %s\n",indent,comment[matched],logic[data->debug_show_project]);
@@ -2784,11 +2784,12 @@ PetscErrorCode load_project_file (const char *filename, struct projectData *data
 
                else if (strcmp(keyword,"debug.show.memory") == 0) {
                   value=strtok(NULL," ");
-                  if (is_bool(value)) {
-                     data->debug_show_memory=get_bool(value);
-                     value=strtok(NULL," ");
-                     if (is_text(value)) print_invalid_entry (&ierr,lineCount,indent);
-                  } else print_invalid_entry (&ierr,lineCount,indent);
+                  PetscPrintf(PETSC_COMM_WORLD,"%s%sdebug.show.memory at line %d is no longer supported.\n",indent,indent,lineCount);
+               //   if (is_bool(value)) {
+               //      data->debug_show_memory=get_bool(value);
+               //      value=strtok(NULL," ");
+               //      if (is_text(value)) print_invalid_entry (&ierr,lineCount,indent);
+               //   } else print_invalid_entry (&ierr,lineCount,indent);
                }
 
                else if (strcmp(keyword,"debug.show.project") == 0) {

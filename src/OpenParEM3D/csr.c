@@ -45,15 +45,15 @@ PetscErrorCode printMatInfo (const char *mat_name, Mat *mat)
    return ierr;
 }
 
-void show_memory (int show, const char *description)
-{
-   struct rusage usage;
-
-   if (show) {
-      getrusage(RUSAGE_SELF,&usage);
-      prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s memory (MB): %g\n",description,(double)usage.ru_maxrss/1024.);
-   }
-}
+//void show_memory (int show, const char *description)
+//{
+//   struct rusage usage;
+//
+//   if (show) {
+//      getrusage(RUSAGE_SELF,&usage);
+//      prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s memory (MB): %g\n",description,(double)usage.ru_maxrss/1024.);
+//   }
+//}
 
 PetscErrorCode hypre_getSparseWidth (hypre_ParCSRMatrix *a, PetscInt *maxSparseWidth)
 {
