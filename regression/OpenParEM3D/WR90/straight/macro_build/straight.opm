@@ -1,6 +1,6 @@
 #OpenParEMgMacro 1.0
 
-# loop 500 times for stress testing
+# loop 300 times for stress testing
 # comment out the For and EndFor statements to just run it once
 For i = 1 To 300 Step 1
 
