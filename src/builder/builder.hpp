@@ -142,7 +142,7 @@ class Curve
       void set_inactive() {active=false;}
       void set_index (int index_) {index=index_;}
       void offset_index (int n) {index+=n;}
-      long unsigned int get_lineList_size() {return lineList.size();}
+      size_t get_lineList_size() {return lineList.size();}
       Line* get_line (int i) {return lineList[i];}
       bool get_reverse (int i) {return reverseList[i];}
       bool is_touching (Line *);
@@ -173,7 +173,7 @@ class Surface
       void set_active() {active=true;}
       void set_inactive() {active=false;}
       //void offset_index (int n) {index+=n;}
-      //long unsigned int get_curveList_size() {return curveList.size();}
+      //size_t get_curveList_size() {return curveList.size();}
       //Curve* get_curve (int i) {return curveList[i];}
       void write (ofstream *);
 };
@@ -190,10 +190,10 @@ class Geo
       void push_line (Line *line) {lineList.push_back(line);}
       void push_curve (Curve *curve) {curveList.push_back(curve);}
       void push_surface (Surface *surface) {surfaceList.push_back(surface);}
-      long unsigned int get_pointList_size () {return pointList.size();}
-      long unsigned int get_lineList_size () {return lineList.size();}
-      long unsigned int get_curveList_size () {return curveList.size();}
-      long unsigned int get_surfaceList_size () {return surfaceList.size();}
+      size_t get_pointList_size () {return pointList.size();}
+      size_t get_lineList_size () {return lineList.size();}
+      size_t get_curveList_size () {return curveList.size();}
+      size_t get_surfaceList_size () {return surfaceList.size();}
       Point* get_point (int i) {return pointList[i];}
       Line* get_line (int i) {return lineList[i];}
       Curve* get_curve (int i) {return curveList[i];}
@@ -203,9 +203,9 @@ class Geo
       void shift (double);
       void merge (Geo *);
       void offset_indices (int);
-      long unsigned int find_point (Point *);
-      long unsigned int find_line (Line *);
-      long unsigned int find_curve (Curve *);
+      size_t find_point (Point *);
+      size_t find_line (Line *);
+      size_t find_curve (Curve *);
       int get_next_point_index ();
       int get_next_line_index ();
       int get_next_curve_index ();

@@ -102,14 +102,14 @@ class Path {
       int get_closed_lineNumber () {return closed.get_lineNumber();}
       int get_startLine () {return startLine;}
       int get_endLine () {return endLine;}
-      long unsigned int get_points_size () {return points.size();}
-      keywordPair* get_point (long unsigned int i) {return points[i];}
+      size_t get_points_size () {return points.size();}
+      keywordPair* get_point (size_t i) {return points[i];}
       void offset (struct point);
-      struct point get_point_value (long unsigned int);
-      int get_point_dim (long unsigned int i) {return points[i]->get_point_value_dim();}
+      struct point get_point_value (size_t);
+      int get_point_dim (size_t i) {return points[i]->get_point_value_dim();}
       void push_point (keywordPair *point) {points.push_back(point);}
       void pop_point () {points.pop_back();}
-      bool compare (long unsigned int i, keywordPair test_point);
+      bool compare (size_t i, keywordPair test_point);
       void set_unmodified () {modified=false;}
       void set_closed (bool value) {closed.set_bool_value(value); closed.set_loaded(true);}
       bool is_closed () {return closed.get_bool_value();}
@@ -120,7 +120,7 @@ class Path {
       void set_modified () {modified=true;}
       keywordPair* get_startPoint () {return points[0];}
       keywordPair* get_endPoint () {if (closed.get_bool_value()) return points[0]; return points[points.size()-1];}
-      long unsigned int is_segmentOnLine (struct point, struct point);
+      size_t is_segmentOnLine (struct point, struct point);
       bool does_line_intersect (struct point, struct point);
       bool is_path_overlap (Path *);
       void subdivide (Path *);
@@ -172,7 +172,7 @@ class Path {
 #endif
 };
 
-bool mergePaths (std::vector<Path *> *, std::vector<long unsigned int> *, std::vector<bool> *, std::string, std::string, Path **, double);
+bool mergePaths (std::vector<Path *> *, std::vector<size_t> *, std::vector<bool> *, std::string, std::string, Path **, double);
 
 #endif
 

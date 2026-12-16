@@ -27,11 +27,11 @@ SportNumbers::SportNumbers() {}
 
 // sports go as 1,2,3,...
 // so store them at sport-1 to be zero-based
-void SportNumbers::add (long unsigned int sport)
+void SportNumbers::add (size_t sport)
 {
     // create space, if needed
     if (sportList.size() < sport) {
-        long unsigned int i=sportList.size();
+        size_t i=sportList.size();
         while (i < sport) {
             sportList.push_back(0);
             i++;
@@ -42,14 +42,14 @@ void SportNumbers::add (long unsigned int sport)
     sportList[sport-1]++;
 }
 
-void SportNumbers::remove (long unsigned int sport)
+void SportNumbers::remove (size_t sport)
 {
     if (sport-1 < sportList.size()) {
         sportList[sport-1]--;
     }
 }
 
-bool SportNumbers::isAssigned (long unsigned int sport)
+bool SportNumbers::isAssigned (size_t sport)
 {
     if (sport-1 < sportList.size()) {
         if (sportList[sport-1] > 0) return true;
@@ -68,7 +68,7 @@ bool SportNumbers::isContiguous ()
 {
     if (sportList.size() == 0) return false;
 
-    long unsigned int last=sportList.size()-1;
+    size_t last=sportList.size()-1;
     while (last >= 0) {
         if (sportList[last] > 0) break;
         if (last == 0) break;
@@ -77,7 +77,7 @@ bool SportNumbers::isContiguous ()
 
     if (last == 0) return true;  // assumes isStartWith1() is true
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i <= last) {
         if (sportList[i] == 0) return false;
         i++;
@@ -88,7 +88,7 @@ bool SportNumbers::isContiguous ()
 
 bool SportNumbers::hasDuplicates ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < sportList.size()) {
         if (sportList[i] > 1) return true;
         i++;
@@ -98,7 +98,7 @@ bool SportNumbers::hasDuplicates ()
 
 void SportNumbers::clear ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < sportList.size()) {
         sportList[i]=0;
         i++;
@@ -106,11 +106,11 @@ void SportNumbers::clear ()
     sportList.clear();
 }
 
-long unsigned int SportNumbers::next ()
+size_t SportNumbers::next ()
 {
     if (sportList.size() == 0) return 1;
 
-    long unsigned int last=sportList.size()-1;
+    size_t last=sportList.size()-1;
     while (last >= 0) {
         if (sportList[last] > 0) break;
         if (last == 0) break;
@@ -123,7 +123,7 @@ long unsigned int SportNumbers::next ()
 void SportNumbers::print ()
 {
     std::cout << "SportNumbers:" << std::endl;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < sportList.size()) {
         std::cout << "   " << sportList[i] << std::endl;
         i++;

@@ -480,7 +480,7 @@ void add_antennaPattern (struct projectData *data, int lineNumber, int dim, char
       data->inputAntennaPatternsAllocated+=5;
       data->inputAntennaPatterns=(struct inputAntennaPattern *) realloc (data->inputAntennaPatterns,data->inputAntennaPatternsAllocated*sizeof(struct inputAntennaPattern));
 
-      long unsigned int i=data->inputAntennaPatternsCount;
+      size_t i=data->inputAntennaPatternsCount;
       while (i < data->inputAntennaPatternsAllocated) {
           data->inputAntennaPatterns[i].quantity1=NULL;
           data->inputAntennaPatterns[i].quantity2=NULL;
@@ -712,7 +712,7 @@ void init_project (struct projectData *data) {
    data->inputAntennaPatternsAllocated=5;
    data->inputAntennaPatternsCount=0;
    data->inputAntennaPatterns=(struct inputAntennaPattern *)malloc(data->inputAntennaPatternsAllocated*sizeof(struct inputAntennaPattern));
-   long unsigned int i=0;
+   size_t i=0;
    while (i < data->inputAntennaPatternsAllocated) {
       data->inputAntennaPatterns[i].quantity1=NULL;
       data->inputAntennaPatterns[i].quantity2=NULL;
@@ -802,7 +802,7 @@ void free_project (struct projectData *data) {
    data->inputFrequencyPlansCount=0;
 
    if (data->inputAntennaPatterns) {
-      long unsigned int i=0;
+      size_t i=0;
       while (i < data->inputAntennaPatternsAllocated) {
           if (data->inputAntennaPatterns[i].quantity1) {free(data->inputAntennaPatterns[i].quantity1); data->inputAntennaPatterns[i].quantity1=NULL;}
           if (data->inputAntennaPatterns[i].quantity2) {free(data->inputAntennaPatterns[i].quantity2); data->inputAntennaPatterns[i].quantity2=NULL;}
@@ -817,7 +817,7 @@ void free_project (struct projectData *data) {
    if (data->gui_units) {free (data->gui_units); data->gui_units=NULL;}
 
    if (data->physicalGroupMaterials) {
-       long unsigned int i=0;
+       size_t i=0;
        while (i < data->physicalGroupMaterialAllocated) {
            if (data->physicalGroupMaterials[i].materialName) {free(data->physicalGroupMaterials[i].materialName); data->physicalGroupMaterials[i].materialName=NULL;}
            i++;
@@ -1649,7 +1649,7 @@ PetscErrorCode load_project_file (const char *filename, struct projectData *data
    int lineIterationMax;
    int lineRefinementFrequency=0;
    int i;
-   long unsigned int j;
+   size_t j;
    double x,y,z;
    int pointsPerDecade;
    double start,stop,step,frequency;

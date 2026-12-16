@@ -61,7 +61,7 @@ class TestCase
       double threshold;             // for testFunction "lessthan"
       bool passed;
       bool evaluated;
-      long unsigned int index;  // for sorting
+      size_t index;  // for sorting
    public:
       void set_name (string name_) {name=name_;}
       void set_type (bool type_) {type=type_;}
@@ -78,7 +78,7 @@ class TestCase
       void set_tolerance (double tolerance_) {tolerance=tolerance_;}
       void set_passed (bool passed_) {passed=passed_;}
       void set_evaluated (bool evaluated_) {evaluated=evaluated_;}
-      void set_index(long unsigned int i) {index=i;}
+      void set_index(size_t i) {index=i;}
       string get_testFunction () {return testFunction;}
       bool get_passed () {return passed;}
       bool get_evaluated () {return evaluated;}
@@ -86,7 +86,7 @@ class TestCase
       void printAllFormatted();
       void evaluate (ResultDatabase *, PatternDatabase *);
       double get_error_or_tolerance();
-      long unsigned int get_index() {return index;}
+      size_t get_index() {return index;}
       void show_evaluation(ostream *);
 };
 

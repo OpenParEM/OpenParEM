@@ -40,7 +40,7 @@ bool CommandLine::is_help (std::string value)
 
 bool CommandLine::test_for_help ()
 {
-   long unsigned int i=1;
+   size_t i=1;
    while (i < arguments.size()) {
       if (is_help(arguments[i])) return true;
       i++;
@@ -128,7 +128,7 @@ void CommandLine::print ()
 {
    std::cout << "CommandLine:" << std::endl;
    std::cout << "   argument size = " << arguments.size() << std::endl;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < arguments.size()) {
       std::cout << "      argument[" << i << "] = " << arguments[i] << std::endl;
       i++;

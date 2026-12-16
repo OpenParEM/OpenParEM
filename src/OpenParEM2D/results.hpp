@@ -72,7 +72,7 @@ class Result
    private:
       int iteration;
       double frequency;
-      long unsigned int modeCount;
+      size_t modeCount;
       bool modalImpedanceCalculation;         // true for modal, false for line
       vector<complex<double>> gamma;          // array, modeCount x 1
       vector<double> alpha_perturbation;      // array, modeCount x 1
@@ -104,14 +104,14 @@ class Result
 
       int get_iteration() {return iteration;}
       double get_frequency() {return frequency;}
-      long unsigned int get_modeCount() {return modeCount;}
+      size_t get_modeCount() {return modeCount;}
       bool get_modalImpedanceCalculation() {return modalImpedanceCalculation;}
-      complex<double> get_gamma (long unsigned int i) {return gamma[i];}
-      double get_alpha_perturbation (long unsigned int i) {return alpha_perturbation[i];}
-      complex<double> get_Z (long unsigned int i) {return Z[i];}
-      complex<double> get_V (long unsigned int i) {return V[i];}
-      complex<double> get_I (long unsigned int i) {return I[i];}
-      complex<double> get_Pz (long unsigned int i) {return Pz[i];}
+      complex<double> get_gamma (size_t i) {return gamma[i];}
+      double get_alpha_perturbation (size_t i) {return alpha_perturbation[i];}
+      complex<double> get_Z (size_t i) {return Z[i];}
+      complex<double> get_V (size_t i) {return V[i];}
+      complex<double> get_I (size_t i) {return I[i];}
+      complex<double> get_Pz (size_t i) {return Pz[i];}
       run_statistics* get_run_stats() {return run_stats;}
       bool is_active() {return active;}
 
@@ -130,7 +130,7 @@ class ResultDatabase
       ResultDatabase(){}
       ~ResultDatabase();
       void push(Result *);
-      long unsigned int get_mode_count(double);
+      size_t get_mode_count(double);
       Result* get_Result(double);
       Result* get_Result(double, int);
       int get_iterationTotal(double);

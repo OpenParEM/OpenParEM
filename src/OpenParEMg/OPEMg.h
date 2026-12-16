@@ -115,8 +115,8 @@ QT_END_NAMESPACE
 class ItemChanges
 {
 public:
-    long unsigned int getChangeListSize () {return changeList.size();}
-    BaseItem* getItem (long unsigned int i) {return changeList[i];}
+    size_t getChangeListSize () {return changeList.size();}
+    BaseItem* getItem (size_t i) {return changeList[i];}
     void push_back (BaseItem *item) {changeList.push_back(item);}
     void clear () {changeList.clear();}
     void setPrior (ItemChanges *prior_) {prior=prior_;}
@@ -125,7 +125,7 @@ public:
     ItemChanges *getNext () {return next;}
     void print ()
     {
-        long unsigned int i=0;
+        size_t i=0;
         while (i < changeList.size()) {
             std::cout << "         item=" << changeList[i]
                       //<< "  type=" << changeList[i]->getShapeData()->getType()
@@ -245,7 +245,7 @@ public:
 
     void clear ()
     {
-        long unsigned int i=0;
+        size_t i=0;
         while (i < itemChangesList.size()) {
             if (itemChangesList[i]) {
                 itemChangesList[i]->clear();
@@ -269,7 +269,7 @@ public:
         current=toDelete->getPrior();
 
         // reset next
-        long unsigned int i=0;
+        size_t i=0;
         while (i < itemChangesList.size()) {
             if (itemChangesList[i]->getNext() == toDelete) {
                 itemChangesList[i]->setNext(nullptr);
@@ -284,7 +284,7 @@ public:
     void print ()
     {
         std::cout << "ItemChangesStack:" << std::endl;
-        long unsigned int i=0;
+        size_t i=0;
         while (i < itemChangesList.size()) {
             if (itemChangesList[i]) {
                 std::cout << "   ItemChanges: " << itemChangesList[i] << std::endl;
@@ -298,7 +298,7 @@ public:
 private:
     std::vector<ItemChanges *> itemChangesList;   // list of operations, where each one might be single- or multi- select operations
     ItemChanges *current;                         // current location
-    long unsigned int readIndex;                  // index for reading out of itemChangesList
+    size_t readIndex;                  // index for reading out of itemChangesList
 };
 
 class CustomStyledItemDelegate : public QStyledItemDelegate
@@ -401,15 +401,15 @@ public:
     void increase_depth (DrawingItem *);
     void saveItem (std::ofstream *, BaseItem *);
 
-    int isStartBlock (std::vector<std::string> &inputData, long unsigned int);
-    int isEndBlock (std::vector<std::string> &inputData, long unsigned int);
+    int isStartBlock (std::vector<std::string> &inputData, size_t);
+    int isEndBlock (std::vector<std::string> &inputData, size_t);
     bool getBlockKeywordValue (std::vector<std::string> &inputData, int,
-                              long unsigned int &startBlockIndex, long unsigned int &endBlockIndex,
+                              size_t &startBlockIndex, size_t &endBlockIndex,
                               std::string &keyword, std::string &value);
-    int findStartNextBlock (std::vector<std::string> &inputData, long unsigned int &startBlockIndex);
-    int findEndNextBlock (std::vector<std::string> &inputData, int, long unsigned int &endBlockIndex);
-    bool loadItem (std::vector<std::string> &inputData, long unsigned int &startBlockIndex,
-                  long unsigned int &endBlockIndex, BaseItem *, bool);
+    int findStartNextBlock (std::vector<std::string> &inputData, size_t &startBlockIndex);
+    int findEndNextBlock (std::vector<std::string> &inputData, int, size_t &endBlockIndex);
+    bool loadItem (std::vector<std::string> &inputData, size_t &startBlockIndex,
+                  size_t &endBlockIndex, BaseItem *, bool);
     bool saveDrawingFile (QString);
     bool loadDrawingFile ();
     void drawMesh ();

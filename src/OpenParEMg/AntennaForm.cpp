@@ -207,7 +207,7 @@ void AntennaForm::set_projData (struct projectData *a)
     // 2D
 
     ui->delete2Dslice->setEnabled(false);
-    long unsigned int i=0;
+    size_t i=0;
     while (i < projData->inputAntennaPatternsCount) {
         if (projData->inputAntennaPatterns[i].dim == 2) {
             appendPattern(&(projData->inputAntennaPatterns[i]));
@@ -730,7 +730,7 @@ bool AntennaForm::hasPatternChanges ()
     if (patterns.size() != projData->inputAntennaPatternsCount) return true;
 
     // 3D
-    long unsigned int i=0;
+    size_t i=0;
     while (i < patterns.size()) {
         if (patterns[i]->dim == 3) {
             bool foundMatch=false;

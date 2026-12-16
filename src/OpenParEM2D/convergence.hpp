@@ -38,7 +38,7 @@ extern "C" double get_refinement_tolerance (char *, int);
 class Convergence {
    private:
       vector<double> results;
-      long unsigned int number_of_passes;
+      size_t number_of_passes;
       int type;
       double tolerance;
       bool converged;

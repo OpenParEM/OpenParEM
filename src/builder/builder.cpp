@@ -721,7 +721,7 @@ void Curve::write (ofstream *out)
 
       *out << "Curve Loop(" << index << ") = {";
 
-      long unsigned int i=0;
+      size_t i=0;
       while (i < lineList.size()) {
          if (! is_first) *out << ",";
          is_first=false;
@@ -743,7 +743,7 @@ void Curve::print ()
    cout << "   index=" << index << endl;
    cout << "   active=" << active << endl;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < lineList.size()) {
       Line *line=lineList[i];
       Point *first=line->get_first();
@@ -755,7 +755,7 @@ void Curve::print ()
 
 bool Curve::is_touching (Line *test)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < lineList.size()) {
       if (lineList[i]->is_touching(test)) return true;
       i++;
@@ -768,7 +768,7 @@ void Curve::merge (Curve *test)
    // check trivial cases first
    if (test->get_lineList_size() == 0) return;
    if (lineList.size() == 0) {
-      long unsigned int i=0;
+      size_t i=0;
       while (i < test->get_lineList_size()) {
          lineList.push_back(test->get_line(i));
          reverseList.push_back(test->get_reverse(i));
@@ -787,7 +787,7 @@ void Curve::merge (Curve *test)
 
    // get the first active line as the starting "seed" line
    bool found=false;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < lineList.size()) {
       if (lineList[i]->is_active()) {
          current_line=lineList[i];
@@ -807,7 +807,7 @@ void Curve::merge (Curve *test)
    while (found) {
       found=false;
 
-      long unsigned int i=0;
+      size_t i=0;
       while (i < lineList.size()) {
          if (lineList[i]->is_active() && current_line->get_index() != lineList[i]->get_index()) {
             if (lineList[i]->is_touching_first(current_point)) {
@@ -882,7 +882,7 @@ void Surface::write (ofstream *out)
 
    *out << "Surface Loop(" << index << ") = {";
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < curveList.size()) {
       if (! is_first) *out << ",";
       is_first=false;
@@ -897,7 +897,7 @@ void Surface::write (ofstream *out)
 
 Point* Geo::find_point (int index)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       if (pointList[i]->is_active() && pointList[i]->get_index() == index) return pointList[i];
       i++;
@@ -907,7 +907,7 @@ Point* Geo::find_point (int index)
 
 Line* Geo::find_line (int index)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < lineList.size()) {
       if (lineList[i]->is_active() && lineList[i]->get_index() == index) return lineList[i];
       i++;
@@ -918,7 +918,7 @@ Line* Geo::find_line (int index)
 // horizontal shift
 void Geo::shift (double shift)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       pointList[i]->shift(shift);
       i++;
@@ -928,7 +928,7 @@ void Geo::shift (double shift)
 void Geo::merge (Geo *geo)
 {
    // points
-   long unsigned int i=0;
+   size_t i=0;
    while (i < geo->get_pointList_size()) {
       pointList.push_back(geo->get_point(i));
       i++;
@@ -952,7 +952,7 @@ void Geo::merge (Geo *geo)
    i=0;
    while (i < lineList.size()-1) {
       if (lineList[i]->is_active()) {
-         long unsigned int j=i+1;
+         size_t j=i+1;
          while (j < lineList.size()) {
             if (lineList[j]->is_active()) {
                if (lineList[i]->is_overlap(lineList[j])) {
@@ -970,13 +970,13 @@ void Geo::merge (Geo *geo)
    i=0;
    while (i < pointList.size()-1) {
       if (pointList[i]->is_active()) {
-         long unsigned int j=i+1;
+         size_t j=i+1;
          while (j < pointList.size()) {
             if (pointList[j]->is_active()) {
                if (pointList[i]->is_equal(pointList[j])) {
 
                   // replace the point j with point i in the lines
-                  long unsigned int k=0;
+                  size_t k=0;
                   while (k < lineList.size()) {
                      if (lineList[k]->get_first()->is_equal(pointList[i])) lineList[k]->set_first(pointList[i]);
                      if (lineList[k]->get_second()->is_equal(pointList[i])) lineList[k]->set_second(pointList[i]);
@@ -1003,7 +1003,7 @@ void Geo::merge (Geo *geo)
 void Geo::offset_indices (int offset)
 {
    // points
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       pointList[i]->offset_index(offset);
       i++;
@@ -1024,10 +1024,10 @@ void Geo::offset_indices (int offset)
    }
 }
 
-long unsigned int Geo::find_point (Point *point)
+size_t Geo::find_point (Point *point)
 {
-   long unsigned int max=-1;
-   long unsigned int i=0;
+   size_t max=-1;
+   size_t i=0;
    while (i < pointList.size()) {
       if (pointList[i]->is_active() && pointList[i]->is_equal(point)) return i;
       i++;
@@ -1035,10 +1035,10 @@ long unsigned int Geo::find_point (Point *point)
    return max;
 }
 
-long unsigned int Geo::find_line (Line *line)
+size_t Geo::find_line (Line *line)
 {
-   long unsigned int max=-1;
-   long unsigned int i=0;
+   size_t max=-1;
+   size_t i=0;
    while (i < lineList.size()) {
       if (lineList[i]->is_active() && lineList[i]->get_first() == line->get_first() && lineList[i]->get_second() == line->get_second()) return i;
       if (lineList[i]->is_active() && lineList[i]->get_first() == line->get_second() && lineList[i]->get_second() == line->get_first()) return i;
@@ -1047,26 +1047,26 @@ long unsigned int Geo::find_line (Line *line)
    return max;
 }
 
-long unsigned int Geo::find_curve (Curve *test_curve)
+size_t Geo::find_curve (Curve *test_curve)
 {
-   long unsigned int max=-1;
-   long unsigned int i=0;
+   size_t max=-1;
+   size_t i=0;
    while (i < curveList.size()) {
       Curve *curve=curveList[i];
       if (curve->is_active()) {
 
          vector<bool> match;
-         long unsigned int k=0;
+         size_t k=0;
          while (k < test_curve->get_lineList_size()) {
             match.push_back(false);
             k++;
          }
 
-         long unsigned int j=0;
+         size_t j=0;
          while (j < curve->get_lineList_size()) {
             Line *line=curve->get_line(j);
 
-            long unsigned int k=0;
+            size_t k=0;
             while (k < test_curve->get_lineList_size()) {
                Line *test_line=test_curve->get_line(k);
                if (line->get_first() == test_line->get_first() && line->get_second() == test_line->get_second()) {match[k]=true; break;}
@@ -1094,7 +1094,7 @@ long unsigned int Geo::find_curve (Curve *test_curve)
 int Geo::get_next_point_index ()
 {
    int index=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       if (pointList[i]->is_active() && pointList[i]->get_index() > index) index=pointList[i]->get_index();
       i++;
@@ -1106,7 +1106,7 @@ int Geo::get_next_point_index ()
 int Geo::get_next_line_index ()
 {
    int index=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < lineList.size()) {
       if (lineList[i]->is_active() && lineList[i]->get_index() > index) index=lineList[i]->get_index();
       i++;
@@ -1118,7 +1118,7 @@ int Geo::get_next_line_index ()
 int Geo::get_next_curve_index ()
 {
    int index=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < curveList.size()) {
       if (curveList[i]->is_active() && curveList[i]->get_index() > index) index=curveList[i]->get_index();
       i++;
@@ -1130,7 +1130,7 @@ int Geo::get_next_curve_index ()
 int Geo::get_next_surface_index ()
 {
    int index=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < surfaceList.size()) {
       if (surfaceList[i]->get_index() > index) index=surfaceList[i]->get_index();
       i++;
@@ -1143,11 +1143,11 @@ void Geo::extrude (double length)
 {
    if (length == 0) return;
 
-   long unsigned int max=-1;
+   size_t max=-1;
 
    // loop through each curve
-   long unsigned int num2Dcurves=curveList.size();
-   long unsigned int i=0;
+   size_t num2Dcurves=curveList.size();
+   size_t i=0;
    while (i < num2Dcurves) {
       Curve *curve=curveList[i];
       if (curve->is_active()) {
@@ -1165,7 +1165,7 @@ void Geo::extrude (double length)
          surface->push_curve(backsideCurve);
 
          // loop through each line to make curves for the sides
-         long unsigned int j=0;
+         size_t j=0;
          while (j < curve->get_lineList_size()) {
             Line *line=curve->get_line(j);
             if (line->is_active()) {
@@ -1175,7 +1175,7 @@ void Geo::extrude (double length)
                Point *p1=line->get_first()->clone();
                if (!p1->is_active()) cout << "ASSERT: found inactive Point in active Line" << endl;
                p1->set_z(length);
-               long unsigned int index=find_point(p1);
+               size_t index=find_point(p1);
                if (index == max) {
                   p1->set_index(get_next_point_index());
                   pointList.push_back(p1);
@@ -1265,7 +1265,7 @@ void Geo::extrude (double length)
 void Geo::write (ofstream *out)
 {
    // points
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       pointList[i]->write(out);
       i++;
@@ -1293,13 +1293,13 @@ void Geo::write (ofstream *out)
    }
 
    if (surfaceList.size() > 0) {
-      long unsigned int i=0;
+      size_t i=0;
       while (i < surfaceList.size()) {
          *out << "Physical Volume(\"" << curveList[i]->get_name() << "\") = {" << curveList[i]->get_index() << "};" << endl;
          i++;
       }
    } else {
-      long unsigned int i=0;
+      size_t i=0;
       while (i < curveList.size()) {
          if (curveList[i]->is_active()) {
             *out << "Physical Surface(\"" << curveList[i]->get_name() << "\"," << curveList[i]->get_index() << ") = {" 
@@ -1316,7 +1316,7 @@ void Geo::audit ()
 
    int unassigned_count=0;
    int active_count=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       if (pointList[i]->get_index() == -1) unassigned_count++;
       if (pointList[i]->is_active()) active_count++;
@@ -1330,7 +1330,7 @@ void Geo::audit ()
    double max_distance=0;
    i=0;
    while (i < pointList.size()-1) {
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (j < pointList.size()) {
          if (pointList[i]->is_active() && pointList[j]->is_active()) {
             double distance=pointList[i]->distance(pointList[j]);
@@ -5883,7 +5883,7 @@ bool StructureDatabase::set_include()
 
    // RectangularWaveguide
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < rectangularWaveguideList.size()) {
 
       if (rectangularWaveguideList[i]->get_include().is_loaded()) {
@@ -5891,7 +5891,7 @@ bool StructureDatabase::set_include()
          bool found=false;
 
          // Rectangular Waveguide
-         long unsigned int j=0;
+         size_t j=0;
          while (j < rectangularWaveguideList.size()) {
             if (i != j && rectangularWaveguideList[i]->get_include().get_value().compare(rectangularWaveguideList[j]->get_name().get_value()) == 0) {
                rectangularWaveguideList[i]->set_included(rectangularWaveguideList[j]);
@@ -5945,7 +5945,7 @@ bool StructureDatabase::set_include()
          bool found=false;
 
          // Strip
-         long unsigned int j=0;
+         size_t j=0;
          while (j < stripList.size()) {
             if (i != j && stripList[i]->get_include().get_value().compare(stripList[j]->get_name().get_value()) == 0) {
                stripList[i]->set_included(stripList[j]);
@@ -5999,7 +5999,7 @@ bool StructureDatabase::set_include()
          bool found=false;
 
          // CoupledStrip
-         long unsigned int j=0;
+         size_t j=0;
          while (j < coupledStripList.size()) {
             if (i != j && coupledStripList[i]->get_include().get_value().compare(coupledStripList[j]->get_name().get_value()) == 0) {
                coupledStripList[i]->set_included(coupledStripList[j]);
@@ -6049,7 +6049,7 @@ bool StructureDatabase::set_include()
 void StructureDatabase::apply_includes()
 {
    // RectangularWaveguide
-   long unsigned int i=0;
+   size_t i=0;
    while (i < rectangularWaveguideList.size()) {
       rectangularWaveguideList[i]->apply_include();
       i++;
@@ -6097,7 +6097,7 @@ bool StructureDatabase::load(const char *path, const char *filename, bool checkI
    // load the various block types
 
    // Control
-   long unsigned int i=0;
+   size_t i=0;
    while (i < controlList.size()) {
       if (controlList[i]->load(&indent, &inputs, checkInputs)) fail=true;
       i++;
@@ -6129,7 +6129,7 @@ bool StructureDatabase::load(const char *path, const char *filename, bool checkI
 
 RectangularWaveguide* StructureDatabase::get_rectangularWaveguide(string name)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < rectangularWaveguideList.size()) {
       if (rectangularWaveguideList[i]->get_name().get_value().compare(name) == 0) return rectangularWaveguideList[i];
       i++;
@@ -6139,7 +6139,7 @@ RectangularWaveguide* StructureDatabase::get_rectangularWaveguide(string name)
 
 bool StructureDatabase::inBlocks(int lineNumber)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < controlList.size()) {
       if (controlList[i]->inBlock(lineNumber)) return true;
       i++;
@@ -6169,7 +6169,7 @@ bool StructureDatabase::inBlocks(int lineNumber)
 void StructureDatabase::print()
 {
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < controlList.size()) {
       controlList[i]->print(indent);
       PetscPrintf(PETSC_COMM_WORLD,"\n");
@@ -6200,7 +6200,7 @@ bool StructureDatabase::check()
       fail=true;
    }
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < controlList.size()) {
 
       // single block checks
@@ -6217,7 +6217,7 @@ bool StructureDatabase::check()
       if (rectangularWaveguideList[i]->check(indent)) fail=true;
 
       // cross-block checks
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (i < rectangularWaveguideList.size()-1 && j < rectangularWaveguideList.size()) {
          if (rectangularWaveguideList[i]->get_name().get_value().compare(rectangularWaveguideList[j]->get_name().get_value()) == 0) {
             PetscPrintf(PETSC_COMM_WORLD,"%sERROR2101: name at line %d duplicates the name at line %d.\n",
@@ -6258,7 +6258,7 @@ bool StructureDatabase::check()
       if (stripList[i]->check(indent)) fail=true;
 
       // cross-block checks
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (i < stripList.size()-1 && j < stripList.size()) {
          if (stripList[i]->get_name().get_value().compare(stripList[j]->get_name().get_value()) == 0) {
             PetscPrintf(PETSC_COMM_WORLD,"%sERROR2104: name at line %d duplicates the name at line %d.\n",
@@ -6289,7 +6289,7 @@ bool StructureDatabase::check()
       if (coupledStripList[i]->check(indent)) fail=true;
 
       // cross-block checks
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (i < coupledStripList.size()-1 && j < coupledStripList.size()) {
          if (coupledStripList[i]->get_name().get_value().compare(coupledStripList[j]->get_name().get_value()) == 0) {
             PetscPrintf(PETSC_COMM_WORLD,"%sERROR2106: name at line %d duplicates the name at line %d.\n",
@@ -6319,7 +6319,7 @@ bool StructureDatabase::checkInclude()
    bool fail=false;
 
    // RectangularWaveguide
-   long unsigned int i=0;
+   size_t i=0;
    while (i < rectangularWaveguideList.size()) {
       if (rectangularWaveguideList[i]->checkInclude(indent)) fail=true;
       i++;
@@ -6349,7 +6349,7 @@ bool StructureDatabase::checkLimits()
    if (! controlList[0]->get_checkLimits().get_bool_value()) return fail;
 
    // RectangularWaveguide
-   long unsigned int i=0;
+   size_t i=0;
    while (i < rectangularWaveguideList.size()) {
       if (rectangularWaveguideList[i]->checkLimits()) fail=true;
       i++;
@@ -6375,7 +6375,7 @@ bool StructureDatabase::checkLimits()
 bool StructureDatabase::build_geo()
 {
    // RectangularWaveguide
-   long unsigned int i=0;
+   size_t i=0;
    while (i < rectangularWaveguideList.size()) {
       if (rectangularWaveguideList[i]->get_name().get_value().compare(controlList[0]->get_build().get_value()) == 0) {
          rectangularWaveguideList[i]->build_geo(&geo);
@@ -6413,7 +6413,7 @@ bool StructureDatabase::build_geo()
 bool StructureDatabase::write_geo()
 {
    // RectangularWaveguide
-   long unsigned int i=0;
+   size_t i=0;
    while (i < rectangularWaveguideList.size()) {
       if (rectangularWaveguideList[i]->get_name().get_value().compare(controlList[0]->get_build().get_value()) == 0) {
          if (rectangularWaveguideList[i]->write_geo(indent,controlList[0],&geo)) return true;
@@ -6451,7 +6451,7 @@ bool StructureDatabase::write_geo()
 bool StructureDatabase::write_modes_and_boundaries()
 {
    // RectangularWaveguide
-   long unsigned int i=0;
+   size_t i=0;
    while (i < rectangularWaveguideList.size()) {
       if (rectangularWaveguideList[i]->get_name().get_value().compare(controlList[0]->get_build().get_value()) == 0) {
          if (rectangularWaveguideList[i]->write_modes_and_boundaries(indent,controlList[0])) return true;
@@ -6492,7 +6492,7 @@ bool StructureDatabase::write_modes_and_boundaries()
 bool StructureDatabase::write_proj()
 {
    // RectangularWaveguide
-   long unsigned int i=0;
+   size_t i=0;
    while (i < rectangularWaveguideList.size()) {
       if (rectangularWaveguideList[i]->get_name().get_value().compare(controlList[0]->get_build().get_value()) == 0) {
          if (rectangularWaveguideList[i]->write_OpenParEM2D_proj(indent)) return true;
@@ -6532,7 +6532,7 @@ bool StructureDatabase::write_proj()
 
 StructureDatabase::~StructureDatabase()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < controlList.size()) {
       delete controlList[i];
       i++;

@@ -38,9 +38,9 @@ void FrequencyPlan::sort()
    bool found=true;
    while (found) {
       found=false;
-      unsigned long int i=0;
+      size_t i=0;
       while (i < planList.size()-1) {
-         unsigned long int j=i+1;
+         size_t j=i+1;
          while (planList[i]->get_active() && j < planList.size()) {
             if (planList[j]->get_active() && planList[i]->get_frequency() > planList[j]->get_frequency()) {
                found=true;
@@ -59,9 +59,9 @@ void FrequencyPlan::sort()
 // eliminate duplicates
 void FrequencyPlan::eliminateDuplicates()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < planList.size()-1) {
-      unsigned long int j=i+1;
+      size_t j=i+1;
       while (planList[i]->get_active() && j < planList.size()) {
          if (planList[j]->get_active() && abs(planList[i]->get_frequency()-planList[j]->get_frequency())/planList[j]->get_frequency() < 1e-14) {
             if (planList[j]->get_refinementPriority() > 0) {
@@ -85,7 +85,7 @@ void FrequencyPlan::eliminateDuplicates()
 
 void FrequencyPlan::setAllRefineRestart()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < planList.size()) {
       if (planList[i]->get_active()) {
          planList[i]->set_refinementPriority((int)i+1);
@@ -97,7 +97,7 @@ void FrequencyPlan::setAllRefineRestart()
 
 void FrequencyPlan::setLowRefinementPriority (int priority)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < planList.size()) {
       if (planList[i]->get_active()) {
          planList[i]->set_refinementPriority(priority);
@@ -111,7 +111,7 @@ void FrequencyPlan::setLowRefinementPriority (int priority)
 
 void FrequencyPlan::setHighRefinementPriority (int priority)
 {
-   long unsigned int i=planList.size()-1;
+   size_t i=planList.size()-1;
    while (i >= 0) {
       if (planList[i]->get_active()) {
          planList[i]->set_refinementPriority(priority);
@@ -125,15 +125,15 @@ void FrequencyPlan::setHighRefinementPriority (int priority)
 }
 
 // ToDo: Add in the stop frequency for linear and log plans to guarantee that they are included.
-bool FrequencyPlan::assemble(char *refinement_frequency, unsigned long int inputFrequencyPlansCount, struct inputFrequencyPlan *inputFrequencyPlans)
+bool FrequencyPlan::assemble(char *refinement_frequency, size_t inputFrequencyPlansCount, struct inputFrequencyPlan *inputFrequencyPlans)
 {
-   unsigned long int LIMIT=10000000;
+   size_t LIMIT=10000000;
    refinedCount=0;
    hasRefined=false;
    int refinementPriority=1;
 
    // add in the frequencies from the frequency plans in projData
-   unsigned long int i=0;
+   size_t i=0;
    while (i < inputFrequencyPlansCount) {
       if (inputFrequencyPlans[i].type == 0) {
          double frequency=inputFrequencyPlans[i].start;
@@ -254,7 +254,7 @@ bool FrequencyPlan::assemble(char *refinement_frequency, unsigned long int input
 
 bool FrequencyPlan::is_refining ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < planList.size()) {
       if (planList[i]->get_active() && planList[i]->get_refinementPriority() > 0) return true;
       i++;
@@ -269,10 +269,10 @@ FrequencyPlanPoint* FrequencyPlan::get_frequency (char *refinement_frequency, do
 
       // get the next frequency that is refining with the lowest priority
 
-      long unsigned int refinementIndex=0;
+      size_t refinementIndex=0;
       int refinementPriority=INT_MAX;
       bool foundRefinement=false;
-      long unsigned int i=0;
+      size_t i=0;
       while (i < planList.size()) {
          if (planList[i]->get_active() && !planList[i]->get_simulated() && planList[i]->get_refinementPriority() > 0) {
             foundRefinement=true;
@@ -306,7 +306,7 @@ FrequencyPlanPoint* FrequencyPlan::get_frequency (char *refinement_frequency, do
 
    // re-run frequencies if the mesh size has changed
    if (!hasRefined && refinedCount > 1) {
-      long unsigned int i=0;
+      size_t i=0;
       while (i < planList.size()) {
          if (planList[i]->get_active() && planList[i]->get_meshSize() != *meshSize) planList[i]->set_simulated(false);
          i++;
@@ -317,7 +317,7 @@ FrequencyPlanPoint* FrequencyPlan::get_frequency (char *refinement_frequency, do
    hasRefined=true;
 
    // get the next available frequency
-   long unsigned int i=0;
+   size_t i=0;
    while (i < planList.size()) {
       if (planList[i]->get_active() && !planList[i]->get_simulated()) {
          *frequency=planList[i]->get_frequency();
@@ -337,7 +337,7 @@ void FrequencyPlan::print () {
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"   ---------------------------------------------\n");
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"         frequency   refinement priority restart\n");
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"   ---------------------------------------------\n");
-   long unsigned int i=0;
+   size_t i=0;
    while (i < planList.size()) {
       planList[i]->print();
       i++;
@@ -347,7 +347,7 @@ void FrequencyPlan::print () {
 
 FrequencyPlan::~FrequencyPlan()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < planList.size()) {
       delete planList[i];
       i++;

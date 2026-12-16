@@ -122,7 +122,7 @@ void Fields::flipSign ()
 // field = false for Efield
 // field = true  for Hfield
 // allocates eVecRe and eVecIm, and these need to be freed elsewhere
-bool Fields::loadEigenvector (fem2D *fem, long unsigned int mode, bool field, double **eVecRe, double **eVecIm)
+bool Fields::loadEigenvector (fem2D *fem, size_t mode, bool field, double **eVecRe, double **eVecIm)
 {
    char filename[128];
    string line;
@@ -206,7 +206,7 @@ bool Fields::loadEigenvector (fem2D *fem, long unsigned int mode, bool field, do
    return false;
 }
 
-bool Fields::build (fem2D *fem, long unsigned int mode)
+bool Fields::build (fem2D *fem, size_t mode)
 {
    bool HFIELD=true;
    bool EFIELD=false;
@@ -289,7 +289,7 @@ void Fields::updateGrids()
 }
 
 // save the results for ParaView
-void Fields::saveParaView(fem2D *fem, long unsigned int index, bool isModal)
+void Fields::saveParaView(fem2D *fem, size_t index, bool isModal)
 {
    if (!fem->projData->project_save_fields) return;
 
@@ -321,7 +321,7 @@ void Fields::saveParaView(fem2D *fem, long unsigned int index, bool isModal)
    delete pd;
 }
 
-void saveInitialGuess(HypreParVector *hpv, fem2D *fem, long unsigned int mode, string name)
+void saveInitialGuess(HypreParVector *hpv, fem2D *fem, size_t mode, string name)
 {
    PetscMPIInt rank,size;
    MPI_Comm_rank(PETSC_COMM_WORLD, &rank);
@@ -387,7 +387,7 @@ void saveInitialGuess(HypreParVector *hpv, fem2D *fem, long unsigned int mode, s
 }
 
 // write as initial guess for the next iteration
-void Fields::writeInitialGuess (fem2D *fem, long unsigned int mode)
+void Fields::writeInitialGuess (fem2D *fem, size_t mode)
 {
    HypreParVector *hpv_Et_re=grid_Et_re->GetTrueDofs();
    saveInitialGuess(hpv_Et_re,fem,mode,"Et_re");
@@ -679,7 +679,7 @@ bool getFieldValues (int numPoints, ParMesh *pmesh, DenseMatrix *points, ParGrid
 // field = true  => magnetic field
 complex<double> Fields::calculateLineIntegral (fem2D *fem, Boundary *boundary, BoundaryDatabase *boundaryDatabase, BorderDatabase *borderDatabase, bool field)
 {
-   long unsigned int max=-1;
+   size_t max=-1;
    ParGridFunction *grid_t_re, *grid_t_im;
    vector<complex<double>> fieldValuesX,fieldValuesY;
    double xi1,yi1,xi2,yi2,segmentLength;
@@ -710,13 +710,13 @@ complex<double> Fields::calculateLineIntegral (fem2D *fem, Boundary *boundary, B
    test_attribute.boundary=boundary->get_attribute();
    test_attribute.path=-1;
    test_attribute.segment=-1;
-   long unsigned int boundary_index=borderDatabase->exists_test_boundary_only(test_attribute);
+   size_t boundary_index=borderDatabase->exists_test_boundary_only(test_attribute);
    bool on_border=true;
    if (boundary_index == max) on_border=false;
    //on_border=false;  // to force numerical integration
 
    // loop through the paths
-   long unsigned int iPath=0;
+   size_t iPath=0;
    while (iPath < boundary->get_path_size()) {
 
       bool reverse=boundary->get_reverse(iPath);
@@ -726,13 +726,13 @@ complex<double> Fields::calculateLineIntegral (fem2D *fem, Boundary *boundary, B
 
       // loop through the path segments
 
-      long unsigned int limit=path->get_points_size();
+      size_t limit=path->get_points_size();
       if (path->is_closed()) limit++;
 
       struct point p1;
       struct point p2=path->get_point_value(0);
 
-      long unsigned int j=1;
+      size_t j=1;
       while (j < limit) {
 
          p1=point_copy(p2);
@@ -759,7 +759,7 @@ complex<double> Fields::calculateLineIntegral (fem2D *fem, Boundary *boundary, B
             fem->border_attributes=0;
 
             // add back in this border, path, and segment
-            long unsigned int k=0;
+            size_t k=0;
             while (k < borderDatabase->get_size()) {
                Border *border=borderDatabase->get_border(k);
                if ((int)border->get_mode(boundary->get_mode()).boundary == boundary->get_attribute() && 
@@ -916,12 +916,12 @@ double Fields::calculatePerturbationalLoss(fem2D *fem, BoundaryDatabase *boundar
    string indent="   ";
    double perturbationalLoss=0;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < borderDatabase->get_size()) {
       // find the boundary associated with this border
       Border *border=borderDatabase->get_border(i);
       if (border->has_boundary()) {
-         long unsigned int boundary_index=border->get_boundary().boundary;
+         size_t boundary_index=border->get_boundary().boundary;
          Boundary *boundary=boundaryDatabase->get_boundary(boundary_index);
          if (boundary->is_surface_impedance()) {
             // get the surface impedance
@@ -1182,7 +1182,7 @@ void Fields::print()
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"         yScale=%g\n",yScale);
 }
 
-void Fields::save_grid_E(long unsigned int i)
+void Fields::save_grid_E(size_t i)
 {
    char filename[128];
 
@@ -1200,7 +1200,7 @@ void Fields::save_grid_E(long unsigned int i)
 
 }
 
-void Fields::saveAsOne_grid_E(long unsigned int i)
+void Fields::saveAsOne_grid_E(size_t i)
 {
    char filename[128];
 
@@ -1258,7 +1258,7 @@ void Mode::saveParaView(fem2D *fem)
 // ToDo: write a custom integrator to enable adaptive meshing on the total electric field
 bool Mode::ZZrefineMesh (fem2D *fem, ConvergenceDatabase *convergenceDatabase)
 {
-   long unsigned int i;
+   size_t i;
    int j;
    bool use_initial_guess=true;
    int rank,size;
@@ -1393,9 +1393,9 @@ bool Mode::ZZrefineMesh (fem2D *fem, ConvergenceDatabase *convergenceDatabase)
 
    // sort the top errors
    if (rank == 0) {
-      long unsigned int i=0;
-      while (i < (long unsigned int)refinementCount) {
-         long unsigned int k=i+1;
+      size_t i=0;
+      while (i < (size_t)refinementCount) {
+         size_t k=i+1;
          while (k < errors.size()) {
             if (errors[i] < errors[k]) {
                double temp_error=errors[i];
@@ -1496,12 +1496,12 @@ void Mode::calculatePz (fem2D *fem)
 void Mode::calculateVoltages (fem2D *fem, BoundaryDatabase *boundaryDatabase, BorderDatabase *borderDatabase)
 {
    voltage.clear();
-   long unsigned int i=0;
-   while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+   size_t i=0;
+   while (i < (size_t)fem->projData->solution_active_mode_count) {
 
       // loop through the boundary definitions
       bool found=false;
-      long unsigned int j=0;
+      size_t j=0;
       while (j < boundaryDatabase->get_boundary_size()) {
 
          // pick off voltage definitions for the given mode
@@ -1522,12 +1522,12 @@ void Mode::calculateVoltages (fem2D *fem, BoundaryDatabase *boundaryDatabase, Bo
 void Mode::calculateCurrents (fem2D *fem, BoundaryDatabase *boundaryDatabase, BorderDatabase *borderDatabase)
 {
    current.clear();
-   long unsigned int i=0;
-   while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+   size_t i=0;
+   while (i < (size_t)fem->projData->solution_active_mode_count) {
 
       // loop through the boundary definitions
       bool found=false;
-      long unsigned int j=0;
+      size_t j=0;
       while (j < boundaryDatabase->get_boundary_size()) {
 
          // pick off current definitions for the given mode
@@ -1550,7 +1550,7 @@ void Mode::flipFieldSign ()
 {
    fields->flipSign();
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < voltage.size()) {
       if (voltage[i] != complex<double>(DBL_MAX,DBL_MAX)) voltage[i]=-voltage[i];
       i++;
@@ -1612,7 +1612,7 @@ bool Mode::calculateModalCurrent (fem2D *fem)
 
       // check for valid currents
       validCurrent=true;
-      long unsigned int k=0;
+      size_t k=0;
       while (k < current.size()) {
          if (current[k] == complex<double>(DBL_MAX,DBL_MAX)) {
             validCurrent=false;
@@ -1633,7 +1633,7 @@ bool Mode::calculateModalCurrent (fem2D *fem)
          complex<double> return_current=0;
          mode_current=0;
 
-         long unsigned int k=0;
+         size_t k=0;
          while (k < current.size()) {
             double sign=-1;
             if (real(current[k]) >= 0) sign=1;
@@ -1722,7 +1722,7 @@ bool Mode::calculateModalVoltage (fem2D *fem)
 
          // check for valid voltages
          validVoltage=true;
-         long unsigned int k=0;
+         size_t k=0;
          while (k < voltage.size()) {
             if (voltage[k] == complex<double>(DBL_MAX,DBL_MAX)) {
                validVoltage=false;
@@ -1740,7 +1740,7 @@ bool Mode::calculateModalVoltage (fem2D *fem)
             }
 
             mode_voltage=0;
-            long unsigned int k=0;
+            size_t k=0;
             while (k < voltage.size()) {
                double realVal=matrixGetRealValue(fem->Tv,modeNumber+n*k);
                double imagVal=matrixGetImagValue(fem->Tv,modeNumber+n*k);
@@ -1798,7 +1798,7 @@ void Mode::print()
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"   this=%p\b",this);
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"   modeNumber=%ld\n",modeNumber);
 
-   unsigned long int i=0;
+   size_t i=0;
    while (i < current.size()) {
       prefix(); PetscPrintf(PETSC_COMM_WORLD,"   current[%ld]=(%g,%g)\n",i,real(current[i]),imag(current[i]));
       i++;
@@ -1826,13 +1826,13 @@ void Mode::print()
    fields->print();
 }
 
-void Mode::save_grid_E (long unsigned int i)
+void Mode::save_grid_E (size_t i)
 {
    if (fields == nullptr) return;
    fields->save_grid_E(i);
 }
 
-void Mode::saveAsOne_grid_E (long unsigned int i)
+void Mode::saveAsOne_grid_E (size_t i)
 {
    if (fields == nullptr) return;
    fields->saveAsOne_grid_E(i);
@@ -1854,8 +1854,8 @@ Mode::~Mode()
 
 bool ModeDatabase::buildFields(fem2D *fem, double *alpha, double *beta)
 {
-   long unsigned int i=0;
-   while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+   size_t i=0;
+   while (i < (size_t)fem->projData->solution_active_mode_count) {
       Mode *mode=new Mode();
       modeList.push_back(mode);
 
@@ -1871,8 +1871,8 @@ bool ModeDatabase::buildFields(fem2D *fem, double *alpha, double *beta)
 
 void ModeDatabase::saveParaView(fem2D *fem)
 {
-   long unsigned int i=0;
-   while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+   size_t i=0;
+   while (i < (size_t)fem->projData->solution_active_mode_count) {
       modeList[i]->saveParaView(fem);
       i++;
    }
@@ -1882,8 +1882,8 @@ bool ModeDatabase::ZZrefineMeshes (fem2D *fem, ConvergenceDatabase *convergenceD
 {
    bool use_initial_guess=false;
 
-   long unsigned int i=0;
-   while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+   size_t i=0;
+   while (i < (size_t)fem->projData->solution_active_mode_count) {
       use_initial_guess=modeList[i]->ZZrefineMesh(fem,convergenceDatabase);
 
       // update fespaces
@@ -1892,8 +1892,8 @@ bool ModeDatabase::ZZrefineMeshes (fem2D *fem, ConvergenceDatabase *convergenceD
       fem->fespace_L2->Update();
 
       // update the grids
-      long unsigned int j=0;
-      while (j < (long unsigned int)fem->projData->solution_active_mode_count) {
+      size_t j=0;
+      while (j < (size_t)fem->projData->solution_active_mode_count) {
          modeList[j]->updateGrids(fem);
          j++;
       }
@@ -1908,8 +1908,8 @@ bool ModeDatabase::ZZrefineMeshes (fem2D *fem, ConvergenceDatabase *convergenceD
 
 void ModeDatabase::writeInitialGuess (fem2D *fem)
 {
-   long unsigned int i=0;
-   while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+   size_t i=0;
+   while (i < (size_t)fem->projData->solution_active_mode_count) {
       modeList[i]->writeInitialGuess (fem);
       i++;
    }
@@ -1917,8 +1917,8 @@ void ModeDatabase::writeInitialGuess (fem2D *fem)
 
 void ModeDatabase::calculatePz(fem2D *fem)
 {
-   long unsigned int i=0;
-   while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+   size_t i=0;
+   while (i < (size_t)fem->projData->solution_active_mode_count) {
       modeList[i]->calculatePz(fem);
       i++;
    }
@@ -1926,9 +1926,9 @@ void ModeDatabase::calculatePz(fem2D *fem)
 
 void ModeDatabase::calculateVandI (fem2D *fem, BoundaryDatabase *boundaryDatabase, BorderDatabase *borderDatabase)
 {
-   long unsigned int n=fem->projData->solution_active_mode_count;
+   size_t n=fem->projData->solution_active_mode_count;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < n) {
       modeList[i]->calculateCurrents(fem,boundaryDatabase,borderDatabase);
       modeList[i]->calculateVoltages(fem,boundaryDatabase,borderDatabase);
@@ -1938,14 +1938,14 @@ void ModeDatabase::calculateVandI (fem2D *fem, BoundaryDatabase *boundaryDatabas
 
 bool ModeDatabase::calculateModalVandI (fem2D *fem)
 {
-   long unsigned int i=0;
-   while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+   size_t i=0;
+   while (i < (size_t)fem->projData->solution_active_mode_count) {
       if (modeList[i]->calculateModalCurrent(fem)) return true;
       i++;
    }
 
    i=0;
-   while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+   while (i < (size_t)fem->projData->solution_active_mode_count) {
       if (modeList[i]->calculateModalVoltage(fem)) return true;
       i++;
    }
@@ -1955,8 +1955,8 @@ bool ModeDatabase::calculateModalVandI (fem2D *fem)
 
 void ModeDatabase::calculateImpedance (fem2D *fem, BoundaryDatabase *boundaryDatabase, BorderDatabase *borderDatabase)
 {
-   long unsigned int i=0;
-   while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+   size_t i=0;
+   while (i < (size_t)fem->projData->solution_active_mode_count) {
       modeList[i]->calculateImpedance(fem);
       i++;
    }
@@ -1966,8 +1966,8 @@ void ModeDatabase::calculateImpedance (fem2D *fem, BoundaryDatabase *boundaryDat
    }
 
    if (fem->projData->debug_show_impedance_details) {
-      long unsigned int i=0;
-      while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+      size_t i=0;
+      while (i < (size_t)fem->projData->solution_active_mode_count) {
          prefix(); PetscPrintf(PETSC_COMM_WORLD,"               %3ld",i+1);
          Mode *mode=modeList[i];
 
@@ -1990,8 +1990,8 @@ void ModeDatabase::calculateImpedance (fem2D *fem, BoundaryDatabase *boundaryDat
 
 bool ModeDatabase::calculatePerturbationalLoss(fem2D *fem, BoundaryDatabase *boundaryDatabase, BorderDatabase *borderDatabase, MaterialDatabase *materialDatabase)
 {
-   long unsigned int i=0;
-   while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+   size_t i=0;
+   while (i < (size_t)fem->projData->solution_active_mode_count) {
       if (modeList[i]->calculatePerturbationalLoss(fem,boundaryDatabase,borderDatabase,materialDatabase)) return true;
       i++;
    }
@@ -2000,8 +2000,8 @@ bool ModeDatabase::calculatePerturbationalLoss(fem2D *fem, BoundaryDatabase *bou
 
 void ModeDatabase::calculateFieldPoints (fem2D *fem, FieldPointDatabase *fieldPointDatabase)
 {
-   long unsigned int i=0;
-   while (i < (long unsigned int)fem->projData->solution_active_mode_count) {
+   size_t i=0;
+   while (i < (size_t)fem->projData->solution_active_mode_count) {
       modeList[i]->calculateFieldPoints (fem,fieldPointDatabase);
       i++;
    }
@@ -2010,12 +2010,12 @@ void ModeDatabase::calculateFieldPoints (fem2D *fem, FieldPointDatabase *fieldPo
 // sort degenerate modes by power
 void ModeDatabase::sort (fem2D *fem)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()-1) {
       bool found=true;
       while (found) {
          found=false;
-         long unsigned int j=i+1;
+         size_t j=i+1;
          while (j < modeList.size()) {
             complex<double> gamma_i=modeList[i]->get_gamma();
             complex<double> gamma_j=modeList[j]->get_gamma();
@@ -2044,7 +2044,7 @@ void ModeDatabase::sort (fem2D *fem)
                   modeList[i]=modeList[j];
                   modeList[j]=temp;
 
-                  long unsigned int mode=modeList[i]->get_modeNumber();
+                  size_t mode=modeList[i]->get_modeNumber();
                   modeList[i]->set_modeNumber(modeList[j]->get_modeNumber());
                   modeList[j]->set_modeNumber(mode);
 
@@ -2064,8 +2064,8 @@ void ModeDatabase::print()
              PetscPrintf(PETSC_COMM_WORLD,"   this=%p\n",this);
              PetscPrintf(PETSC_COMM_WORLD,"   modeList.size=%ld\n",modeList.size());
 
-   long unsigned int i=0;
-   while (i < (long unsigned int)modeList.size()) {
+   size_t i=0;
+   while (i < (size_t)modeList.size()) {
       modeList[i]->print();
       i++;
    }
@@ -2073,8 +2073,8 @@ void ModeDatabase::print()
 
 void ModeDatabase::save_grid_E()
 {
-   long unsigned int i=0;
-   while (i < (long unsigned int)modeList.size()) {
+   size_t i=0;
+   while (i < (size_t)modeList.size()) {
       modeList[i]->save_grid_E(i);
       i++;
    }
@@ -2082,8 +2082,8 @@ void ModeDatabase::save_grid_E()
 
 void ModeDatabase::saveAsOne_grid_E()
 {
-   long unsigned int i=0;
-   while (i < (long unsigned int)modeList.size()) {
+   size_t i=0;
+   while (i < (size_t)modeList.size()) {
       modeList[i]->saveAsOne_grid_E(i);
       i++;
    }
@@ -2091,7 +2091,7 @@ void ModeDatabase::saveAsOne_grid_E()
 
 ModeDatabase::~ModeDatabase()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       delete modeList[i];
       i++;
@@ -2299,7 +2299,7 @@ PetscInt* fem2D::get_ess_tdof_ND(BoundaryDatabase *boundaryDatabase, BorderDatab
    border_attributes=1;
 
    // loop through the borders to find and eliminate the PMC boundaries
-   long unsigned int j=0;
+   size_t j=0;
    while (j < borderDatabase->get_size()) {
       Border *border=borderDatabase->get_border(j);
       if (border->has_boundary()) {
@@ -2343,7 +2343,7 @@ PetscInt* fem2D::get_ess_tdof_H1(BoundaryDatabase *boundaryDatabase, BorderDatab
    border_attributes=1;
 
    // loop through the borders to find and eliminate the PMC boundaries
-   long unsigned int j=0;
+   size_t j=0;
    while (j < borderDatabase->get_size()) {
       Border *border=borderDatabase->get_border(j);
       if (border->has_boundary()) {
@@ -2498,7 +2498,7 @@ Result* fem2D::updateResults(ResultDatabase *resultDatabase, ConvergenceDatabase
    result->set_modeCount(projData->solution_active_mode_count);
    result->set_modalImpedanceCalculation(is_modal_impedance(projData->solution_impedance_calculation));
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeDatabase.get_size()) {
       Mode *mode=modeDatabase.get_mode(i);
       if (mode) {

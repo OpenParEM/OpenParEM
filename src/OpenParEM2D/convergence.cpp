@@ -40,7 +40,7 @@ void Convergence::push (double value)
    if (results.size() <= number_of_passes) return;
 
    bool failed=false;
-   long unsigned int passes=0;
+   size_t passes=0;
    while (passes < number_of_passes) {
       int index=results.size()-number_of_passes+passes;
       last_error=fabs((results[index]-results[index-1])/results[index]);
@@ -56,7 +56,7 @@ bool Convergence::has_progress ()
 {
    bool has_progress=false;
 
-   long unsigned int passes=0;
+   size_t passes=0;
    while (passes < number_of_passes) {
       int index=results.size()-number_of_passes+passes;
 
@@ -72,7 +72,7 @@ bool Convergence::has_progress ()
 
 void Convergence::show_progress ()
 {
-   long unsigned int passes=0;
+   size_t passes=0;
    while (passes < number_of_passes) {
       int index=results.size()-number_of_passes+passes;
 
@@ -107,7 +107,7 @@ void ConvergenceDatabase::initialize (int size, int number_of_passes, char *refi
 
 bool ConvergenceDatabase::is_converged()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < convergenceList.size()) {
       if (! convergenceList[i]->is_converged()) return false;
       i++;
@@ -118,7 +118,7 @@ bool ConvergenceDatabase::is_converged()
 int ConvergenceDatabase::is_converged_count()
 {
    int count=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < convergenceList.size()) {
       if (convergenceList[i]->is_converged()) count++;
       i++;
@@ -134,7 +134,7 @@ bool ConvergenceDatabase::is_converged(int mode)
 
 void ConvergenceDatabase::set_not_converged()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < convergenceList.size()) {
       convergenceList[i]->set_not_converged();
       i++;
@@ -144,7 +144,7 @@ void ConvergenceDatabase::set_not_converged()
 double ConvergenceDatabase::get_last_error()
 {
    double error=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < convergenceList.size()) {
       if (fabs(convergenceList[i]->get_last_error()) > fabs(error)) error=convergenceList[i]->get_last_error();
       i++;
@@ -156,7 +156,7 @@ void ConvergenceDatabase::show_progress()
 {
    // see if there is any progress to show
    bool has_progress=false;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < convergenceList.size()) {
       if (convergenceList[i]->has_progress()) {has_progress=true; break;}
       i++;
@@ -195,7 +195,7 @@ void ConvergenceDatabase::push(int mode, complex<double> Zo, double alpha, doubl
 
 ConvergenceDatabase::~ConvergenceDatabase()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < convergenceList.size()) {
       delete convergenceList[i];
       i++;

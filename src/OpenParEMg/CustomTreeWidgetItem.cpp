@@ -397,10 +397,10 @@ void BaseItem::save (std::ofstream *out)
     setModified(false);
 }
 
-void BaseItem::addSport (long unsigned int sport) {mw->sportNumbers.add(sport);}
-void BaseItem::removeSport (long unsigned int sport) {mw->sportNumbers.remove(sport);}
-bool BaseItem::isAssignedSport (long unsigned int sport) {return mw->sportNumbers.isAssigned(sport);}
-long unsigned int BaseItem::nextSport () {return mw->sportNumbers.next();}
+void BaseItem::addSport (size_t sport) {mw->sportNumbers.add(sport);}
+void BaseItem::removeSport (size_t sport) {mw->sportNumbers.remove(sport);}
+bool BaseItem::isAssignedSport (size_t sport) {return mw->sportNumbers.isAssigned(sport);}
+size_t BaseItem::nextSport () {return mw->sportNumbers.next();}
 
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -663,7 +663,7 @@ void DrawingItem::setTip ()
 
 void DrawingItem::promoteChildren ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < getChildrenSize()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(getChild(i));
         if (drawingItem) {
@@ -683,7 +683,7 @@ void DrawingItem::promoteChildren ()
 
 void DrawingItem::demoteChildren ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < getChildrenSize()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(getChild(i));
         if (drawingItem) {
@@ -2074,7 +2074,7 @@ void PathItem::removeLinkedItem (BaseItem *item)
 {
     if (!item) return;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < linkedItems.size()) {
         if (linkedItems[i] == item) {
             linkedItems.erase(linkedItems.begin()+i);
@@ -2233,7 +2233,7 @@ void PathItem::undo ()
 
         setText(0,getShapeData()->get_name());
 
-        long unsigned int i=0;
+        size_t i=0;
         while (i < linkedItems_size()) {
             PortItem *portItem=dynamic_cast<PortItem *>(get_linkedItem(i));
             if (portItem) portItem->setSolidColor();
@@ -2276,7 +2276,7 @@ void PathItem::rename (QString name)
     BaseItem::rename(name);
 
     // reset colors
-    long unsigned int i=0;
+    size_t i=0;
     while (i < linkedItems_size()) {
         PortItem *portItem=dynamic_cast<PortItem *>(get_linkedItem(i));
         if (portItem) portItem->setSolidColor();
@@ -2359,7 +2359,7 @@ void PathItem::redo ()
 
         setText(0,getShapeData()->get_name());
 
-        long unsigned int i=0;
+        size_t i=0;
         while (i < linkedItems_size()) {
             PortItem *portItem=dynamic_cast<PortItem *>(get_linkedItem(i));
             if (portItem) portItem->setSolidColor();
@@ -2812,7 +2812,7 @@ void BoundaryItem::fillMaterialWidget ()
                 const QSignalBlocker blockerMaterial(itemMaterial);
                 if (mw->materialDatabase) {
                     itemMaterial->clear();
-                    long unsigned int j=0;
+                    size_t j=0;
                     while (j < mw->materialDatabase->get_size()) {
                         Material *material=mw->materialDatabase->get_material(j);
                         if (material->is_conductor()) {
@@ -2879,7 +2879,7 @@ void BoundaryItem::insertItemWidgets (BaseItem *itemType, BaseItem *itemWaveImpe
         CustomComboBox *comboMaterial=new CustomComboBox();
         const QSignalBlocker blockerMaterial(comboMaterial);
         if (mw->materialDatabase) {
-            long unsigned int i=0;
+            size_t i=0;
             while (i < mw->materialDatabase->get_size()) {
                 Material *material=mw->materialDatabase->get_material(i);
                 if (material->is_conductor()) {
@@ -3877,14 +3877,14 @@ void PortItem::setImpedanceDefinitionOptions ()
 
 bool PortItem::hasNet (QString net)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < childCount()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(child(i));
         if (modeItem && modeItem->text(0).compare(net) == 0) return true;
 
         DiffPairItem *diffPairItem=dynamic_cast<DiffPairItem *>(child(i));
         if (diffPairItem) {
-            long unsigned int j=0;
+            size_t j=0;
             while (j < diffPairItem->childCount()) {
                 ModeItem *modeItem=dynamic_cast<ModeItem *>(diffPairItem->child(j));
                 if (modeItem && modeItem->text(0).compare(net) == 0) return true;
@@ -3900,11 +3900,11 @@ bool PortItem::hasNet (QString net)
 
 void PortItem::selectVoltageVIItem ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < childCount()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(child(i));
         if (modeItem) {
-            long unsigned int j=0;
+            size_t j=0;
             while (j < modeItem->childCount()) {
                 VIItem *viItem=dynamic_cast<VIItem *>(modeItem->child(j));
                 if (viItem && viItem->is_voltage()) {
@@ -3917,11 +3917,11 @@ void PortItem::selectVoltageVIItem ()
 
         DiffPairItem *diffPairItem=dynamic_cast<DiffPairItem *>(child(i));
         if (diffPairItem) {
-            long unsigned int j=0;
+            size_t j=0;
             while (j < diffPairItem->childCount()) {
                 ModeItem *modeItem=dynamic_cast<ModeItem *>(child(j));
                 if (modeItem) {
-                    long unsigned int k=0;
+                    size_t k=0;
                     while (k < modeItem->childCount()) {
                         VIItem *viItem=dynamic_cast<VIItem *>(modeItem->child(k));
                         if (viItem && viItem->is_voltage()) {
@@ -3941,11 +3941,11 @@ void PortItem::selectVoltageVIItem ()
 
 void PortItem::selectCurrentVIItem ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < childCount()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(child(i));
         if (modeItem) {
-            long unsigned int j=0;
+            size_t j=0;
             while (j < modeItem->childCount()) {
                 VIItem *viItem=dynamic_cast<VIItem *>(modeItem->child(j));
                 if (viItem && viItem->is_current()) {
@@ -3958,11 +3958,11 @@ void PortItem::selectCurrentVIItem ()
 
         DiffPairItem *diffPairItem=dynamic_cast<DiffPairItem *>(child(i));
         if (diffPairItem) {
-            long unsigned int j=0;
+            size_t j=0;
             while (j < diffPairItem->childCount()) {
                 ModeItem *modeItem=dynamic_cast<ModeItem *>(child(j));
                 if (modeItem) {
-                    long unsigned int k=0;
+                    size_t k=0;
                     while (k < modeItem->childCount()) {
                         VIItem *viItem=dynamic_cast<VIItem *>(modeItem->child(k));
                         if (viItem && viItem->is_current()) {
@@ -4666,7 +4666,7 @@ bool VIItem::isValidInsertSelectedPath ()
     int VIcount=0;
     int pathCount=0;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < mw->ui->drawingWindow->get_selectedItems_size()) {
         BaseItem *baseItem=mw->ui->drawingWindow->get_selectedItem(i);
         if (baseItem) {
@@ -4919,7 +4919,7 @@ DiffPairItem::DiffPairItem (OpenParEMg *mw_, PortItem *portItem_, ModeItem *pMod
 
 bool DiffPairItem::isValidShow ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < mw->ui->drawingWindow->get_selectedItems_size()) {
         DiffPairItem *diffPairItem=dynamic_cast<DiffPairItem *>(mw->ui->drawingWindow->get_selectedItem(i));
         if (diffPairItem && diffPairItem->is_diffpair()) {
@@ -4938,7 +4938,7 @@ bool DiffPairItem::isValidShow ()
 
 bool DiffPairItem::isValidHide ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < mw->ui->drawingWindow->get_selectedItems_size()) {
         DiffPairItem *diffPairItem=dynamic_cast<DiffPairItem *>(mw->ui->drawingWindow->get_selectedItem(i));
         if (diffPairItem && diffPairItem->is_diffpair()) {
@@ -5034,7 +5034,7 @@ void DiffPairItem::del ()
 
 void DiffPairItem::promoteChildren ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < getChildrenSize()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(getChild(i));
         if (modeItem) {
@@ -5051,7 +5051,7 @@ void DiffPairItem::promoteChildren ()
 
 void DiffPairItem::demoteChildren ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < getChildrenSize()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(getChild(i));
         if (modeItem) {

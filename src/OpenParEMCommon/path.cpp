@@ -444,10 +444,10 @@ void test_is_point_on_line ()
 
 }
 
-bool mergePaths (std::vector<Path *> *pathList, std::vector<long unsigned int> *pathIndexList, std::vector<bool> *reverseList, std::string boundaryType, std::string boundaryName, Path **mergedPath, double tol)
+bool mergePaths (std::vector<Path *> *pathList, std::vector<size_t> *pathIndexList, std::vector<bool> *reverseList, std::string boundaryType, std::string boundaryName, Path **mergedPath, double tol)
 {
    bool fail=false;
-   long unsigned int i;
+   size_t i;
 
    // nothing to work on
    if (pathIndexList->size() == 0) return fail;
@@ -483,7 +483,7 @@ bool mergePaths (std::vector<Path *> *pathList, std::vector<long unsigned int> *
       Path *path=(*pathList)[(*pathIndexList)[i]];
 
       if ((*reverseList)[i]) {
-         long unsigned int j=path->get_points_size()-1;
+         size_t j=path->get_points_size()-1;
          while (j >= 0) {
             // always add the point to a new path
             if ((*mergedPath)->get_points_size() == 0) (*mergedPath)->push_point(path->get_point(j)->clone());           
@@ -497,7 +497,7 @@ bool mergePaths (std::vector<Path *> *pathList, std::vector<long unsigned int> *
             j--;
          }
       } else {
-         long unsigned int j=0;
+         size_t j=0;
          while (j < path->get_points_size()) {
             // always add the point to a new path
             if ((*mergedPath)->get_points_size() == 0) (*mergedPath)->push_point(path->get_point(j)->clone());
@@ -523,7 +523,7 @@ bool mergePaths (std::vector<Path *> *pathList, std::vector<long unsigned int> *
    // check for duplicate points along the path
    i=0;
    while (i < (*mergedPath)->get_points_size()-1) {
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (j < (*mergedPath)->get_points_size()) {
          if (point_comparison((*mergedPath)->get_point(i)->get_point_value(),(*mergedPath)->get_point(j)->get_point_value(),tol)) {
             struct point p=(*mergedPath)->get_point(i)->get_point_value();
@@ -607,7 +607,7 @@ Path::Path(int startLine_, int endLine_)
 #endif
 }
 
-struct point Path::get_point_value (long unsigned int i)
+struct point Path::get_point_value (size_t i)
 {
    struct point error;
    error.dim=3; error.x=-DBL_MAX; error.y=-DBL_MAX; error.z=-DBL_MAX;
@@ -620,7 +620,7 @@ struct point Path::get_point_value (long unsigned int i)
 
 void Path::offset (struct point delp)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       struct point p=points[i]->get_point_value();
       p=point_addition(p,delp);
@@ -630,7 +630,7 @@ void Path::offset (struct point delp)
 }
 
 // return true if the point is close
-bool Path::compare (long unsigned int i, keywordPair test_point)
+bool Path::compare (size_t i, keywordPair test_point)
 {
    struct point a=points[i]->get_point_value();
    struct point b=test_point.get_point_value();
@@ -642,7 +642,7 @@ void Path::print (std::string indent)
    int dim=0;
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"%sPath %p\n",indent.c_str(),this);
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s   name=%s\n",indent.c_str(),get_name().c_str());
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       struct point p=points[i]->get_point_value();
       if (p.dim == 2) {dim=2; prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s   point=(%g,%g)\n",indent.c_str(),p.x,p.y);}
@@ -687,7 +687,7 @@ void Path::save (std::ofstream *out)
     *out << "Path" << std::endl;
     *out << "   name=" << get_name() << std::endl;
     *out << std::setprecision(15);
-    long unsigned int i=0;
+    size_t i=0;
     while (i < points.size()) {
         struct point p=points[i]->get_point_value();
         if (p.dim == 2) {*out << "   point=(" << p.x << "," << p.y << ")" << std::endl;}
@@ -720,7 +720,7 @@ bool Path::output (std::ofstream *out, int force_dim)
 
    *out << "Path" << std::endl;
    *out << "   name=" << get_name() << std::endl;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       struct point p=points[i]->get_point_value();
       if (force_dim == 2) {*out << std::setprecision(16) << "   point=(" << p.x << "," << p.y << ")" << std::endl;}
@@ -818,7 +818,7 @@ bool Path::checkBoundingBox(mfem::Vector *lowerLeft, mfem::Vector *upperRight, s
 {
    bool fail=false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
 
       bool point_fail=false;
@@ -893,9 +893,9 @@ bool Path::check(std::string *indent)
 }
 
 // returns the segment index for which the line given by pt1,pt2 falls
-long unsigned int Path::is_segmentOnLine (struct point pt1, struct point pt2)
+size_t Path::is_segmentOnLine (struct point pt1, struct point pt2)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (points.size() > 0 && i < points.size()-1) {
       if (is_point_on_line(pt1,points[i]->get_point_value(),points[i+1]->get_point_value(),1e-8) &&
           is_point_on_line(pt2,points[i]->get_point_value(),points[i+1]->get_point_value(),1e-8)) return i;
@@ -907,14 +907,14 @@ long unsigned int Path::is_segmentOnLine (struct point pt1, struct point pt2)
           is_point_on_line(pt2,points[points.size()-1]->get_point_value(),points[0]->get_point_value(),1e-8)) return points.size()-1;
    }
 
-   long unsigned int max=-1;
+   size_t max=-1;
    return max;
 }
 
 double Path::sum_of_angles (struct point pt)
 {
    double theta1=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()-1) {
       theta1+=signed_angle_between_two_lines (pt,points[i]->get_point_value(),points[i+1]->get_point_value(),normal.get_point_value());
       i++;
@@ -937,10 +937,10 @@ void Path::subdivide (Path *test)
 
    newPoints.push_back(test->points[0]->clone());
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()-1) {
 
-      long unsigned int j=0;
+      size_t j=0;
       while (j < test->points.size()-1) {
 
          bool break_on_1=false;
@@ -994,7 +994,7 @@ void Path::subdivide (Path *test)
    }
 
    if (modified) {
-      long unsigned int k=0;
+      size_t k=0;
       while (k < points.size()) {
          delete points[k];
          k++;
@@ -1007,7 +1007,7 @@ void Path::subdivide (Path *test)
          k++;
       }
    } else {
-      long unsigned int k=0;
+      size_t k=0;
       while (k < newPoints.size()) {
          delete newPoints[k];
          k++;
@@ -1037,7 +1037,7 @@ Path* Path::clone()
    newPath->zmin=zmin;
    newPath->normal=normal;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       newPath->points.push_back(points[i]->clone());
       i++;
@@ -1056,7 +1056,7 @@ void Path::calculateBoundingBox()
    ymin=DBL_MAX;
    zmax=-DBL_MAX;
    zmin=DBL_MAX;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       struct point p=points[i]->get_point_value();
       if (p.x > xmax) xmax=p.x;
@@ -1084,8 +1084,8 @@ bool Path::calculateNormal ()
    // find the two consecutive segments with the angle between them closest to 90 degrees
    double theta1=0;
    double smallest_difference=1e30;
-   long unsigned int index=0;
-   long unsigned int i=1;
+   size_t index=0;
+   size_t i=1;
    while (i < points.size()-1) {
       theta1=angle_between_two_lines(points[i]->get_point_value(),points[i-1]->get_point_value(),points[i+1]->get_point_value());
       if (abs(abs(theta1)-M_PI/2) < smallest_difference) {smallest_difference=abs(abs(theta1)-M_PI/2); index=i;}
@@ -1166,7 +1166,7 @@ Path* Path::rotateToXYplane ()
    rotated->cos_phi_=cos(rotated->phi);
    rotated->sin_phi_=sin(rotated->phi);
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < rotated->points.size()) {
       struct point p=rotated->points[i]->get_point_value();
       rotated->rotatePoint(&p);
@@ -1265,7 +1265,7 @@ void Path::rotateToPath (Path *rotatedPath)
 
    if (rotated) return;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       struct point p=get_point_value(i);
       rotatedPath->rotatePoint(&p);
@@ -1290,7 +1290,7 @@ void Path::rotateToPath (Path *rotatedPath, bool spin180degrees)
 
    if (rotated) return;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       struct point p=points[i]->get_point_value();
       rotatedPath->rotatePoint(&p,spin180degrees);
@@ -1315,7 +1315,7 @@ bool Path::is_point_interior (struct point p1)
    if (rotated) rotatePoint(&p1);
 
    // all tetrahedral volumes must be zero to be in the same plane
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()-2) {
       struct point p2=points[i]->get_point_value();
       struct point p3=points[i+1]->get_point_value();
@@ -1338,7 +1338,7 @@ bool Path::is_point_on_path (struct point p)
 
    if (rotated) rotatePoint(&p);
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()-1) {
       if (is_point_on_line(p,points[i]->get_point_value(),points[i+1]->get_point_value(),tol)) return true;
       i++;
@@ -1361,7 +1361,7 @@ bool Path::is_point_inside (struct point p)
 
 bool Path::does_line_intersect (struct point pt1, struct point pt2)
 {
-   long unsigned int i;
+   size_t i;
    if (points.size() == 0) return false;
 
    // check each segment
@@ -1382,7 +1382,7 @@ bool Path::is_path_overlap (Path *test)
 {
    if (test->points.size() == 0) return false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < test->points.size()-1) {
       if (does_line_intersect (test->get_point_value(i),test->get_point_value(i+1))) {
          return true;
@@ -1404,7 +1404,7 @@ bool Path::is_path_inside (Path *test)
     if (!test) return false;
 
    // check for points inside the path
-   long unsigned int i=0;
+   size_t i=0;
    while (i < test->points.size()) {
       if (! is_point_inside(test->get_point_value(i))) return false;
       i++;
@@ -1846,7 +1846,7 @@ bool Path::snapToPoint (struct point p)
         return false;
     }
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < points.size()) {
         if (points[i]->is_close_point(p,tol)) {
             points[i]->set_point_value(p);
@@ -1873,7 +1873,7 @@ bool Path::snapToMeshBoundary (mfem::Mesh *mesh)
       return true;
    }
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       bool found_point=false;
       int j=0;
@@ -1930,7 +1930,7 @@ double Path::area ()
 
    // 2D from now on
 
-   long unsigned int j=0;
+   size_t j=0;
    while (j < path->points.size()-1) {
       struct point p1=path->points[j]->get_point_value();
       struct point p2=path->points[j+1]->get_point_value();
@@ -1955,7 +1955,7 @@ void Path::reverseOrder ()
 {
    std::vector<keywordPair *> reversed_points;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       reversed_points.push_back(points[points.size()-1-i]);
       i++;
@@ -1982,7 +1982,7 @@ bool Path::lineIntersects (struct point a, struct point b)
    double volume_b=0;
 
    struct point p1=points[0]->get_point_value();
-   long unsigned int i=1;
+   size_t i=1;
    while (i < points.size()-1) {
       struct point p2=points[i]->get_point_value();
       struct point p3=points[i+1]->get_point_value();
@@ -2041,7 +2041,7 @@ struct point Path::getInsidePoint ()
       return error_point;
    }
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()-2) {
       struct point p1=points[i]->get_point_value();
       struct point p2=points[i+1]->get_point_value();
@@ -2085,7 +2085,7 @@ TopoDS_Wire Path::create_TopoDS_Wire ()
 
     gp_Pnt v1(points[0]->get_point_value().x,points[0]->get_point_value().y,points[0]->get_point_value().z);
     gp_Pnt v2;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < points.size()-1) {
         v2.SetCoord(points[i+1]->get_point_value().x,points[i+1]->get_point_value().y,points[i+1]->get_point_value().z);
         wireBuilder.Add(BRepBuilderAPI_MakeEdge(v1,v2));
@@ -2124,7 +2124,7 @@ void Path::addFacePoints (TopoDS_Face face)
         wireExplorer.Next();
     }
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < orderedVertices.size()) {
         gp_Pnt pnt=BRep_Tool::Pnt(orderedVertices[i]);
 
@@ -2166,10 +2166,10 @@ void Path::addWirePoints (TopoDS_Wire wire)
     // convert to keyword pairs for the path
 
     set_closed(wire.Closed());
-    long unsigned int upperLimit=vertices.size();
+    size_t upperLimit=vertices.size();
     if (is_closed()) upperLimit--;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < upperLimit) {
         gp_Pnt pnt=BRep_Tool::Pnt(vertices[i]);
         keywordPair *point=new keywordPair();
@@ -2235,7 +2235,7 @@ void Path::create_polywire_item (OpenParEMg *mw, CustomOpenGLWidget *drawingWind
     } else if (points.size() == 2) {
         Line *line=new Line();
 
-        long unsigned int i=0;
+        size_t i=0;
         while (i < points.size()) {
             gp_Pnt pnt(points[i]->get_point_value().x,
                        points[i]->get_point_value().y,
@@ -2257,7 +2257,7 @@ void Path::create_polywire_item (OpenParEMg *mw, CustomOpenGLWidget *drawingWind
     } else {
         Polyline *polyline=new Polyline();
 
-        long unsigned int i=0;
+        size_t i=0;
         while (i < points.size()) {
             gp_Pnt pnt(points[i]->get_point_value().x,
                        points[i]->get_point_value().y,
@@ -2319,7 +2319,7 @@ void Path::create_face_item (OpenParEMg *mw, CustomOpenGLWidget *drawingWindow, 
 
 Path::~Path ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       delete points[i];
       i++;

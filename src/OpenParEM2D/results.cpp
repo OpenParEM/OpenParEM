@@ -35,8 +35,8 @@ void Result::save_result_component (ofstream *out, const char *casename, int fre
    if ((strcmp(result_component,"real_Z") == 0 || strcmp(result_component,"imag_Z") == 0) &&  Z.size() == 0) return;
 
    // continue
-   long unsigned int mode=0;
-   while (mode < (long unsigned int)modeCount) {
+   size_t mode=0;
+   while (mode < (size_t)modeCount) {
 
       double component=DBL_MAX;
       if (strcmp(result_component,"alpha") == 0) component=real(gamma[mode])*NpTodB+alpha_perturbation[mode]/real(Pz[mode])/2*NpTodB;
@@ -85,7 +85,7 @@ void Result::print()
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"   modalImpedanceCalculation=%d\n",modalImpedanceCalculation);
 
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"   alpha=");
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeCount) {
       prefix(); PetscPrintf(PETSC_COMM_WORLD,"%g,",real(gamma[i])*NpTodB+alpha_perturbation[i]/real(Pz[i])/2*NpTodB);
       i++;
@@ -154,7 +154,7 @@ Result::~Result()
 void ResultDatabase::push(Result *Result_) {
 
    // inactivate any prior data at this frequency
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (results[i]->is_active() && fabs(results[i]->get_frequency()-Result_->get_frequency())/Result_->get_frequency() <= tol) {
          results[i]->set_inactive();
@@ -189,7 +189,7 @@ void ResultDatabase::push(Result *Result_) {
          found=false;
          i=0;
          while (i < unique_frequencies.size()-1) {
-            long unsigned int j=i+1;
+            size_t j=i+1;
             while (j < unique_frequencies.size()) {
                if (unique_frequencies[j] < unique_frequencies[i]) {
                   found=true;
@@ -205,10 +205,10 @@ void ResultDatabase::push(Result *Result_) {
    }
 }
 
-long unsigned int ResultDatabase::get_mode_count(double frequency) {
-   long unsigned int mode_max=0;
+size_t ResultDatabase::get_mode_count(double frequency) {
+   size_t mode_max=0;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (fabs(results[i]->get_frequency()-frequency)/results[i]->get_frequency() < tol) {
          if (results[i]->get_modeCount() > mode_max) mode_max=results[i]->get_modeCount();
@@ -221,7 +221,7 @@ long unsigned int ResultDatabase::get_mode_count(double frequency) {
 // get the active result
 Result* ResultDatabase::get_Result(double frequency)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (results[i]->is_active() && fabs(results[i]->get_frequency()-frequency)/results[i]->get_frequency() <= tol) {
          return results[i];
@@ -234,7 +234,7 @@ Result* ResultDatabase::get_Result(double frequency)
 int ResultDatabase::get_iterationTotal(double frequency)
 {
    int sum=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (fabs(results[i]->get_frequency()-frequency)/results[i]->get_frequency() <= tol) sum++;
       i++;
@@ -245,7 +245,7 @@ int ResultDatabase::get_iterationTotal(double frequency)
 // get the active result for a given iteration
 Result* ResultDatabase::get_Result(double frequency, int iteration)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (results[i]->is_active() && fabs(results[i]->get_frequency()-frequency)/results[i]->get_frequency() <= tol) {
          if (results[i]->get_iteration() == iteration) {
@@ -260,7 +260,7 @@ Result* ResultDatabase::get_Result(double frequency, int iteration)
 // update the frequency result with convergence data
 void ResultDatabase::update_convergence(double frequency, bool converged, double error)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (results[i]->is_active() && fabs(results[i]->get_frequency()-frequency)/results[i]->get_frequency() <= tol) {
          run_statistics *run_stats=results[i]->get_run_stats();
@@ -287,7 +287,7 @@ void ResultDatabase::save(struct projectData *projData, const char *projFile)
 
       // sweep through the frequencies
       bool printedHeader=false;
-      long unsigned int i=0;
+      size_t i=0;
       while (i < unique_frequencies.size()) {
 
          ko=2*M_PI*unique_frequencies[i]*sqrt(4.0e-7*M_PI*eps0);
@@ -303,7 +303,7 @@ void ResultDatabase::save(struct projectData *projData, const char *projFile)
             out << "#OpenParEM2D " << projData->version_major << "." << projData->version_minor << "." << projData->version_patch << endl;
             out << "#frequency,iteration,mesh size,matrix size,converged,final error,elapsed time (s),modal impedance calculation,mode count";
 
-            long unsigned int j=0;
+            size_t j=0;
             while (j < result->get_modeCount()) {
                out << ",alpha[" << j+1 << "] db/m";
                out << ",beta[" << j+1 << "]/ko";
@@ -331,7 +331,7 @@ void ResultDatabase::save(struct projectData *projData, const char *projFile)
              << "," << result->get_modalImpedanceCalculation()
              << "," << this->get_mode_count(unique_frequencies[i]);
 
-         long unsigned int j=0;
+         size_t j=0;
          while (j < result->get_modeCount()) {
             out << setprecision(15) << "," << real(result->get_gamma(j))*NpTodB+result->get_alpha_perturbation(j)/real(result->get_Pz(j))/2*NpTodB
                                     << "," << imag(result->get_gamma(j))/ko
@@ -369,7 +369,7 @@ void ResultDatabase::save_as_test(const char *baseName, const char *casename)
       out << "# ResultDatabase::save_as_test" << endl;
 
       // sweep through the frequencies
-      long unsigned int i=0;
+      size_t i=0;
       while (i < unique_frequencies.size()) {
          Result *result=this->get_Result(unique_frequencies[i]);  // gets the active result
          if (result) result->save_as_test (&out, casename, i, &casenumber);
@@ -385,7 +385,7 @@ void ResultDatabase::save_as_test(const char *baseName, const char *casename)
 
 void ResultDatabase::print()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       results[i]->print();
       i++;
@@ -397,7 +397,7 @@ chrono::duration<double> ResultDatabase::frequency_elapsed(double frequency)
 {
    bool started=false;
    chrono::duration<double> total_elapsed=std::chrono::seconds(0);
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
 
       if (fabs(results[i]->get_frequency()-frequency)/results[i]->get_frequency() <= tol) {
@@ -416,7 +416,7 @@ chrono::duration<double> ResultDatabase::frequency_elapsed(double frequency)
 
 ResultDatabase::~ResultDatabase ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       delete results[i];
       i++;

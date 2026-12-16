@@ -515,7 +515,7 @@ void CustomOpenGLWidget::mouseReleaseEvent (QMouseEvent* event)
                     emit relay->clearTreeSelection();
 
                     // add to the selection database
-                    long unsigned int i=0;
+                    size_t i=0;
                     while (i < shapeList.size()) {
                         drawingTracker->selectItemShape(shapeList[i]);
                         i++;

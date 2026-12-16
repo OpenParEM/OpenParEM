@@ -168,7 +168,7 @@ void FieldPointDatabase::push(FieldPoint *a)
 {
    // see if the point already exists and overwrite it if it does
    bool found=false;
-   unsigned long int i=0;
+   size_t i=0;
    while (i < fieldPointList.size()) {
       if (fieldPointList[i]->compare(a)) {
          fieldPointList[i]->overwrite(a);
@@ -198,7 +198,7 @@ void FieldPointDatabase::save(struct projectData *projData, const char *baseName
    if (out.is_open()) {
       out << "#OpenParEM2D " << projData->version_major << "." << projData->version_minor << "." << projData->version_patch << endl;
       out << "#frequency,mode,x,y,Ex_re,Ex_im,Ey_re,Ey_im,Ez_re,Ez_im,Hx_re,Hx_im,Hy_re,Hy_im,Hz_re,Hz_im" << endl;
-      unsigned long int i=0;
+      size_t i=0;
       while (i < fieldPointList.size()) {
          fieldPointList[i]->save(&out);
          i++;
@@ -222,7 +222,7 @@ void FieldPointDatabase::save_as_test(const char *baseName, const char *casename
    if (out.is_open()) {
       out << "# FieldPointDatabase::save_as_test" << endl;
 
-      unsigned long int i=0;
+      size_t i=0;
       while (i < fieldPointList.size()) {
          fieldPointList[i]->save_as_test(&out,casename,&casenumber);
          i++;
@@ -236,13 +236,13 @@ void FieldPointDatabase::save_as_test(const char *baseName, const char *casename
 void FieldPointDatabase::normalize()
 {
    vector<double> frequencies;
-   vector<unsigned long int> modes;
+   vector<size_t> modes;
 
    // find the unique frequencies
-   unsigned long int i=0;
+   size_t i=0;
    while (i < fieldPointList.size()) {
       bool found=false;
-      unsigned long int j=0;
+      size_t j=0;
       while (j < frequencies.size()) {
          if (fabs((fieldPointList[i]->get_frequency()-frequencies[j])/frequencies[j]) < fieldPointList[i]->get_tolerance()) {found=true; break;}
          j++;  
@@ -256,7 +256,7 @@ void FieldPointDatabase::normalize()
    // set frequency_unique_index for use in writing out test cases
    i=0;
    while (i < frequencies.size()) {
-      unsigned long int j=0;
+      size_t j=0;
       while (j < fieldPointList.size()) {
          if (fabs((fieldPointList[j]->get_frequency()-frequencies[i])/frequencies[i]) < fieldPointList[j]->get_tolerance()) {
             fieldPointList[j]->set_frequency_unique_index(i);
@@ -269,8 +269,8 @@ void FieldPointDatabase::normalize()
    // find the largest mode number at each frequency
    i=0;
    while (i < frequencies.size()) {
-      unsigned long int mode=0;
-      unsigned long int j=0;
+      size_t mode=0;
+      size_t j=0;
       while (j < fieldPointList.size()) {
          if (fabs((fieldPointList[j]->get_frequency()-frequencies[i])/frequencies[i]) < fieldPointList[j]->get_tolerance()) {
             if (fieldPointList[j]->get_mode() > mode) mode=fieldPointList[j]->get_mode();
@@ -287,11 +287,11 @@ void FieldPointDatabase::normalize()
    i=0;
    while (i < frequencies.size()) {
 
-      unsigned long int j=0;
+      size_t j=0;
       while (j <= modes[i]) {
 
          complex<double> scale=complex<double>(0,0);
-         unsigned long int k=0;
+         size_t k=0;
          while (k < fieldPointList.size()) {
             if (fabs((fieldPointList[k]->get_frequency()-frequencies[i])/frequencies[i]) < fieldPointList[k]->get_tolerance() &&
                 fieldPointList[k]->get_mode() == j) {
@@ -327,7 +327,7 @@ void FieldPointDatabase::normalize()
 
 void FieldPointDatabase::print()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < fieldPointList.size()) {
       fieldPointList[i]->print();
       i++;
@@ -336,7 +336,7 @@ void FieldPointDatabase::print()
 
 FieldPointDatabase::~FieldPointDatabase ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < fieldPointList.size()) {
       delete fieldPointList[i];
       i++;

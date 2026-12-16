@@ -86,7 +86,7 @@ void FrequencyView::populate (struct projectData *projData)
     if (projData->inputFrequencyPlansCount > 0 &&
         !frequencyPlan.assemble(projData->refinement_frequency,projData->inputFrequencyPlansCount,projData->inputFrequencyPlans)) {
         int currentRow=0;
-        long unsigned int i=0;
+        size_t i=0;
         while (i < frequencyPlan.get_plan_size()) {
             FrequencyPlanPoint *frequency=frequencyPlan.get_frequency(i);
 

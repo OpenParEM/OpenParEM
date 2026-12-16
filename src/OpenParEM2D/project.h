@@ -79,8 +79,8 @@ struct projectData {
    char* refinement_tolerance;
 
    struct inputFrequencyPlan *inputFrequencyPlans;
-   unsigned long int inputFrequencyPlansAllocated;
-   unsigned long int inputFrequencyPlansCount;
+   size_t inputFrequencyPlansAllocated;
+   size_t inputFrequencyPlansCount;
 
    int solution_modes;
    double solution_temperature;

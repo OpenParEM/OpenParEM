@@ -177,7 +177,7 @@ bool write_attributes (const char *baseName, mfem::ParMesh *pmesh)
 
       // x
       double *pack=(double *)malloc(local_size*sizeof(double));
-      long unsigned int i=0;
+      size_t i=0;
       while (i < local_size) {
          pack[i]=x[i];
          i++;
@@ -250,7 +250,7 @@ bool write_attributes (const char *baseName, mfem::ParMesh *pmesh)
 
 void push_if_unique (std::vector<int> *data, int value)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < data->size()) {
       if ((*data)[i] == value) return;
       i++;
@@ -352,7 +352,7 @@ void reset_attributes (mfem::Mesh *mesh, mfem::ParMesh *pmesh, MeshMaterialList 
 
    // assign new attributes
    int new_attribute=1;
-   long unsigned int k=0;
+   size_t k=0;
    while (k < attributes.size()) {
 
       // update the mesh
@@ -393,7 +393,7 @@ void MeshMaterialList::clear ()
 
 void MeshMaterialList::set_active (std::vector<int> *active_attributes)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < index.size()) {
       active[i]=false;
       i++;
@@ -401,7 +401,7 @@ void MeshMaterialList::set_active (std::vector<int> *active_attributes)
 
    i=0;
    while (i < index.size()) {
-      long unsigned int j=0;
+      size_t j=0;
       while (j < active_attributes->size()) {
          if (index[i] == (*active_attributes)[j]-1) {
             active[i]=true;
@@ -468,7 +468,7 @@ bool MeshMaterialList::load (const char *filename, int dimension)
 
 void MeshMaterialList::replace_index (int old_index, int new_index)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < index.size()) {
       if (active[i] && (index[i] == old_index)) index[i]=new_index;
       i++;
@@ -478,7 +478,7 @@ void MeshMaterialList::replace_index (int old_index, int new_index)
 // parse the msh file for the information in the $PhysicalNames block
 int MeshMaterialList::loadGMSH (const char *filename, int dimension)
 {
-   long unsigned int materialCount=0;
+   size_t materialCount=0;
    int lineCount=0;
    bool startedFormat=false,completedFormat=false,loadedFormat=false;
    bool startedNames=false,completedNames=false,loadedEntryCount=false;
@@ -620,9 +620,9 @@ int MeshMaterialList::size()
    return list.size();
 }
 
-long unsigned int MeshMaterialList::get_index (int attribute)
+size_t MeshMaterialList::get_index (int attribute)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < index.size()) {
       if (active[i] && index[i] == attribute) return i;
       i++;
@@ -632,13 +632,13 @@ long unsigned int MeshMaterialList::get_index (int attribute)
    return 0;
 }
 
-int MeshMaterialList::get_index (long unsigned int m)
+int MeshMaterialList::get_index (size_t m)
 {
    if (m >= 0 && m < list.size() && active[m]) return index[m];
    return -1;
 }
 
-std::string MeshMaterialList::get_name (long unsigned int m)
+std::string MeshMaterialList::get_name (size_t m)
 {
    std::string a="ERROR1046: out of bounds";
    if (m >= 0 && m < list.size() && active[m]) return list[m];
@@ -653,7 +653,7 @@ void MeshMaterialList::print ()
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"   file-type=%d\n",file_type);
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"   data-size=%d\n",data_size);
    
-   long unsigned int i=0;
+   size_t i=0;
    while (i < list.size()) {
       std::string active_state="false";
       if (active[i]) active_state="true";
@@ -749,7 +749,7 @@ bool MeshMaterialList::saveRegionsFile (const char *filename)
    if (regionsFile.is_open()) {
       regionsFile << "OpenParEM Regions v" << regionsFile_version_number << std::endl;
 
-      long unsigned int i=0;
+      size_t i=0;
       while (i < index.size()) {
          if (active[i]) {
             regionsFile << index[i] << " " << list[i] << std::endl;
@@ -770,10 +770,10 @@ bool MeshMaterialList::saveRegionsFile (const char *filename)
 // Vertex3Ddatabase
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-long unsigned int Vertex3Ddatabase::find (Vertex3D *vertex3D)
+size_t Vertex3Ddatabase::find (Vertex3D *vertex3D)
 {
-   long unsigned int max=-1;
-   long unsigned int i=0;
+   size_t max=-1;
+   size_t i=0;
    while (i < vertex3DList.size()) {
       if (double_compare(vertex3D->get_x(),vertex3DList[i]->get_x(),tol) &&
           double_compare(vertex3D->get_y(),vertex3DList[i]->get_y(),tol) &&
@@ -785,7 +785,7 @@ long unsigned int Vertex3Ddatabase::find (Vertex3D *vertex3D)
 
 Vertex3Ddatabase::~Vertex3Ddatabase()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < vertex3DList.size()) {
       delete vertex3DList[i];
       i++;

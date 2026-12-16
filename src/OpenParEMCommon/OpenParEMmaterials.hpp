@@ -90,8 +90,8 @@ class Temperature
       bool load (std::string *, inputFile *, bool);
       void print (std::string);
       bool check (std::string);
-      long unsigned int get_frequencyList_size () {return frequencyList.size();}
-      Frequency* get_frequency (long unsigned int i) {return frequencyList[i];}
+      size_t get_frequencyList_size () {return frequencyList.size();}
+      Frequency* get_frequency (size_t i) {return frequencyList[i];}
       keywordPair get_er_infinity() {return er_infinity;}
       keywordPair get_delta_er() {return delta_er;}
       keywordPair get_m1() {return m1;}
@@ -158,10 +158,10 @@ class Material
       double get_Rs (double, double, double, std::string);
       void print (std::string);
       bool check (std::string);
-      long unsigned int get_sourceList_size () {return sourceList.size();}
-      std::vector<std::string> get_source_lineList (long unsigned int i) {return sourceList[i]->get_lineList();}
-      long unsigned int get_temperatureList_size() {return temperatureList.size();}
-      Temperature* get_temperature (long unsigned int i) {return temperatureList[i];}
+      size_t get_sourceList_size () {return sourceList.size();}
+      std::vector<std::string> get_source_lineList (size_t i) {return sourceList[i]->get_lineList();}
+      size_t get_temperatureList_size() {return temperatureList.size();}
+      Temperature* get_temperature (size_t i) {return temperatureList[i];}
       void set_freespace ();
       void set_FR4 ();
       void set_copper ();
@@ -184,7 +184,7 @@ class MaterialDatabase
       bool merge (MaterialDatabase *, std::string);
       void clear ();
       void push (Material *a) {materialList.push_back(a);}
-      void insert (long unsigned int location, Material *a) {materialList.insert(materialList.begin()+location,a);}
+      void insert (size_t location, Material *a) {materialList.insert(materialList.begin()+location,a);}
       void print (std::string);
       bool findMaterialBlocks ();
       bool check ();
@@ -193,8 +193,8 @@ class MaterialDatabase
       std::string get_indent () {return indent;}
       std::string get_version_name () {return version_name;}
       std::string get_version_value () {return version_value;}
-      long unsigned int get_size () {return materialList.size();}
-      Material* get_material (long unsigned int i) {return materialList[i];}
+      size_t get_size () {return materialList.size();}
+      Material* get_material (size_t i) {return materialList[i];}
 };
 
 

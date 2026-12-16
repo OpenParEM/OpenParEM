@@ -69,10 +69,10 @@ class FrequencyPlan {
       bool hasRefined;
    public:
       ~FrequencyPlan ();
-      bool assemble (char *, unsigned long int, struct inputFrequencyPlan *);
+      bool assemble (char *, size_t, struct inputFrequencyPlan *);
       FrequencyPlanPoint* get_frequency (char *, double *, bool *, bool *, int *);
-      long unsigned int get_plan_size () {return planList.size();}
-      FrequencyPlanPoint* get_frequency (long unsigned int i) {return planList[i];}
+      size_t get_plan_size () {return planList.size();}
+      FrequencyPlanPoint* get_frequency (size_t i) {return planList[i];}
       bool is_refining ();
       void sort ();
       void eliminateDuplicates ();

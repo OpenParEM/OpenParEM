@@ -632,7 +632,7 @@ void MaterialsModel::populate (MaterialDatabase *md)
 {
     if (!md) return;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < md->get_size()) {
         Material *material=md->get_material(i);
 
@@ -654,7 +654,7 @@ void MaterialsModel::populate (MaterialDatabase *md)
         if (material->get_isLocal()) localItem->appendChild(materialItem);
         else globalItem->appendChild(materialItem);
 
-        long unsigned int j=0;
+        size_t j=0;
         while (j < material->get_temperatureList_size()) {
             Temperature *temperature=material->get_temperature(j);
 
@@ -787,7 +787,7 @@ void MaterialsModel::populate (MaterialDatabase *md)
                 debyeItem->appendChild(pairItem);
 
             } else {
-                long unsigned int k=0;
+                size_t k=0;
                 while (k < temperature->get_frequencyList_size()) {
                     Frequency *frequency=temperature->get_frequency(k);
 
@@ -895,7 +895,7 @@ void MaterialsModel::populate (MaterialDatabase *md)
 
             std::vector<std::string> lineList=material->get_source_lineList(j);
 
-            long unsigned int k=0;
+            size_t k=0;
             while (k < lineList.size()) {
 
                 QList<QVariant> data;

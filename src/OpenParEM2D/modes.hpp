@@ -42,9 +42,9 @@ using namespace mfem;
 
 struct EdgeAttribute {
    int border_element;           // index of one of the border elements that uses this data; for debugging; ToDo: remove when appropriate
-   long unsigned int boundary;   // index to a boundary
-   long unsigned int path;       // index to a path on the boundary
-   long unsigned int segment;    // index to a segment of the path
+   size_t boundary;   // index to a boundary
+   size_t path;       // index to a path on the boundary
+   size_t segment;    // index to a segment of the path
    double x1,y1,x2,y2;           // redundant information for debugging; ToDo: remove when appropriate
 };
 
@@ -60,8 +60,8 @@ class BoundaryDatabase;
 class Border
 {
    private:
-      long unsigned int local_attribute;      // mesh attribute indexing to this border in the local version of the border database
-      long unsigned int global_attribute;     // mesh attribute indexing to this border after merging the local databases
+      size_t local_attribute;      // mesh attribute indexing to this border in the local version of the border database
+      size_t global_attribute;     // mesh attribute indexing to this border after merging the local databases
       int local_rank;                         // rank for the local database version
       struct EdgeAttribute boundary;          // for a BoundaryDatabase for a boundary condition (Zs, PEC, PMC)
       vector<struct EdgeAttribute> mode;      // for a BoundaryDatabase for a mode, indexed by modeNumber
@@ -69,22 +69,22 @@ class Border
       Border();
       bool has_boundary();
       bool has_mode();
-      bool has_mode(long unsigned int);
+      bool has_mode(size_t);
       void set(struct EdgeAttribute);
-      void set(struct EdgeAttribute, long unsigned int);
+      void set(struct EdgeAttribute, size_t);
       bool exists(struct EdgeAttribute);
-      bool exists(struct EdgeAttribute, long unsigned int);
+      bool exists(struct EdgeAttribute, size_t);
       bool exists_any_mode(struct EdgeAttribute);
       bool exists_test_boundary_only(struct EdgeAttribute);
-      bool mode_exists(long unsigned int);
+      bool mode_exists(size_t);
       struct EdgeAttribute get_boundary() {return boundary;}
-      struct EdgeAttribute get_mode(long unsigned int);
+      struct EdgeAttribute get_mode(size_t);
       void sendToRank (PetscMPIInt);
       void receiveFromRank (PetscMPIInt);
-      void set_local_attribute (long unsigned int local_attribute_) {local_attribute=local_attribute_;}
-      void set_global_attribute (long unsigned int global_attribute_) {global_attribute=global_attribute_;}
-      long unsigned int get_local_attribute() {return local_attribute;}
-      long unsigned int get_global_attribute() {return global_attribute;}
+      void set_local_attribute (size_t local_attribute_) {local_attribute=local_attribute_;}
+      void set_global_attribute (size_t global_attribute_) {global_attribute=global_attribute_;}
+      size_t get_local_attribute() {return local_attribute;}
+      size_t get_global_attribute() {return global_attribute;}
       void set_local_rank (int local_rank_) {local_rank=local_rank_;}
       int get_local_rank () {return local_rank;}
       void print ();
@@ -97,16 +97,16 @@ class BorderDatabase
    public:
       BorderDatabase ();
       ~BorderDatabase ();
-      long unsigned int exists (struct EdgeAttribute);
-      long unsigned int exists (struct EdgeAttribute, long unsigned int);
-      long unsigned int exists_any_mode (struct EdgeAttribute);
-      long unsigned int exists_test_boundary_only (struct EdgeAttribute);
-      long unsigned int add (struct EdgeAttribute, int);
-      long unsigned int add (struct EdgeAttribute, long unsigned int, int);
-      long unsigned int get_size () {return borderList.size();}
-      Border* get_border(long unsigned int i) {return borderList[i];}
-      Array<int>* build_entry_list (bool, long unsigned int, int);
-      long unsigned int get_last_local_attribute () {return borderList[borderList.size()-1]->get_local_attribute();}
+      size_t exists (struct EdgeAttribute);
+      size_t exists (struct EdgeAttribute, size_t);
+      size_t exists_any_mode (struct EdgeAttribute);
+      size_t exists_test_boundary_only (struct EdgeAttribute);
+      size_t add (struct EdgeAttribute, int);
+      size_t add (struct EdgeAttribute, size_t, int);
+      size_t get_size () {return borderList.size();}
+      Border* get_border(size_t i) {return borderList[i];}
+      Array<int>* build_entry_list (bool, size_t, int);
+      size_t get_last_local_attribute () {return borderList[borderList.size()-1]->get_local_attribute();}
       void reassign_mesh_attributes (ParMesh *);
       void merge ();
       void print ();
@@ -126,7 +126,7 @@ class Boundary
       keywordPair scale;                   // modes only, default=1; applied to computed voltages or currents
       keywordPair attribute;
       vector<keywordPair *> pathNameList;
-      vector<long unsigned int> pathIndexList;
+      vector<size_t> pathIndexList;
       vector<bool> reverseList;
    public:
       Boundary (int,int,string);
@@ -149,13 +149,13 @@ class Boundary
       string get_type () {return type.get_value();}
       double get_scale () {return scale.get_dbl_value();}
       string get_material () {return material.get_value();}
-      long unsigned int get_pathNameList_size () {return pathNameList.size();}
-      string get_pathName (long unsigned int i) {return pathNameList[i]->get_value();}
-      int get_pathName_lineNumber (long unsigned int i) {return pathNameList[i]->get_lineNumber();}
-      bool get_reverse (long unsigned int i) {return reverseList[i];}
-      long unsigned int get_path_size () {return pathIndexList.size();}
-      long unsigned int get_path (long unsigned int i) {return pathIndexList[i];}
-      void push (long unsigned int a) {pathIndexList.push_back(a);}
+      size_t get_pathNameList_size () {return pathNameList.size();}
+      string get_pathName (size_t i) {return pathNameList[i]->get_value();}
+      int get_pathName_lineNumber (size_t i) {return pathNameList[i]->get_lineNumber();}
+      bool get_reverse (size_t i) {return reverseList[i];}
+      size_t get_path_size () {return pathIndexList.size();}
+      size_t get_path (size_t i) {return pathIndexList[i];}
+      void push (size_t a) {pathIndexList.push_back(a);}
       struct EdgeAttribute is_segmentOnPath (int, struct point, struct point, vector<Path *> *);
       void set_attribute (int i) {attribute.set_int_value(i);}
       void markMeshBoundaries (Mesh *, ParMesh *, BorderDatabase *, vector<Path *> *);
@@ -197,8 +197,8 @@ class BoundaryDatabase
       bool findLineBlocks ();
       bool load(const char *, bool);
       void mark_boundaries (Mesh *, ParMesh *, BorderDatabase *);
-      long unsigned int get_boundary_size () {return boundaryList.size();}
-      Boundary* get_boundary (long unsigned int i) {return boundaryList[i];}
+      size_t get_boundary_size () {return boundaryList.size();}
+      Boundary* get_boundary (size_t i) {return boundaryList[i];}
       vector<Path *>* get_pathList () {return &pathList;}
       void print ();
 };

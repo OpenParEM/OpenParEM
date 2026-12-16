@@ -90,8 +90,8 @@ struct projectData {
    char *refinement_variable;
 
    struct inputFrequencyPlan *inputFrequencyPlans;
-   unsigned long int inputFrequencyPlansAllocated;
-   unsigned long int inputFrequencyPlansCount;
+   size_t inputFrequencyPlansAllocated;
+   size_t inputFrequencyPlansCount;
 
    double reference_impedance;
    char *touchstone_frequency_unit;

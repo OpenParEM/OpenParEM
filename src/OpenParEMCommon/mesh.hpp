@@ -66,9 +66,9 @@ class MeshMaterialList {
        bool saveRegionsFile (const char *filename);
        void print ();
        int size ();
-       long unsigned int get_index (int);
-       int get_index (long unsigned int);
-       std::string get_name (long unsigned int);
+       size_t get_index (int);
+       int get_index (size_t);
+       std::string get_name (size_t);
        std::vector<std::string> getMaterialNames () {return list;}
 };
 
@@ -90,10 +90,10 @@ class Vertex3Ddatabase {
       double tol=1e-12;
    public:
       ~Vertex3Ddatabase ();
-      long unsigned int size () {return vertex3DList.size();}
-      Vertex3D* get_Vertex3D (long unsigned int i) {return vertex3DList[i];}
-      long unsigned int find (Vertex3D *);
-      long unsigned int push (Vertex3D *a) {vertex3DList.push_back(a); return vertex3DList.size()-1;}
+      size_t size () {return vertex3DList.size();}
+      Vertex3D* get_Vertex3D (size_t i) {return vertex3DList[i];}
+      size_t find (Vertex3D *);
+      size_t push (Vertex3D *a) {vertex3DList.push_back(a); return vertex3DList.size()-1;}
 };
 
 bool WriteGmsh22(const mfem::Mesh &mesh,

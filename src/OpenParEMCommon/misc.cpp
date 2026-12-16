@@ -21,7 +21,7 @@
 #include "misc.hpp"
 
 bool is_comment (std::string a) {
-   long unsigned int i;
+   size_t i;
 
    // blank line
    if (a.compare("") == 0) return false;
@@ -47,7 +47,7 @@ bool is_comment (std::string a) {
 }
 
 bool is_hashComment (std::string a) {
-   long unsigned int i;
+   size_t i;
 
    // blank line
    if (a.compare("") == 0) return false;
@@ -443,8 +443,8 @@ bool inputFile::load(const char *filename)
 void inputFile::createCrossReference()
 {
    // initialize
-   long unsigned int max=lineNumberList[lineNumberList.size()-1];
-   long unsigned int i=0;
+   size_t max=lineNumberList[lineNumberList.size()-1];
+   size_t i=0;
    while (i <= max) {
       crossReferenceList.push_back(-1);
       i++;
@@ -507,7 +507,7 @@ int inputFile::get_last_lineNumber() {
 }
 
 int inputFile::get_previous_lineNumber (int lineNumber) {
-   long unsigned int i=lineNumberList.size()-1;
+   size_t i=lineNumberList.size()-1;
    while (i > 0) {
       if (lineNumberList[i] == lineNumber) return lineNumberList[i-1];
       i--;
@@ -516,7 +516,7 @@ int inputFile::get_previous_lineNumber (int lineNumber) {
 }
 
 int inputFile::get_next_lineNumber (int lineNumber) {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < lineNumberList.size()-1) {
       if (lineNumberList[i] == lineNumber) return lineNumberList[i+1];
       i++;
@@ -538,7 +538,7 @@ bool inputFile::findBlock(int search_startLine, int search_stopLine,
    *block_stopLine=-1;
 
    // skip to the search range
-   long unsigned int i=0;
+   size_t i=0;
    while (i < lineNumberList.size()) {
       if (lineNumberList[i] >= search_startLine) break;
       i++;
@@ -605,7 +605,7 @@ bool inputFile::findBlock(int search_startLine, int search_stopLine,
 
 void inputFile::print()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < lineTextList.size()) {
       prefix(); PetscPrintf(PETSC_COMM_WORLD,"%d: %s\n",lineNumberList[i],lineTextList[i].c_str());
       i++;

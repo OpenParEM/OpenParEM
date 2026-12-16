@@ -39,7 +39,7 @@ using namespace mfem;
 class FieldPoint {
    private:
       double frequency;
-      unsigned long int mode;
+      size_t mode;
       int dim;
       double x,y,z;
       double Ex_re,Ey_re,Ez_re;
@@ -53,7 +53,7 @@ class FieldPoint {
       double lessthanErrorLimit=1e-12;   // see also waveguide.c, results.cpp, fieldPoints.cpp
    public:
       void set_frequency (double frequency_) {frequency=frequency_;}
-      void set_mode (unsigned long int mode_) {mode=mode_;}
+      void set_mode (size_t mode_) {mode=mode_;}
       void set_dim (int dim_) {dim=dim_;}
       void set_x (double x_) {x=x_;}
       void set_y (double y_) {y=y_;}
@@ -84,7 +84,7 @@ class FieldPoint {
          *Hx_re_=Hx_re; *Hx_im_=Hx_im; *Hy_re_=Hy_re; *Hy_im_=Hy_im; *Hz_re_=Hz_re; *Hz_im_=Hz_im;
       }
       double get_frequency() {return frequency;}
-      unsigned long int get_mode() {return mode;}
+      size_t get_mode() {return mode;}
       double get_tolerance() {return tolerance;}
       bool compare (FieldPoint *);
       void overwrite (FieldPoint *);
@@ -100,7 +100,7 @@ class FieldPointDatabase {
       vector<FieldPoint *> fieldPointList;
    public:
       ~FieldPointDatabase();
-      FieldPoint* get_FieldPoint(long unsigned int i) {return fieldPointList[i];}
+      FieldPoint* get_FieldPoint(size_t i) {return fieldPointList[i];}
       void push(FieldPoint *);
       void save(struct projectData *, const char *);
       void save_as_test(const char *, const char *);

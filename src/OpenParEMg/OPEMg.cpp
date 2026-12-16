@@ -779,7 +779,7 @@ void OpenParEMg::closeWindow_triggered ()
 
 void OpenParEMg::initQActionList ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < QActionList.size()) {
         QActionList[i]=nullptr;
         i++;
@@ -788,7 +788,7 @@ void OpenParEMg::initQActionList ()
 
 void OpenParEMg::freeQActionList ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < QActionList.size()) {
         if (QActionList[i]) {
             delete QActionList[i];
@@ -1271,7 +1271,7 @@ void OpenParEMg::collapse (BaseItem *baseItem)
 
 void OpenParEMg::expandAllItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         BaseItem *baseItem=ui->drawingWindow->get_selectedItem(i);
         expand(baseItem);
@@ -1281,7 +1281,7 @@ void OpenParEMg::expandAllItems ()
 
 void OpenParEMg::collapseAllItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         BaseItem *baseItem=ui->drawingWindow->get_selectedItem(i);
         collapse(baseItem);
@@ -1392,7 +1392,7 @@ void OpenParEMg::drawingWindowContextMenu_triggered(const QPoint& pnt)
         }
 
         // check for selected items
-        long unsigned int i=0;
+        size_t i=0;
         while (i < ui->drawingWindow->get_selectedItems_size()) {
             BaseItem *baseItem=ui->drawingWindow->get_selectedItem(i);
             if (baseItem) {
@@ -1431,7 +1431,7 @@ void OpenParEMg::drawingWindowContextMenu_triggered(const QPoint& pnt)
 
 void OpenParEMg::renamePathItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PathItem *pathItem=dynamic_cast<PathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (pathItem && pathItem->is_path()) {
@@ -1453,7 +1453,7 @@ void OpenParEMg::deletePathItems ()
 {
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PathItem *pathItem=dynamic_cast<PathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (pathItem && pathItem->is_path()) {
@@ -1469,7 +1469,7 @@ void OpenParEMg::deletePathItems ()
 bool OpenParEMg::isValidDeletePath ()
 {
     // see if any have linked items
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PathItem *pathItem=dynamic_cast<PathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (pathItem && pathItem->linkedItems_size() > 0) return false;
@@ -1480,7 +1480,7 @@ bool OpenParEMg::isValidDeletePath ()
 
 void OpenParEMg::showDrawingItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem) drawingItem->show(false);
@@ -1493,7 +1493,7 @@ void OpenParEMg::showDrawingItems ()
 
 void OpenParEMg::hideDrawingItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem) drawingItem->hide(false);
@@ -1506,7 +1506,7 @@ void OpenParEMg::hideDrawingItems ()
 
 void OpenParEMg::showPathItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PathItem *pathItem=dynamic_cast<PathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (pathItem) pathItem->show(false);
@@ -1519,7 +1519,7 @@ void OpenParEMg::showPathItems ()
 
 void OpenParEMg::hidePathItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PathItem *pathItem=dynamic_cast<PathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (pathItem) pathItem->hide(false);
@@ -1532,7 +1532,7 @@ void OpenParEMg::hidePathItems ()
 
 void OpenParEMg::showPortItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PortItem *portItem=dynamic_cast<PortItem *>(ui->drawingWindow->get_selectedItem(i));
         if (portItem) portItem->show(false);
@@ -1545,7 +1545,7 @@ void OpenParEMg::showPortItems ()
 
 void OpenParEMg::hidePortItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PortItem *portItem=dynamic_cast<PortItem *>(ui->drawingWindow->get_selectedItem(i));
         if (portItem) portItem->hide(false);
@@ -1558,7 +1558,7 @@ void OpenParEMg::hidePortItems ()
 
 void OpenParEMg::showModeItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(ui->drawingWindow->get_selectedItem(i));
         if (modeItem) modeItem->show(false);
@@ -1571,7 +1571,7 @@ void OpenParEMg::showModeItems ()
 
 void OpenParEMg::hideModeItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(ui->drawingWindow->get_selectedItem(i));
         if (modeItem) modeItem->hide(false);
@@ -1584,7 +1584,7 @@ void OpenParEMg::hideModeItems ()
 
 void OpenParEMg::showDiffPairItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DiffPairItem *diffPairItem=dynamic_cast<DiffPairItem *>(ui->drawingWindow->get_selectedItem(i));
         if (diffPairItem) diffPairItem->show(false);
@@ -1597,7 +1597,7 @@ void OpenParEMg::showDiffPairItems ()
 
 void OpenParEMg::hideDiffPairItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DiffPairItem *diffPairItem=dynamic_cast<DiffPairItem *>(ui->drawingWindow->get_selectedItem(i));
         if (diffPairItem) diffPairItem->hide(false);
@@ -1610,7 +1610,7 @@ void OpenParEMg::hideDiffPairItems ()
 
 void OpenParEMg::showVIItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         VIItem *viItem=dynamic_cast<VIItem *>(ui->drawingWindow->get_selectedItem(i));
         if (viItem) viItem->show(false);
@@ -1623,7 +1623,7 @@ void OpenParEMg::showVIItems ()
 
 void OpenParEMg::hideVIItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         VIItem *viItem=dynamic_cast<VIItem *>(ui->drawingWindow->get_selectedItem(i));
         if (viItem) viItem->hide(false);
@@ -1636,7 +1636,7 @@ void OpenParEMg::hideVIItems ()
 
 void OpenParEMg::showBoundaryItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         BoundaryItem *boundaryItem=dynamic_cast<BoundaryItem *>(ui->drawingWindow->get_selectedItem(i));
         if (boundaryItem) boundaryItem->show(false);
@@ -1649,7 +1649,7 @@ void OpenParEMg::showBoundaryItems ()
 
 void OpenParEMg::hideBoundaryItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         BoundaryItem *boundaryItem=dynamic_cast<BoundaryItem *>(ui->drawingWindow->get_selectedItem(i));
         if (boundaryItem) boundaryItem->hide(false);
@@ -1662,7 +1662,7 @@ void OpenParEMg::hideBoundaryItems ()
 
 void OpenParEMg::showIntegrationPathItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         IntegrationPathItem *integrationPathItem=dynamic_cast<IntegrationPathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (integrationPathItem) integrationPathItem->show(false);
@@ -1675,7 +1675,7 @@ void OpenParEMg::showIntegrationPathItems ()
 
 void OpenParEMg::hideIntegrationPathItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         IntegrationPathItem *integrationPathItem=dynamic_cast<IntegrationPathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (integrationPathItem) integrationPathItem->hide(false);
@@ -1688,7 +1688,7 @@ void OpenParEMg::hideIntegrationPathItems ()
 
 void OpenParEMg::showMeshItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         MeshItem *meshItem=dynamic_cast<MeshItem *>(ui->drawingWindow->get_selectedItem(i));
         if (meshItem) meshItem->show(false);
@@ -1701,7 +1701,7 @@ void OpenParEMg::showMeshItems ()
 
 void OpenParEMg::hideMeshItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         MeshItem *meshItem=dynamic_cast<MeshItem *>(ui->drawingWindow->get_selectedItem(i));
         if (meshItem) meshItem->hide(false);
@@ -1716,7 +1716,7 @@ void OpenParEMg::insertSelectedPaths ()
 {
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         VIItem *viItem=dynamic_cast<VIItem *>(ui->drawingWindow->get_selectedItem(i));
         if (viItem) insertIntegrationPath(viItem);
@@ -1756,7 +1756,7 @@ void OpenParEMg::unselectBoundaryItems ()
 
 void OpenParEMg::renameBoundaryItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         BoundaryItem *boundaryItem=dynamic_cast<BoundaryItem *>(ui->drawingWindow->get_selectedItem(i));
         if (boundaryItem) {
@@ -1778,7 +1778,7 @@ void OpenParEMg::deleteBoundaryItems ()
 {
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         BoundaryItem *boundaryItem=dynamic_cast<BoundaryItem *>(ui->drawingWindow->get_selectedItem(i));
         if (boundaryItem) boundaryItem->del();
@@ -1793,7 +1793,7 @@ void OpenParEMg::deleteBoundaryItems ()
 
 void OpenParEMg::renameSportNet ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(ui->drawingWindow->get_selectedItem(i));
         if (modeItem) {
@@ -1814,7 +1814,7 @@ void OpenParEMg::renameSportNet ()
 bool OpenParEMg::hasOneSelectedSport ()
 {
     bool found=false;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(ui->drawingWindow->get_selectedItem(i));
         if (modeItem) {
@@ -1828,7 +1828,7 @@ bool OpenParEMg::hasOneSelectedSport ()
 
 bool OpenParEMg::hasVoltage ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(ui->drawingWindow->get_selectedItem(i));
         if (modeItem) {
@@ -1846,7 +1846,7 @@ bool OpenParEMg::hasVoltage ()
 
 bool OpenParEMg::hasCurrent ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(ui->drawingWindow->get_selectedItem(i));
         if (modeItem && modeItem->is_sport()) {
@@ -1872,7 +1872,7 @@ void OpenParEMg::insertIntegrationPath (VIItem *viItem)
     // list of paths to add
     std::vector<PathItem *> pathItemList;
     std::vector<Path *> pathsToAdd;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PathItem *pathItem=dynamic_cast<PathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (pathItem) {
@@ -2055,7 +2055,7 @@ void OpenParEMg::deleteDrawingItems ()
     //activeAction=true;  // no need since there is not a cancel option
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem) drawingItem->del();
@@ -2069,7 +2069,7 @@ void OpenParEMg::renameSelectedDrawingItem (QString name)
 {
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem) {
@@ -2120,7 +2120,7 @@ void OpenParEMg::deletePlusDrawingItems ()
 
     // list of objects to delete
     std::vector<DrawingItem *> itemList;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem) collectChildren(drawingItem,&itemList);
@@ -2141,7 +2141,7 @@ void OpenParEMg::insertModeItems ()
 {
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PortItem *portItem=dynamic_cast<PortItem *>(ui->drawingWindow->get_selectedItem(i));
         if (portItem) {
@@ -2228,7 +2228,7 @@ bool OpenParEMg::portNameExists (QString name)
 
 void OpenParEMg::renamePortItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PortItem *portItem=dynamic_cast<PortItem *>(ui->drawingWindow->get_selectedItem(i));
         if (portItem) {
@@ -2248,7 +2248,7 @@ void OpenParEMg::renamePortItems ()
 
 void OpenParEMg::deleteRootPortItems ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         RootPortItem *rootPortItem=dynamic_cast<RootPortItem *>(ui->drawingWindow->get_selectedItem(i));
         if (rootPortItem) {
@@ -2271,7 +2271,7 @@ void OpenParEMg::deletePortItems ()
 {
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PortItem *portItem=dynamic_cast<PortItem *>(ui->drawingWindow->get_selectedItem(i));
         if (portItem) portItem->del();
@@ -2288,7 +2288,7 @@ void OpenParEMg::deleteDiffPairItems ()
 {
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DiffPairItem *diffPairItem=dynamic_cast<DiffPairItem *>(ui->drawingWindow->get_selectedItem(i));
         if (diffPairItem) diffPairItem->del();
@@ -2305,7 +2305,7 @@ void OpenParEMg::deleteModeItems ()
 {
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(ui->drawingWindow->get_selectedItem(i));
         if (modeItem) modeItem->del();
@@ -2322,7 +2322,7 @@ void OpenParEMg::flipSignIntegrationPathItems ()
 {
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         IntegrationPathItem *integrationPathItem=dynamic_cast<IntegrationPathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (integrationPathItem) integrationPathItem->flipSign();
@@ -2339,7 +2339,7 @@ void OpenParEMg::deleteIntegrationPathItems ()
 {
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         IntegrationPathItem *integrationPathItem=dynamic_cast<IntegrationPathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (integrationPathItem) integrationPathItem->del();
@@ -2790,7 +2790,7 @@ bool OpenParEMg::isValidObjectDelete ()
 bool OpenParEMg::isValidObjectEdit ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -2812,7 +2812,7 @@ void OpenParEMg::editObject ()
     activeAction=true;
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) drawingItem->startEdit();
@@ -2827,7 +2827,7 @@ void OpenParEMg::finishEditObject (bool cancel)
         if (rectangleEdit) {delete rectangleEdit; rectangleEdit=nullptr;}
         if (polycircleEdit) {delete polycircleEdit; polycircleEdit=nullptr;}
     } else {
-        long unsigned int i=0;
+        size_t i=0;
         while (i < ui->drawingWindow->get_selectedItems_size()) {
             DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
             if (drawingItem && drawingItem->is_drawing()) drawingItem->finishEdit();
@@ -2847,7 +2847,7 @@ void OpenParEMg::finishEditObject (bool cancel)
 bool OpenParEMg::isValidMergeSolids ()
 {
     int solidCount=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         BaseItem *baseItem=ui->drawingWindow->get_selectedItem(i);
         if (baseItem) {
@@ -2905,9 +2905,9 @@ void OpenParEMg::finishMergeSolids ()
     // items
     DrawingItem *item0=nullptr;
     DrawingItem *item1=nullptr;
-    long unsigned int index0;
-    long unsigned int index1;
-    long unsigned int i=0;
+    size_t index0;
+    size_t index1;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         BaseItem *baseItem=ui->drawingWindow->get_selectedItem(i);
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(baseItem);
@@ -3021,9 +3021,9 @@ void OpenParEMg::finishSubtractSolids ()
     // items
     DrawingItem *item0=nullptr;
     DrawingItem *item1=nullptr;
-    long unsigned int index0;
-    long unsigned int index1;
-    long unsigned int i=0;
+    size_t index0;
+    size_t index1;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         BaseItem *baseItem=ui->drawingWindow->get_selectedItem(i);
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(baseItem);
@@ -3120,7 +3120,7 @@ void OpenParEMg::finishSubtractSolids ()
 bool OpenParEMg::isValidObjectMove ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) count++;
@@ -3138,7 +3138,7 @@ void OpenParEMg::moveObject ()
     ui->drawingWindow->set_pickSecondVertex(true);
 
     // mark original selection
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) drawingItem->setOriginalSelection(true);
@@ -3193,7 +3193,7 @@ void OpenParEMg::finishMoveObject (gp_Pnt p0, gp_Pnt p1)
 bool OpenParEMg::isValidCopy ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) count++;
@@ -3212,7 +3212,7 @@ void OpenParEMg::copyDrawingItems ()
     std::vector<DrawingItem *> selectedList;
 
     // copy the selected items
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -3254,7 +3254,7 @@ void PrintActiveSelectionModes(const Handle(AIS_InteractiveContext)& theContext,
 bool OpenParEMg::isValidObjectStretch ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -3274,7 +3274,7 @@ void OpenParEMg::stretchObject ()
     itemChangesStack.startNew();
     ui->drawingWindow->set_pickSecondVertex(true);
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) drawingItem->startStretch();
@@ -3284,7 +3284,7 @@ void OpenParEMg::stretchObject ()
 
 void OpenParEMg::finishStretchObject ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) drawingItem->finishStretch();
@@ -3295,7 +3295,7 @@ void OpenParEMg::finishStretchObject ()
 bool OpenParEMg::isValidDeletePoint ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -3315,7 +3315,7 @@ void OpenParEMg::deletePoint ()
     itemChangesStack.startNew();
     ui->drawingWindow->set_pickSecondVertex(true);
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) drawingItem->startDeletePoint();
@@ -3332,7 +3332,7 @@ void OpenParEMg::finishDeletePoint (BaseItem *baseItem)
 
 void OpenParEMg::cancelDeletePoint ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) drawingItem->cancelDeletePoint();
@@ -3344,7 +3344,7 @@ void OpenParEMg::cancelDeletePoint ()
 bool OpenParEMg::isValidInsertPoint ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -3364,7 +3364,7 @@ void OpenParEMg::insertPoint ()
     itemChangesStack.startNew();
     ui->drawingWindow->set_pickSecondVertex(true);
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) drawingItem->startInsertPoint();
@@ -3380,7 +3380,7 @@ void OpenParEMg::finishInsertPoint (BaseItem *baseItem)
 
 void OpenParEMg::cancelInsertPoint ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) drawingItem->cancelInsertPoint();
@@ -3392,7 +3392,7 @@ void OpenParEMg::cancelInsertPoint ()
 bool OpenParEMg::isValidCloseExistingPolyline ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -3407,7 +3407,7 @@ bool OpenParEMg::isValidCloseExistingPolyline ()
 
 void OpenParEMg::closeExistingPolyline ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -3460,7 +3460,7 @@ void OpenParEMg::closeExistingPolyline ()
 bool OpenParEMg::isValidOpenExistingPolyline ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -3475,7 +3475,7 @@ bool OpenParEMg::isValidOpenExistingPolyline ()
 
 void OpenParEMg::openExistingPolyline ()
 {   
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -3527,7 +3527,7 @@ void OpenParEMg::openExistingPolyline ()
 bool OpenParEMg::isValidConvertToPolyline ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -3546,7 +3546,7 @@ void OpenParEMg::convertToPolyline ()
     // activeAction=true;  // not needed since the action cannot be canceled
     itemChangesStack.startNew();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) drawingItem->convertToPolyline();
@@ -3559,7 +3559,7 @@ void OpenParEMg::convertToPolyline ()
 bool OpenParEMg::isValidConvertToPath ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -3586,7 +3586,7 @@ void OpenParEMg::convertDrawingToPathN (bool startNew)
 
     std::vector<DrawingItem *> selectedList;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -3609,7 +3609,7 @@ void OpenParEMg::convertDrawingToPathN (bool startNew)
 
 void OpenParEMg::drawIntegrationLine ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         VIItem *viItem=dynamic_cast<VIItem *>(ui->drawingWindow->get_selectedItem(i));
         if (viItem) {
@@ -3626,7 +3626,7 @@ void OpenParEMg::drawIntegrationLine ()
 
 void OpenParEMg::drawIntegrationPolyline ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         VIItem *viItem=dynamic_cast<VIItem *>(ui->drawingWindow->get_selectedItem(i));
         if (viItem) {
@@ -3644,7 +3644,7 @@ void OpenParEMg::drawIntegrationPolyline ()
 bool OpenParEMg::isValidRotateObject ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) count++;
@@ -3661,7 +3661,7 @@ void OpenParEMg::rotateObject ()
     itemChangesStack.startNew();
 
     // mark original selection
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) drawingItem->setOriginalSelection(true);
@@ -3746,7 +3746,7 @@ void OpenParEMg::createPortFromFace ()
 bool OpenParEMg::isValidCreatePortFromPath ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PathItem *pathItem=dynamic_cast<PathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (pathItem) {
@@ -3778,7 +3778,7 @@ void OpenParEMg::createPortFromPathN (bool startNew)
 
     std::vector<PathItem *> selectedList;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PathItem *pathItem=dynamic_cast<PathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (pathItem) {
@@ -4006,7 +4006,7 @@ void OpenParEMg::createBoundaryFromPathN (bool startNew)
 bool OpenParEMg::isValidConvertToPort ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -4048,7 +4048,7 @@ void OpenParEMg::convertDrawingToBoundary ()
 bool OpenParEMg::isValidReversePath ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PathItem *pathItem=dynamic_cast<PathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (pathItem) {
@@ -4057,7 +4057,7 @@ bool OpenParEMg::isValidReversePath ()
 
             if (pathItem->linkedItems_size() > 0) {
                 bool found=false;
-                long unsigned int j=0;
+                size_t j=0;
                 while (j < pathItem->linkedItems_size()) {
                     BaseItem *linkedItem=pathItem->get_linkedItem(j);
                     if (linkedItem && linkedItem->is_integrationPathSegment()) {found=true; break;}
@@ -4079,7 +4079,7 @@ void OpenParEMg::reversePathItems ()
 
     // make a list of items to reverse
     std::vector<PathItem *> changeList;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         PathItem *pathItem=dynamic_cast<PathItem *>(ui->drawingWindow->get_selectedItem(i));
         if (pathItem) {
@@ -4104,7 +4104,7 @@ void OpenParEMg::createDiffPairItem ()
 
     // make a list of mode items to process
     std::vector<ModeItem *> modeList;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         ModeItem *modeItem=dynamic_cast<ModeItem *>(ui->drawingWindow->get_selectedItem(i));
         if (modeItem) modeList.push_back(modeItem);
@@ -4289,7 +4289,7 @@ void OpenParEMg::assignMaterialToDrawingItem (QString name, QString material)
 
 void OpenParEMg::dumpDrawingEntities ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < drawingEntities.size()) {
         std::pair<int,int> pair=drawingEntities[i];
         std::string type,name;
@@ -4304,7 +4304,7 @@ void OpenParEMg::dumpDrawingEntities ()
             gmsh::model::getEntityProperties(pair.first,pair.second,integers,reals);
 
             std::cout << "   integer.size()=" << integers.size() << std::endl;
-            long unsigned int i=0;
+            size_t i=0;
             while (i < integers.size()) {
                 std::cout << "   integer=" << integers[i] << std::endl;
                 i++;
@@ -4810,7 +4810,7 @@ void OpenParEMg::saveProject ()
     } else {
         // cannot have patterns
         if (projData.inputAntennaPatterns) {
-           long unsigned int i=0;
+           size_t i=0;
            while (i < projData.inputAntennaPatternsAllocated) {
                if (projData.inputAntennaPatterns[i].quantity1) {free(projData.inputAntennaPatterns[i].quantity1); projData.inputAntennaPatterns[i].quantity1=NULL;}
                if (projData.inputAntennaPatterns[i].quantity2) {free(projData.inputAntennaPatterns[i].quantity2); projData.inputAntennaPatterns[i].quantity2=NULL;}
@@ -5182,7 +5182,7 @@ bool OpenParEMg::loadStepFile (QString filePath, bool createName)
 bool OpenParEMg::isValidSaveBrepFile ()
 {
     int count=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         RootDrawingItem *rootDrawingItem=dynamic_cast<RootDrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (rootDrawingItem && rootDrawingItem->is_rootDrawing()) {
@@ -5212,7 +5212,7 @@ bool OpenParEMg::saveBrepFile (QString filePath)
 
     if (filePath.isEmpty()) return true;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         RootDrawingItem *rootDrawingItem=dynamic_cast<RootDrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (rootDrawingItem) {
@@ -5244,7 +5244,7 @@ bool OpenParEMg::saveStepFile (QString filePath)
 {
     if (filePath.isEmpty()) return true;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         RootDrawingItem *rootDrawingItem=dynamic_cast<RootDrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (rootDrawingItem) {
@@ -5399,7 +5399,7 @@ void OpenParEMg::saveItem (std::ofstream *out, BaseItem *baseItem)
         // Brep
         if (!polywire && !process) {
             std::string space;
-            long unsigned int i=0;
+            size_t i=0;
             while (i < drawingItem->get_depth()) {
                 space.append("   ");
                 i++;
@@ -5422,7 +5422,7 @@ void OpenParEMg::saveItem (std::ofstream *out, BaseItem *baseItem)
     }
 }
 
-int OpenParEMg::isStartBlock (std::vector<std::string> &inputData, long unsigned int index)
+int OpenParEMg::isStartBlock (std::vector<std::string> &inputData, size_t index)
 {
     if (inputData[index].compare("Line") == 0) return 1;
     if (inputData[index].compare("Polyline") == 0) return 2;
@@ -5435,7 +5435,7 @@ int OpenParEMg::isStartBlock (std::vector<std::string> &inputData, long unsigned
     return 0;
 }
 
-int OpenParEMg::isEndBlock (std::vector<std::string> &inputData, long unsigned int index)
+int OpenParEMg::isEndBlock (std::vector<std::string> &inputData, size_t index)
 {
     if (inputData[index].compare("EndLine") == 0) return 1;
     if (inputData[index].compare("EndPolyline") == 0) return 2;
@@ -5449,11 +5449,11 @@ int OpenParEMg::isEndBlock (std::vector<std::string> &inputData, long unsigned i
 }
 
 bool OpenParEMg::getBlockKeywordValue (std::vector<std::string> &inputData, int type,
-                                       long unsigned int &startBlockIndex, long unsigned int &endBlockIndex,
+                                       size_t &startBlockIndex, size_t &endBlockIndex,
                                        std::string &keyword, std::string &value)
 {
     int level=0;  // keeping track of levels in the hierarchy
-    long unsigned int index=startBlockIndex;
+    size_t index=startBlockIndex;
     while (index <= endBlockIndex) {
         int startType=isStartBlock(inputData,index);
         if (startType == type) level++;
@@ -5471,7 +5471,7 @@ bool OpenParEMg::getBlockKeywordValue (std::vector<std::string> &inputData, int 
     return false;  // failed to find the keyword
 }
 
-int OpenParEMg::findStartNextBlock (std::vector<std::string> &inputData, long unsigned int &startBlockIndex)
+int OpenParEMg::findStartNextBlock (std::vector<std::string> &inputData, size_t &startBlockIndex)
 {
     while (startBlockIndex < inputData.size()) {
         int type=isStartBlock(inputData,startBlockIndex);
@@ -5481,7 +5481,7 @@ int OpenParEMg::findStartNextBlock (std::vector<std::string> &inputData, long un
     return 0;  // failed to find a block
 }
 
-int OpenParEMg::findEndNextBlock (std::vector<std::string> &inputData, int type, long unsigned int &endBlockIndex)
+int OpenParEMg::findEndNextBlock (std::vector<std::string> &inputData, int type, size_t &endBlockIndex)
 {
     int level=0;
     while (endBlockIndex < inputData.size()) {
@@ -5501,8 +5501,8 @@ int OpenParEMg::findEndNextBlock (std::vector<std::string> &inputData, int type,
 }
 
 
-bool OpenParEMg::loadItem (std::vector<std::string> &inputData, long unsigned int &startBlockIndex,
-                           long unsigned int &endBlockIndex, BaseItem *baseParent, bool increaseDepth)
+bool OpenParEMg::loadItem (std::vector<std::string> &inputData, size_t &startBlockIndex,
+                           size_t &endBlockIndex, BaseItem *baseParent, bool increaseDepth)
 {
     int typeStart=findStartNextBlock (inputData,startBlockIndex);
 
@@ -5570,8 +5570,8 @@ bool OpenParEMg::loadItem (std::vector<std::string> &inputData, long unsigned in
         if (typeStart == 5) {
 
             // name
-            long unsigned int localStartBlockIndex=startBlockIndex+1;
-            long unsigned int localEndBlockIndex=endBlockIndex-1;
+            size_t localStartBlockIndex=startBlockIndex+1;
+            size_t localEndBlockIndex=endBlockIndex-1;
             std::string keyword="name";
             std::string name;
             if (getBlockKeywordValue(inputData,typeStart,localStartBlockIndex,localEndBlockIndex,keyword,name)) {
@@ -5620,8 +5620,8 @@ bool OpenParEMg::loadItem (std::vector<std::string> &inputData, long unsigned in
         if (typeStart == 6 || typeStart == 7) {
 
             // name
-            long unsigned int localStartBlockIndex=startBlockIndex+1;
-            long unsigned int localEndBlockIndex=endBlockIndex-1;
+            size_t localStartBlockIndex=startBlockIndex+1;
+            size_t localEndBlockIndex=endBlockIndex-1;
             std::string keyword="name";
             std::string name;
             if (getBlockKeywordValue(inputData,typeStart,localStartBlockIndex,localEndBlockIndex,keyword,name)) {
@@ -5666,7 +5666,7 @@ bool OpenParEMg::loadItem (std::vector<std::string> &inputData, long unsigned in
     if (loadBrep) {
         std::stringstream ss;
 
-        long unsigned int i=startBlockIndex+2;
+        size_t i=startBlockIndex+2;
         while (i < endBlockIndex) {
             ss << inputData[i] << std::endl;
             i++;
@@ -5685,8 +5685,8 @@ bool OpenParEMg::loadItem (std::vector<std::string> &inputData, long unsigned in
             newItem->setTip();
 
             // name
-            long unsigned int localStartBlockIndex=startBlockIndex+1;
-            long unsigned int localEndBlockIndex=endBlockIndex-1;
+            size_t localStartBlockIndex=startBlockIndex+1;
+            size_t localEndBlockIndex=endBlockIndex-1;
             std::string keyword="name";
             std::string name;
             if (getBlockKeywordValue(inputData,typeStart,localStartBlockIndex,localEndBlockIndex,keyword,name)) {
@@ -5753,7 +5753,7 @@ bool OpenParEMg::loadDrawingFile ()
 
     // check the format
     bool found=false;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < inputData.size()) {
         std::vector<std::string> tokens=splitWhitespace(inputData[i]);
         if (tokens.size() == 2) {
@@ -5771,8 +5771,8 @@ bool OpenParEMg::loadDrawingFile ()
     }
 
     // load
-    long unsigned int startBlockIndex=0;
-    long unsigned int endBlockIndex=0;
+    size_t startBlockIndex=0;
+    size_t endBlockIndex=0;
     while (loadItem(inputData,startBlockIndex,endBlockIndex,drawing,false)) {
         //startBlockIndex=endBlockIndex;
     }
@@ -6240,7 +6240,7 @@ void OpenParEMg::drawMesh ()
 
     // map node tag to coordinates
     std::map<std::size_t,gp_Pnt> nodeMap;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < nodeTags.size()) {
         double x=nodeCoords[3*i];
         double y=nodeCoords[3*i+1];
@@ -6277,7 +6277,7 @@ void OpenParEMg::drawMesh ()
 
             int count=0;
             std::vector<std::size_t> conn=nodeTags[ent];
-            long unsigned int i=0;
+            size_t i=0;
             while (i < conn.size()) {
                 gp_Pnt p1=nodeMap[conn[i]];
                 gp_Pnt p2=nodeMap[conn[i+1]];
@@ -6334,7 +6334,7 @@ void OpenParEMg::drawMesh ()
 
 void OpenParEMg::finishDrawMesh ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < materialList.size()) {
 
         // make the item
@@ -7543,7 +7543,7 @@ void OpenParEMg::getCurrentMousePosition (gp_Pnt pnt)
         activePolywire->drawRubberband();
     }
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < ui->drawingWindow->get_selectedItems_size()) {
         DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
         if (drawingItem && drawingItem->is_drawing()) {
@@ -7743,7 +7743,7 @@ void OpenParEMg::finishOperation (bool cancel, int source)
         }
 
         if (activeAction) {
-            long unsigned int i=0;
+            size_t i=0;
             while (i < ui->drawingWindow->get_selectedItems_size()) {
                 DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(ui->drawingWindow->get_selectedItem(i));
                 if (drawingItem && drawingItem->is_drawing()) drawingItem->cancelOperation();

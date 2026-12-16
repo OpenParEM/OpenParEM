@@ -128,7 +128,7 @@ bool fem3D::build_A (BoundaryDatabase *boundaryDatabase, MaterialDatabase *mater
       return true;
    }
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < borderAttributeList.size()) {
       if (borderAttributeList[i]) delete borderAttributeList[i];
       i++;
@@ -1513,8 +1513,8 @@ bool fem3D::calculateMeshErrors (struct projectData *projData, BoundaryDatabase 
 
          // count the elements to send
          int count=0;
-         long unsigned int j=0;
-         while (j < (long unsigned int)refinementCount) {
+         size_t j=0;
+         while (j < (size_t)refinementCount) {
             if (ranks[j] == i) count++;
             j++;
          }
@@ -1522,7 +1522,7 @@ bool fem3D::calculateMeshErrors (struct projectData *projData, BoundaryDatabase 
          MPI_Send(&count,1,MPI_INT,i,2000,PETSC_COMM_WORLD);
 
          j=0;
-         while (j < (long unsigned int)refinementCount) {
+         while (j < (size_t)refinementCount) {
             if (ranks[j] == i) {
                MPI_Send(&(errors[j]),1,MPI_DOUBLE,i,2001,PETSC_COMM_WORLD);
                MPI_Send(&(elements[j]),1,MPI_INT,i,2002,PETSC_COMM_WORLD);
@@ -1700,7 +1700,7 @@ void fem3D::saveFieldValues (struct projectData *projData, ParMesh *pmesh, int i
       out.open(ss.str().c_str(),ofstream::app);
 
       if (out.is_open()) {
-         long unsigned int i=0;
+         size_t i=0;
          while (i < Elist.get_size()) {
             double x1,y1,z1,x2,y2,z2;
             Elist.get_point(i)->get_location(&x1,&y1,&z1);
@@ -1761,10 +1761,10 @@ PetscErrorCode fem3D::build_Mc_Ms (double referenceZ, BoundaryDatabase *boundary
 
    // for convenience, make lists of the ports for each mode
    vector<Port *> portList;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       Port *port;
-      long unsigned int index;
+      size_t index;
       if (boundaryDatabase->get_port_from_mode(modeList[i],&port,&index)) {
          PetscPrintf(PETSC_COMM_WORLD,"ASSERT: fem3D::build_Mc_Ms failed to find a port.\n");
          return true;
@@ -2061,7 +2061,7 @@ void fem3D::calculateRadiationCurrents (BoundaryDatabase *boundaryDatabase)
    Array<int> ess_bdr_rad;
    ess_bdr_rad.SetSize((*pmesh)->bdr_attributes.Max());
    ess_bdr_rad=0;       // disable all
-   long unsigned int j=0;
+   size_t j=0;
    while (j < boundaryDatabase->get_boundaryListSize()) {
       Boundary *boundary=boundaryDatabase->get_boundary(j);
       if (boundary->is_radiation()) {

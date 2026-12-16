@@ -285,7 +285,7 @@ bool keywordPair::limit_check (std::string type)
 
 bool keywordPair::match_alias (std::string *token)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < aliases.size()) {
       if (aliases[i].compare(*token) == 0) return true;
       i++;
@@ -483,7 +483,7 @@ double keywordPair::distance_to_point (struct point b)
 void keywordPair::copy (keywordPair a)
 {
    aliases.clear();
-   long unsigned int i=0;
+   size_t i=0;
    while (i < a.aliases.size()) {
       aliases.push_back(a.aliases[i]);
       i++;
@@ -515,7 +515,7 @@ keywordPair* keywordPair::clone ()
 
 void keywordPair::print()
 {
-  long unsigned int i=0;
+  size_t i=0;
   while (i < aliases.size()) {
      prefix(); PetscPrintf(PETSC_COMM_WORLD,"alias: %s\n",aliases[i].c_str());
      i++;

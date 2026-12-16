@@ -270,7 +270,7 @@ public:
         drawingTracker->unselectItem(item);
     }
 
-    void unselectItem (BaseItem *item, long unsigned int index)
+    void unselectItem (BaseItem *item, size_t index)
     {
         if (showTracking) std::cout << "CustomOpenGLWidget::unselectItem" << std::endl; std::cout.flush();
         drawingTracker->unselectItem(item,index);
@@ -399,9 +399,9 @@ public:
 
     gp_Dir get_normal () {return view->Viewer()->PrivilegedPlane().Direction();}
 
-    long unsigned int get_selectedItems_size () {return drawingTracker->getSelectedItemsSize();}
-    BaseItem* get_selectedItem (long unsigned int i) {return drawingTracker->getSelectedItem(i);}
-    long unsigned int get_selectedItems_count () {return drawingTracker->getSelectedItemsCount();}
+    size_t get_selectedItems_size () {return drawingTracker->getSelectedItemsSize();}
+    BaseItem* get_selectedItem (size_t i) {return drawingTracker->getSelectedItem(i);}
+    size_t get_selectedItems_count () {return drawingTracker->getSelectedItemsCount();}
 
     void setSubshapeSelection (bool isSubshapeSelection_) {isSubshapeSelection=isSubshapeSelection_;}
     void setSetToPlane (bool isSetToPlane_) {isSetToPlane=isSetToPlane_;}

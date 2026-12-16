@@ -103,13 +103,13 @@ class Fields {
       Fields (fem2D *);
       ~Fields();
       void flipSign();
-      bool loadEigenvector (fem2D *, long unsigned int, bool, double **, double **);
-      bool build (fem2D *, long unsigned int);
+      bool loadEigenvector (fem2D *, size_t, bool, double **, double **);
+      bool build (fem2D *, size_t);
       double* get_EfieldRe () {return EfieldRe;}
       double* get_EfieldIm () {return EfieldIm;}
       double* get_HfieldRe () {return HfieldRe;}
       double* get_HfieldIm () {return HfieldIm;}
-      void saveParaView(fem2D *, long unsigned int, bool);
+      void saveParaView(fem2D *, size_t, bool);
       ParGridFunction* get_grid_Et_re() {return grid_Et_re;}
       ParGridFunction* get_grid_Et_im() {return grid_Et_im;}
       ParGridFunction* get_grid_Ez_re() {return grid_Ez_re;}
@@ -121,7 +121,7 @@ class Fields {
       complex<double> get_scale () {return complex<double>(xScale,yScale);}
       void set_scale (double xScale_, double yScale_) {xScale=xScale_; yScale=yScale_;}
       void updateGrids();
-      void writeInitialGuess (fem2D *, long unsigned int);
+      void writeInitialGuess (fem2D *, size_t);
       complex<double> calculatePz (fem2D *);
       complex<double> calculateLineIntegral (fem2D *, Boundary *, BoundaryDatabase *, BorderDatabase *, bool);
       void calculateFieldPoints (fem2D *, int, FieldPointDatabase *);
@@ -130,14 +130,14 @@ class Fields {
       void weightEH (complex<double>);
       void weightAndAddEH (Fields *, complex<double>);
       void print();
-      void save_grid_E(long unsigned int);
-      void saveAsOne_grid_E(long unsigned int);
+      void save_grid_E(size_t);
+      void saveAsOne_grid_E(size_t);
 };
 
 // all solutions to the eigenvalue problem are eigenmodes
 class Mode {
    private:
-      long unsigned int modeNumber;       // 0 based
+      size_t modeNumber;       // 0 based
       vector<complex<double>> current;    // currents computed for all current integration paths
       vector<complex<double>> voltage;    // voltages computed for all voltage integration paths
       complex<double> Pzavg;
@@ -157,10 +157,10 @@ class Mode {
       ~Mode();
       void set_alpha (double alpha_) {alpha=alpha_;}
       void set_beta (double beta_) {beta=beta_;}
-      void set_modeNumber (long unsigned int modeNumber_) {modeNumber=modeNumber_;}
-      long unsigned int get_modeNumber() {return modeNumber;}
-      complex<double> get_current (long unsigned int i) {return current[i];}
-      complex<double> get_voltage (long unsigned int i) {return voltage[i];}
+      void set_modeNumber (size_t modeNumber_) {modeNumber=modeNumber_;}
+      size_t get_modeNumber() {return modeNumber;}
+      complex<double> get_current (size_t i) {return current[i];}
+      complex<double> get_voltage (size_t i) {return voltage[i];}
       double get_alpha() {return alpha;}
       double get_beta() {return beta;}
       complex<double> get_gamma() {return complex<double>(alpha,beta);}
@@ -187,8 +187,8 @@ class Mode {
       void calculateImpedance (fem2D *);
       bool ZZrefineMesh (fem2D *, ConvergenceDatabase *);
       void print();
-      void save_grid_E(long unsigned int);
-      void saveAsOne_grid_E(long unsigned int);
+      void save_grid_E(size_t);
+      void saveAsOne_grid_E(size_t);
 };
 
 class ModeDatabase {
@@ -196,8 +196,8 @@ class ModeDatabase {
       vector<Mode *> modeList;
    public:
       ~ModeDatabase();
-      long unsigned int get_size() {return modeList.size();}
-      Mode* get_mode (long unsigned int i) {return modeList[i];}
+      size_t get_size() {return modeList.size();}
+      Mode* get_mode (size_t i) {return modeList[i];}
       bool buildFields(fem2D *, double *, double *);
       void saveParaView(fem2D *);
       bool ZZrefineMeshes(fem2D *, ConvergenceDatabase *);

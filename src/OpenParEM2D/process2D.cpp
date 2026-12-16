@@ -272,8 +272,8 @@ void TestCase::show_evaluation(ostream *out)
    }
 }
 
-void TestCase::audit(string variableType, string function, unsigned long int *passed_, unsigned long int *failed_, unsigned long int *evaluated_, unsigned long int *count,
-                     double *min_error, double *max_error, double *sum_error, unsigned long int *max_error_case, unsigned long int i)
+void TestCase::audit(string variableType, string function, size_t *passed_, size_t *failed_, size_t *evaluated_, size_t *count,
+                     double *min_error, double *max_error, double *sum_error, size_t *max_error_case, size_t i)
 {
    if ((variableType.compare("field") == 0 && is_fieldVariable(testVariable)) ||
        (variableType.compare("result") == 0 && is_resultVariable(testVariable))) {
@@ -323,7 +323,7 @@ double TestCase::get_error_or_tolerance()
 void TestCaseDatabase::print()
 {
    cout << "# TestCaseDatabase::print" << endl;
-   unsigned long int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       testCaseList[i]->print();
       i++;
@@ -333,7 +333,7 @@ void TestCaseDatabase::print()
 void TestCaseDatabase::print_as_testcase()
 {
    cout << "# TestCaseDatabase::print_as_testcase" << endl;
-   unsigned long int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       testCaseList[i]->print_as_testcase();
       i++;
@@ -342,16 +342,16 @@ void TestCaseDatabase::print_as_testcase()
 
 void TestCaseDatabase::audit(string variableType, string function)
 {
-   unsigned long int count=0;
-   unsigned long int passed=0;
-   unsigned long int failed=0;
-   unsigned long int evaluated=0;
+   size_t count=0;
+   size_t passed=0;
+   size_t failed=0;
+   size_t evaluated=0;
    double min_error=DBL_MAX;
    double max_error=0;
    double avg_error=0;
-   unsigned long int max_error_case=-1;
+   size_t max_error_case=-1;
 
-   unsigned long int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       testCaseList[i]->audit(variableType, function, &passed, &failed, &evaluated, &count, &min_error, &max_error, &avg_error, &max_error_case, i);
       i++;
@@ -388,7 +388,7 @@ void TestCaseDatabase::audit(string variableType, string function)
 
 void TestCaseDatabase::printAllFormatted ()
 {
-   unsigned long int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       testCaseList[i]->printAllFormatted();
       i++;
@@ -403,7 +403,7 @@ void TestCaseDatabase::show_evaluation (ostream *out)
    *out << "testVariable,testFunction,[equal:expectedValue,]foundValue,";
    *out << "[equal:error,tolerance | lessthan:threshold" << endl;
 
-   unsigned long int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       testCaseList[testCaseList[i]->get_index()]->show_evaluation(out);
       i++;
@@ -536,7 +536,7 @@ bool TestCaseDatabase::loadTestCases (const char *filename)
 
 void TestCaseDatabase::evaluate(ResultDatabase *resultDatabase, EMfieldDatabase *emfieldDatabase)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       testCaseList[i]->evaluate(resultDatabase,emfieldDatabase);
       i++;
@@ -546,10 +546,10 @@ void TestCaseDatabase::evaluate(ResultDatabase *resultDatabase, EMfieldDatabase 
 void TestCaseDatabase::sort(bool sort)
 {
    bool found;
-   long unsigned int index_i, index_j;
+   size_t index_i, index_j;
 
    // set up
-   long unsigned int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       testCaseList[i]->set_index(i);
       i++;
@@ -561,7 +561,7 @@ void TestCaseDatabase::sort(bool sort)
       found=true;
       while (found) {
          found=false;
-         long unsigned int j=i+1;
+         size_t j=i+1;
          while (j < testCaseList.size()) {
             index_i=testCaseList[i]->get_index();
             index_j=testCaseList[j]->get_index();
@@ -579,7 +579,7 @@ void TestCaseDatabase::sort(bool sort)
 
 bool TestCaseDatabase::all_evaluated()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       if (!testCaseList[i]->get_evaluated()) return false;
       i++;
@@ -589,7 +589,7 @@ bool TestCaseDatabase::all_evaluated()
 
 bool TestCaseDatabase::all_passed()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       if (!testCaseList[i]->get_passed()) return false;
       i++;
@@ -599,7 +599,7 @@ bool TestCaseDatabase::all_passed()
 
 TestCaseDatabase::~TestCaseDatabase()
 {
-   unsigned long int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       delete testCaseList[i];
       i++;
@@ -610,7 +610,7 @@ TestCaseDatabase::~TestCaseDatabase()
 // Result
 //-------------------------------------------------------------------------------------------------------------------------------------
 
-complex<double> Result::get_gamma (double frequency_, long unsigned int mode_)
+complex<double> Result::get_gamma (double frequency_, size_t mode_)
 {
    if (fabs((frequency-frequency_)/frequency) > 1e-14) return complex<double>(DBL_MAX,DBL_MAX);
 
@@ -619,7 +619,7 @@ complex<double> Result::get_gamma (double frequency_, long unsigned int mode_)
    return complex<double>(DBL_MAX,DBL_MAX);
 }
 
-complex<double> Result::get_impedance (double frequency_, long unsigned int mode_)
+complex<double> Result::get_impedance (double frequency_, size_t mode_)
 {
    if (fabs((frequency-frequency_)/frequency) > 1e-14) return complex<double>(DBL_MAX,DBL_MAX);
 
@@ -628,7 +628,7 @@ complex<double> Result::get_impedance (double frequency_, long unsigned int mode
    return complex<double>(DBL_MAX,DBL_MAX);
 }
 
-complex<double> Result::get_voltage (double frequency_, long unsigned int mode_)
+complex<double> Result::get_voltage (double frequency_, size_t mode_)
 {
    if (fabs((frequency-frequency_)/frequency) > 1e-14) return complex<double>(DBL_MAX,DBL_MAX);
 
@@ -637,7 +637,7 @@ complex<double> Result::get_voltage (double frequency_, long unsigned int mode_)
    return complex<double>(DBL_MAX,DBL_MAX);
 }
 
-complex<double> Result::get_current (double frequency_, long unsigned int mode_)
+complex<double> Result::get_current (double frequency_, size_t mode_)
 {
    if (fabs((frequency-frequency_)/frequency) > 1e-14) return complex<double>(DBL_MAX,DBL_MAX);
 
@@ -646,7 +646,7 @@ complex<double> Result::get_current (double frequency_, long unsigned int mode_)
    return complex<double>(DBL_MAX,DBL_MAX);
 }
 
-complex<double> Result::get_Pz (double frequency_, long unsigned int mode_)
+complex<double> Result::get_Pz (double frequency_, size_t mode_)
 {
    if (fabs((frequency-frequency_)/frequency) > 1e-14) return complex<double>(DBL_MAX,DBL_MAX);
 
@@ -676,7 +676,7 @@ void Result::print()
         << modeCount
         << ",";
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeCount) {
 
       // gamma
@@ -720,7 +720,7 @@ void Result::print()
 //-------------------------------------------------------------------------------------------------------------------------------------
 
 complex<double> ResultDatabase::get_gamma (double frequency, int mode) {
-   unsigned long int i=0;
+   size_t i=0;
    while (i < resultList.size()) {
       if (is_complex(resultList[i]->get_gamma(frequency,mode))) {
          return resultList[i]->get_gamma(frequency,mode);
@@ -730,8 +730,8 @@ complex<double> ResultDatabase::get_gamma (double frequency, int mode) {
    return complex<double>(DBL_MAX,DBL_MAX);
 }
 
-complex<double> ResultDatabase::get_impedance (double frequency, long unsigned int mode) {
-   unsigned long int i=0;
+complex<double> ResultDatabase::get_impedance (double frequency, size_t mode) {
+   size_t i=0;
    while (i < resultList.size()) {
       if (is_complex(resultList[i]->get_impedance(frequency,mode))) {
          return resultList[i]->get_impedance(frequency,mode);
@@ -741,8 +741,8 @@ complex<double> ResultDatabase::get_impedance (double frequency, long unsigned i
    return complex<double>(DBL_MAX,DBL_MAX);
 }
 
-complex<double> ResultDatabase::get_voltage (double frequency, long unsigned int mode) {
-   unsigned long int i=0;
+complex<double> ResultDatabase::get_voltage (double frequency, size_t mode) {
+   size_t i=0;
    while (i < resultList.size()) {
       if (is_complex(resultList[i]->get_voltage(frequency,mode))) {
          return resultList[i]->get_voltage(frequency,mode);
@@ -752,8 +752,8 @@ complex<double> ResultDatabase::get_voltage (double frequency, long unsigned int
    return complex<double>(DBL_MAX,DBL_MAX);
 }
 
-complex<double> ResultDatabase::get_current (double frequency, long unsigned int mode) {
-   unsigned long int i=0;
+complex<double> ResultDatabase::get_current (double frequency, size_t mode) {
+   size_t i=0;
    while (i < resultList.size()) {
       if (is_complex(resultList[i]->get_current(frequency,mode))) {
          return resultList[i]->get_current(frequency,mode);
@@ -763,8 +763,8 @@ complex<double> ResultDatabase::get_current (double frequency, long unsigned int
    return complex<double>(DBL_MAX,DBL_MAX);
 }
 
-complex<double> ResultDatabase::get_Pz (double frequency, long unsigned int mode) {
-   unsigned long int i=0;
+complex<double> ResultDatabase::get_Pz (double frequency, size_t mode) {
+   size_t i=0;
    while (i < resultList.size()) {
       if (is_complex(resultList[i]->get_Pz(frequency,mode))) {
          return resultList[i]->get_Pz(frequency,mode);
@@ -776,7 +776,7 @@ complex<double> ResultDatabase::get_Pz (double frequency, long unsigned int mode
 
 void ResultDatabase::print()
 {
-   unsigned long int i=0;
+   size_t i=0;
    while (i < resultList.size()) {
       resultList[i]->print();
       i++;
@@ -832,7 +832,7 @@ bool ResultDatabase::loadResults (const char *filename)
                   return true;
                }
 
-               long unsigned int index=0;
+               size_t index=0;
                if (index < csvInputs->size() && is_double(&(*csvInputs)[index])) result->set_frequency(atof((*csvInputs)[index].c_str()));
                else printError3 ("frequency",lineNumber);
 
@@ -860,7 +860,7 @@ bool ResultDatabase::loadResults (const char *filename)
                if (++index < csvInputs->size() && is_int(&(*csvInputs)[index])) result->set_modeCount(atoi((*csvInputs)[index].c_str()));
                else printError3 ("modeCount",lineNumber);
 
-               long unsigned int i=0;
+               size_t i=0;
                while (i < result->get_modeCount()) {
 
                   // gamma
@@ -917,7 +917,7 @@ bool ResultDatabase::loadResults (const char *filename)
 
 ResultDatabase::~ResultDatabase()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < resultList.size()) {
       delete resultList[i];
       i++;
@@ -928,7 +928,7 @@ ResultDatabase::~ResultDatabase()
 // EMfield
 //-------------------------------------------------------------------------------------------------------------------------------------
 
-bool EMfield::get_EMfield (string component, double frequency_, unsigned long int mode_, double x_, double y_, double *value)
+bool EMfield::get_EMfield (string component, double frequency_, size_t mode_, double x_, double y_, double *value)
 {
    *value=DBL_MAX;
    if (fabs((frequency-frequency_)/frequency) > 1e-14) return false;
@@ -992,16 +992,16 @@ void EMfield::print()
 void EMfieldDatabase::print()
 {
    cout << "# EMfieldDatabase::print" << endl;
-   unsigned long int i=0;
+   size_t i=0;
    while (i < EMfieldList.size()) {
       EMfieldList[i]->print();
       i++;
    }
 }
 
-bool EMfieldDatabase::get_EMfield (string component, double frequency, unsigned long int mode, double x, double y, double *value)
+bool EMfieldDatabase::get_EMfield (string component, double frequency, size_t mode, double x, double y, double *value)
 {
-   unsigned long int i=0;
+   size_t i=0;
    while (i < EMfieldList.size()) {
       if (EMfieldList[i]->get_EMfield(component,frequency,mode,x,y,value)) return true;
       i++;
@@ -1141,7 +1141,7 @@ bool EMfieldDatabase::loadEMfields (const char *filename)
 
 EMfieldDatabase::~EMfieldDatabase()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < EMfieldList.size()) {
       delete EMfieldList[i];
       i++;

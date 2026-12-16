@@ -257,11 +257,11 @@ bool Polywire::isValidPoint (gp_Pnt &pnt, bool zeroPntLogic)
     if (shapePoints[shapePoints.size()-1].IsEqual(pnt,Precision::Confusion())) return false;
 
     // check for intersections
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()-1) {
 
         // point to check
-        long unsigned int index=shapePoints.size()-1;  // drawing
+        size_t index=shapePoints.size()-1;  // drawing
         if (!drawEnable) index=editIndex;              // stretching
 
         // check
@@ -306,7 +306,7 @@ gp_Pnt Polywire::getEndPoint ()
 double Polywire::getLength ()
 {
     double length=0;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()-1) {
         length+=shapePoints[i].Distance(shapePoints[i+1]);
         i++;
@@ -347,7 +347,7 @@ TopoDS_Wire Polywire::buildWire ()
     BRepBuilderAPI_MakeWire wireBuilder;
     int count=0;
     if (shapePoints.size() > 0) {
-        long unsigned int i=0;
+        size_t i=0;
         while (i < shapePoints.size()-1) {
             if (shapePoints[i].IsEqual(shapePoints[i+1],Precision::Confusion())) {
                 //std::cout << "ASSERT: Polywire::buildWire found duplicate points" << std::endl; std::cout.flush();
@@ -385,7 +385,7 @@ void Polywire::rotate (double &angleDegrees, gp_Pnt &p1, gp_Pnt &p2)
     double angleRadians=angleDegrees*M_PI/180;
 
     // points
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         shapePoints[i]=shapePoints[i].Rotated(axis,angleRadians);
         i++;
@@ -410,7 +410,7 @@ void Polywire::addArrows (BRep_Builder& builder, TopoDS_Compound& compound)
 
     // shortest segment
     double shortestLength=DBL_MAX;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()-1) {
         gp_Pnt from=shapePoints[i];
         gp_Pnt to=shapePoints[i+1];
@@ -467,7 +467,7 @@ Line::Line (Line *line)
     reverseExtrusionDirection=line->reverseExtrusionDirection;
     hasArrows=false;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < line->shapePoints.size()) {
         shapePoints.push_back(line->shapePoints[i]);
         i++;
@@ -566,7 +566,7 @@ Line* Line::copyCreate ()
     newLine->modified=modified;
     newLine->closed=closed;
     newLine->hasArrows=hasArrows;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         newLine->shapePoints.push_back(shapePoints[i]);
         i++;
@@ -614,7 +614,7 @@ void Line::shift (gp_Pnt &pnt1, gp_Pnt &pnt2)
     gp_Pnt offset;
     offset=pnt2.XYZ()-pnt1.XYZ();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         shapePoints[i]=shapePoints[i].XYZ()-offset.XYZ();
         i++;
@@ -635,7 +635,7 @@ void Line::save (std::ofstream *out, QString name, int level)
     if (shapePoints.size() != 2) return;
 
     std::string space;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < level) {
         space.append("   ");
         i++;
@@ -667,14 +667,14 @@ void Line::save (std::ofstream *out, QString name, int level)
     *out << space << "EndLine" << std::endl;
 }
 
-bool Line::load (std::vector<std::string> &inputData, long unsigned int start,
-                long unsigned int end, std::string& name, ObjectCounts *objectCounts)
+bool Line::load (std::vector<std::string> &inputData, size_t start,
+                size_t end, std::string& name, ObjectCounts *objectCounts)
 {
     bool foundName=false;
     bool foundNormal=false;
     bool foundReverse=false;
 
-    long unsigned int i=start;
+    size_t i=start;
     while (i <= end) {
 
         gp_Pnt pnt;
@@ -736,7 +736,7 @@ bool Line::load (std::vector<std::string> &inputData, long unsigned int start,
 void Line::print ()
 {
     std::cout << "Line:" << std::endl;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         std::string name="point";
         printPnt(name,shapePoints[i]);
@@ -790,7 +790,7 @@ bool Polyline::canClose ()
     if (shapePoints.size() < 3) return false;
     if (closed) return false;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()-2) {
         if (DoSegmentsIntersectInterior(shapePoints[i],shapePoints[i+1],
                                         shapePoints[0],shapePoints[shapePoints.size()-1],
@@ -842,11 +842,11 @@ TopoDS_Face Polyline::buildFace (TopoDS_Wire &wire)
 bool Polyline::isValidInsertPoint (gp_Pnt &pnt)
 {
     if (checkIntersection && shapePoints.size() > 2) {
-        long unsigned int i=0;
+        size_t i=0;
         while (i < shapePoints.size()-1) {
             if (i != editIndex) {
 
-                long unsigned int indexm1,indexp1;
+                size_t indexm1,indexp1;
                 bool skipm=false;
                 bool skipp=false;
                 if (closed) {
@@ -899,7 +899,7 @@ void Polyline::reverseOrder ()
 {
     std::vector<gp_Pnt> reversed_points;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         reversed_points.push_back(shapePoints[shapePoints.size()-1-i]);
         i++;
@@ -918,7 +918,7 @@ Polyline* Polyline::copyCreate ()
     newPolyline->modified=modified;
     newPolyline->closed=closed;
     newPolyline->hasArrows=hasArrows;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         newPolyline->shapePoints.push_back(shapePoints[i]);
         i++;
@@ -973,7 +973,7 @@ void Polyline::drawRubberband ()
     if (!rubberband.IsNull()) {viewerContext->Remove(rubberband,Standard_True); rubberband.Nullify();}
 
     BRepBuilderAPI_MakePolygon polyMaker;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         polyMaker.Add(shapePoints[i]);
         i++;
@@ -997,7 +997,7 @@ void Polyline::drawStretchRubberband ()
     BRepBuilderAPI_MakePolygon polyMaker;
     if (closed) {
         if (editIndex == 0) {
-            long unsigned int i=0;
+            size_t i=0;
             while (i < shapePoints.size()-1) {
                 if (i == editIndex) polyMaker.Add(currentMousePosition);
                 else polyMaker.Add(shapePoints[i]);
@@ -1006,14 +1006,14 @@ void Polyline::drawStretchRubberband ()
             polyMaker.Add(currentMousePosition);
         } else if (editIndex == shapePoints.size()-1) {
             polyMaker.Add(currentMousePosition);
-            long unsigned int i=1;
+            size_t i=1;
             while (i < shapePoints.size()) {
                 if (i == editIndex) polyMaker.Add(currentMousePosition);
                 else polyMaker.Add(shapePoints[i]);
                 i++;
             }
         } else {
-            long unsigned int i=0;
+            size_t i=0;
             while (i < shapePoints.size()) {
                 if (i == editIndex) polyMaker.Add(currentMousePosition);
                 else polyMaker.Add(shapePoints[i]);
@@ -1021,7 +1021,7 @@ void Polyline::drawStretchRubberband ()
             }
         }
     } else {
-        long unsigned int i=0;
+        size_t i=0;
         while (i < shapePoints.size()) {
             if (i == editIndex) polyMaker.Add(currentMousePosition);
             else polyMaker.Add(shapePoints[i]);
@@ -1066,9 +1066,9 @@ bool Polyline::canDeletePoint ()
 
 void Polyline::deletePoint (gp_Pnt &pnt)
 {
-    long unsigned int deleteIndex=0;
+    size_t deleteIndex=0;
     double closest=DBL_MAX;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         double distance=shapePoints[i].Distance(pnt);
         if (distance < closest) {
@@ -1097,11 +1097,11 @@ bool Polyline::canInsertPoint ()
 
 void Polyline::insertPoint (gp_Pnt &pnt)
 {
-    long unsigned int closestIndex=0;
+    size_t closestIndex=0;
     double closest=DBL_MAX;
 
     // closest point
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         double distance=shapePoints[i].Distance(pnt);
         if (distance < closest) {
@@ -1146,7 +1146,7 @@ void Polyline::shift (gp_Pnt &pnt1, gp_Pnt &pnt2)
     gp_Pnt offset;
     offset=pnt2.XYZ()-pnt1.XYZ();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         shapePoints[i]=shapePoints[i].XYZ()-offset.XYZ();
         i++;
@@ -1158,7 +1158,7 @@ void Polyline::save (std::ofstream *out, QString name, int level)
     if (shapePoints.size() < 2) return;
 
     std::string space;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < level) {
         space.append("   ");
         i++;
@@ -1190,14 +1190,14 @@ void Polyline::save (std::ofstream *out, QString name, int level)
     *out << space << "EndPolyline" << std::endl;
 }
 
-bool Polyline::load (std::vector<std::string> &inputData, long unsigned int start,
-                    long unsigned int end, std::string& name, ObjectCounts *objectCounts)
+bool Polyline::load (std::vector<std::string> &inputData, size_t start,
+                    size_t end, std::string& name, ObjectCounts *objectCounts)
 {
     bool foundName=false;
     bool foundNormal=false;
     bool foundReverse=false;
 
-    long unsigned int i=start;
+    size_t i=start;
     while (i <= end) {
 
         gp_Pnt pnt;
@@ -1261,7 +1261,7 @@ bool Polyline::load (std::vector<std::string> &inputData, long unsigned int star
 void Polyline::print ()
 {
     std::cout << "Polyline:" << std::endl;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         std::string name="point";
         printPnt(name,shapePoints[i]);
@@ -1320,7 +1320,7 @@ Rectangle::Rectangle (Rectangle *rectangle)
     reverseExtrusionDirection=rectangle->reverseExtrusionDirection;
     hasArrows=false;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < rectangle->shapePoints.size()) {
         shapePoints.push_back(rectangle->shapePoints[i]);
         i++;
@@ -1381,7 +1381,7 @@ void Rectangle::drawRubberband ()
 
     // ensure enough space
     if (shapePoints.size() < 5) {
-        long unsigned int i=0;
+        size_t i=0;
         while (i < 5) {
             if (shapePoints.size() == 5) break;
             shapePoints.push_back(shapePoints[0]); // dummy data except that shapePoints[4]=shapePoints[0] closes the shape
@@ -1421,7 +1421,7 @@ void Rectangle::drawRubberband ()
     // build wire
 
     BRepBuilderAPI_MakePolygon polyMaker;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         polyMaker.Add(shapePoints[i]);
         i++;
@@ -1443,7 +1443,7 @@ void Rectangle::drawStretchRubberband ()
     if (!rubberband.IsNull()) {viewerContext->Remove(rubberband,Standard_True); rubberband.Nullify();}
 
     std::vector<gp_Pnt> tempShapePoints;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         tempShapePoints.push_back(shapePoints[i]);
         i++;
@@ -1754,7 +1754,7 @@ Rectangle* Rectangle::copyCreate ()
     newRectangle->modified=modified;
     newRectangle->closed=closed;
     newRectangle->hasArrows=hasArrows;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         newRectangle->shapePoints.push_back(shapePoints[i]);
         i++;
@@ -1813,7 +1813,7 @@ Polyline* Rectangle::convert ()
     Polyline* polyline=new Polyline();
     polyline->modified=true;
     polyline->closed=true;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         polyline->shapePoints.push_back(shapePoints[i]);
         i++;
@@ -1845,7 +1845,7 @@ void Rectangle::save (std::ofstream *out, QString name, int level)
     if (shapePoints.size() == 0) return;
 
     std::string space;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < level) {
         space.append("   ");
         i++;
@@ -1889,8 +1889,8 @@ void Rectangle::save (std::ofstream *out, QString name, int level)
     *out << space << "EndRectangle" << std::endl;
 }
 
-bool Rectangle::load (std::vector<std::string> &inputData, long unsigned int start,
-                     long unsigned int end, std::string& name, ObjectCounts *objectCounts)
+bool Rectangle::load (std::vector<std::string> &inputData, size_t start,
+                     size_t end, std::string& name, ObjectCounts *objectCounts)
 {
     bool foundName=false;
     bool foundOrigin=false;
@@ -1901,7 +1901,7 @@ bool Rectangle::load (std::vector<std::string> &inputData, long unsigned int sta
     bool foundNormal=false;
     bool foundReverse=false;
 
-    long unsigned int i=start;
+    size_t i=start;
     while (i <= end) {
 
         gp_Pnt pnt;
@@ -2018,7 +2018,7 @@ bool Rectangle::load (std::vector<std::string> &inputData, long unsigned int sta
 void Rectangle::print ()
 {
     std::cout << "Rectangle:" << std::endl;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         std::string name="point";
         printPnt(name,shapePoints[i]);
@@ -2065,7 +2065,7 @@ Polycircle::Polycircle (Polycircle *polycircle)
     firstPoint=polycircle->firstPoint;
     vertexCount=polycircle->vertexCount;;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < polycircle->shapePoints.size()) {
         shapePoints.push_back(polycircle->shapePoints[i]);
         i++;
@@ -2140,7 +2140,7 @@ void Polycircle::drawRubberband ()
     // build wire
 
     BRepBuilderAPI_MakePolygon polyMaker;
-    long unsigned int j=0;
+    size_t j=0;
     while (j < shapePoints.size()) {
         polyMaker.Add(shapePoints[j]);
         j++;
@@ -2186,7 +2186,7 @@ void Polycircle::drawStretchRubberband ()
     // build wire
 
     BRepBuilderAPI_MakePolygon polyMaker;
-    long unsigned int j=0;
+    size_t j=0;
     while (j < tempShapePoints.size()) {
         polyMaker.Add(tempShapePoints[j]);
         j++;
@@ -2351,7 +2351,7 @@ Polycircle* Polycircle::copyCreate ()
     newPolycircle->modified=modified;
     newPolycircle->closed=closed;
     newPolycircle->hasArrows=hasArrows;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         newPolycircle->shapePoints.push_back(shapePoints[i]);
         i++;
@@ -2407,7 +2407,7 @@ Polyline* Polycircle::convert ()
     Polyline* polyline=new Polyline();
     polyline->modified=true;
     polyline->closed=true;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         polyline->shapePoints.push_back(shapePoints[i]);
         i++;
@@ -2429,7 +2429,7 @@ void Polycircle::save (std::ofstream *out, QString name, int level)
     if (shapePoints.size() < 2) return;
 
     std::string space;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < level) {
         space.append("   ");
         i++;
@@ -2463,8 +2463,8 @@ void Polycircle::save (std::ofstream *out, QString name, int level)
     *out << space << "EndPolycircle" << std::endl;
 }
 
-bool Polycircle::load (std::vector<std::string> &inputData, long unsigned int start,
-                      long unsigned int end, std::string& name, ObjectCounts *objectCounts)
+bool Polycircle::load (std::vector<std::string> &inputData, size_t start,
+                      size_t end, std::string& name, ObjectCounts *objectCounts)
 {
     bool foundName=false;
     bool foundCenter=false;
@@ -2473,7 +2473,7 @@ bool Polycircle::load (std::vector<std::string> &inputData, long unsigned int st
     bool foundNormal=false;
     bool foundReverse=false;
 
-    long unsigned int i=start;
+    size_t i=start;
     while (i <= end) {
 
         gp_Pnt pnt;
@@ -2561,7 +2561,7 @@ bool Polycircle::load (std::vector<std::string> &inputData, long unsigned int st
 void Polycircle::print ()
 {
     std::cout << "Polycircle:" << std::endl;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < shapePoints.size()) {
         std::string name="point";
         printPnt(name,shapePoints[i]);

@@ -280,7 +280,7 @@ public:
 
     ~ShapeDataStack ()
     {
-        long unsigned int i=0;
+        size_t i=0;
         while (i < shapeDataList.size()) {
             if (shapeDataList[i]) {delete shapeDataList[i]; shapeDataList[i]=nullptr;}
             i++;
@@ -366,7 +366,7 @@ public:
 
     void reset ()
     {
-        long unsigned int i=0;
+        size_t i=0;
         while (i < shapeDataList.size()) {
             if (shapeDataList[i]) {
                 delete shapeDataList[i];
@@ -386,7 +386,7 @@ public:
     void print ()
     {
         std::cout << "            ShapeDataStack: " << this << std::endl;
-        long unsigned int i=0;
+        size_t i=0;
         while (i < shapeDataList.size()) {
             shapeDataList[i]->print();
             i++;
@@ -603,18 +603,18 @@ public:
     BaseItem* getParentItem () {return parentItem;}
 
     void push_child (BaseItem *child) {children.push_back(child);}
-    long unsigned int getChildrenSize () {return children.size();}
-    BaseItem* getChild (long unsigned int i) {return children[i];}
+    size_t getChildrenSize () {return children.size();}
+    BaseItem* getChild (size_t i) {return children[i];}
 
     virtual void promoteChildren () {}
     virtual void demoteChildren () {}
 
     virtual void save (std::ofstream *);
 
-    void addSport (long unsigned int);
-    void removeSport (long unsigned int);
-    bool isAssignedSport (long unsigned int);
-    long unsigned int nextSport ();
+    void addSport (size_t);
+    void removeSport (size_t);
+    bool isAssignedSport (size_t);
+    size_t nextSport ();
 
     void setOriginalSelection (bool originalSelection_) {originalSelection=originalSelection_;}
     bool isOriginalSelection () {return originalSelection;}
@@ -887,9 +887,9 @@ public:
         if (path) delete path;
     }
 
-    long unsigned int linkedItems_size () {return linkedItems.size();}
+    size_t linkedItems_size () {return linkedItems.size();}
     void push_linkedItem (BaseItem *linkedItem) {linkedItems.push_back(linkedItem);}
-    BaseItem* get_linkedItem (long unsigned int i) {return linkedItems[i];}
+    BaseItem* get_linkedItem (size_t i) {return linkedItems[i];}
     void removeLinkedItem (BaseItem *);
 
     void rename (QString) override;

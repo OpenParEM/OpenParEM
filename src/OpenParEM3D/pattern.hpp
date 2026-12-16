@@ -101,32 +101,32 @@ class OPEMpoint
 class OPEMtriangle
 {
    private:
-      long unsigned int a,b,c;     // indices to pointList that form the triangle
-      long unsigned int ab,bc,ca;  // indices to triangleList indicating neighboring triangles 
-      long unsigned int center;    // index to pointList
+      size_t a,b,c;     // indices to pointList that form the triangle
+      size_t ab,bc,ca;  // indices to triangleList indicating neighboring triangles 
+      size_t center;    // index to pointList
       double area;                 // the triangle's area
    public:
       OPEMtriangle () {};
-      OPEMtriangle (long unsigned int, long unsigned int, long unsigned int);
+      OPEMtriangle (size_t, size_t, size_t);
       void copy (OPEMtriangle *);
-      bool has_point_index (long unsigned int);
+      bool has_point_index (size_t);
       OPEMpoint* getCenterOPEMpoint (std::vector<OPEMpoint *> *, OPEMpoint *, double);
-      void set_a (long unsigned int a_) {a=a_;}
-      void set_b (long unsigned int b_) {b=b_;}
-      void set_c (long unsigned int c_) {c=c_;}
-      long unsigned int get_a () {return a;}
-      long unsigned int get_b () {return b;}
-      long unsigned int get_c () {return c;}
-      long unsigned int get_ab () {return ab;}
-      long unsigned int get_bc () {return bc;}
-      long unsigned int get_ca () {return ca;}
-      long unsigned int get_center () {return center;}
+      void set_a (size_t a_) {a=a_;}
+      void set_b (size_t b_) {b=b_;}
+      void set_c (size_t c_) {c=c_;}
+      size_t get_a () {return a;}
+      size_t get_b () {return b;}
+      size_t get_c () {return c;}
+      size_t get_ab () {return ab;}
+      size_t get_bc () {return bc;}
+      size_t get_ca () {return ca;}
+      size_t get_center () {return center;}
       double get_area () {return area;}
       //double get_areaPlanar (vector<OPEMpoint *> *);
       void calculateArea (std::vector<OPEMpoint *> *, OPEMpoint*, double);
       void set_metrics (OPEMpoint *, double, std::vector<OPEMpoint *> *);
       bool is_matched ();
-      bool has_shared_edge (OPEMtriangle *, long unsigned int, long unsigned int);
+      bool has_shared_edge (OPEMtriangle *, size_t, size_t);
       void print ();
       double get_theta (std::vector<OPEMpoint *> *);
       double get_phi (std::vector<OPEMpoint *> *);
@@ -150,11 +150,11 @@ class Sphere
       void set_radius (double radius_) {radius=radius_;}
       void set_center (double x, double y, double z) {center.set_xyz(x,y,z);}
       void pushOPEMpoint (double, double, double);
-      void pushOPEMtriangle (long unsigned int, long unsigned int, long unsigned int);
-      long unsigned int getTriangleCount () {return triangleList.size();}
+      void pushOPEMtriangle (size_t, size_t, size_t);
+      size_t getTriangleCount () {return triangleList.size();}
       void create ();
-      long unsigned int get_index (OPEMpoint *);
-      void refine (long unsigned int);
+      size_t get_index (OPEMpoint *);
+      void refine (size_t);
       void findNeighbors ();
       void checkNeighbors ();
       void allocateAreasToPoints ();

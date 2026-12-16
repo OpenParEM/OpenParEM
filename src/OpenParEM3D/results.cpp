@@ -25,7 +25,7 @@
 int commaCount (string a)
 {
    int count=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < a.length()) {
       if (a[i] == ',') count ++;
       i++;
@@ -141,7 +141,7 @@ void Result::save (ostream *out, struct projectData *projData, int SportCount)
 
    if (type.compare("S") == 0) {
       if (rank == 0) *out << "   S-port Zo:" << endl;
-      long unsigned int i=0;
+      size_t i=0;
       while (i < Zo.size()) {
          if (rank == 0) *out << "      Zo(" << i << ")=(" << real(Zo[i]) << "," << imag(Zo[i]) << ")" << endl;
          i++;
@@ -573,7 +573,7 @@ PetscErrorCode Result::renormalize (complex<double> renormalizeZo)
    ierr=Z2S (true,renormalizeZo); if (ierr) return ierr;
 
    // reset the impedances
-   long unsigned int i=0;
+   size_t i=0;
    while (i < Zo.size()) {
       Zo[i]=renormalizeZo;
       i++;
@@ -618,7 +618,7 @@ PetscErrorCode Result::SparameterConversion (BoundaryDatabase *boundaryDatabase,
    ierr=MatDestroy(&McpMsSa); if (ierr) return ierr;
 
    // reset the impedances
-   long unsigned int i=0;
+   size_t i=0;
    while (i < Zo.size()) {
       Zo[i]=(*SportZoList)[i];
       i++;
@@ -648,7 +648,7 @@ void ResultDatabase::set_frequencyScale (struct projectData *projData)
 // result given iteration
 Result* ResultDatabase::get_Result (double frequency, int iteration)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (double_compare(results[i]->get_frequency(),frequency,1e-12) && 
           results[i]->get_iteration() == iteration) return results[i];
@@ -660,7 +660,7 @@ Result* ResultDatabase::get_Result (double frequency, int iteration)
 // active result
 Result* ResultDatabase::get_Result (double frequency)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (results[i]->is_active() &&
           double_compare(results[i]->get_frequency(),frequency,1e-12)) return results[i];
@@ -683,7 +683,7 @@ void ResultDatabase::push (Result *result)
 
    // unique?
    bool found=false;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < unique_frequencies.size()) {
       if (fabs(unique_frequencies[i]-result->get_frequency())/unique_frequencies[i] <= tol) {
          found=true;
@@ -703,7 +703,7 @@ void ResultDatabase::push (Result *result)
          found=false;
          i=0;
          while (i < unique_frequencies.size()-1) {
-            long unsigned int j=i+1;
+            size_t j=i+1;
             while (j < unique_frequencies.size()) {
                if (unique_frequencies[j] < unique_frequencies[i]) {
                   found=true;
@@ -770,7 +770,7 @@ double ResultDatabase::calculate_maxRelativeError (struct projectData *projData,
 double ResultDatabase::calculate_maxAbsoluteError (struct projectData *projData, double frequency, int iteration)
 {
    double maxAbsoluteError=-1;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (double_compare(frequency,results[i]->get_frequency(),1e-12) && iteration == results[i]->get_iteration()) {
          if (results[i]->get_maxAbsoluteError() > maxAbsoluteError) maxAbsoluteError=results[i]->get_maxAbsoluteError();
@@ -794,7 +794,7 @@ void ResultDatabase::set_radiation_time (double elapsed, double frequency, int i
 
 bool ResultDatabase::hasRefinement ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (results[i]->get_isRefined()) {
           return true;
@@ -806,7 +806,7 @@ bool ResultDatabase::hasRefinement ()
 
 bool ResultDatabase::isAllConverged ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (results[i]->is_active() && 
           results[i]->get_isRefined() && 
@@ -837,7 +837,7 @@ bool ResultDatabase::isSequentialConverged (struct projectData *projData, double
 
 bool ResultDatabase::get_hasRadiation ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (results[i]->get_hasRadiation()) return true;
       i++;
@@ -882,7 +882,7 @@ bool ResultDatabase::save (struct projectData *projData)
       out << "[EndSimulator]" << endl;
    }
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       results[i]->save(&out,projData,SportCount);
       i++;
@@ -1024,7 +1024,7 @@ void ResultDatabase::saveCSV (ostream *out, struct projectData *projData,
 
    // data
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < unique_frequencies.size()) {
       int lastIteration=get_lastIteration(unique_frequencies[i]);
 
@@ -1142,7 +1142,7 @@ bool ResultDatabase::saveTouchstone (struct projectData *projData, BoundaryDatab
 
       // data
 
-      long unsigned int k=0;
+      size_t k=0;
       while (k < unique_frequencies.size()) {
          int lastIteration=get_lastIteration(unique_frequencies[k]);
 
@@ -1244,7 +1244,7 @@ bool ResultDatabase::saveTouchstone (struct projectData *projData, BoundaryDatab
          }
       }
 
-      long unsigned int k=0;
+      size_t k=0;
       while (k < infoList.size()) {
          if (rank == 0) out << infoList[k] << endl;
          k++;
@@ -1459,7 +1459,7 @@ void ResultDatabase::saveFormatted (ostream *out)
 
    double priorFrequency=-DBL_MAX;
    double solveElapsed,meshError,femSetup,refine,radiation;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       solveElapsed=results[i]->get_solve_time();
       femSetup=results[i]->get_fem_setup_time();
@@ -1475,7 +1475,7 @@ int ResultDatabase::get_lastIteration (double frequency)
 {
    int iteration=0;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       if (double_compare(results[i]->get_frequency(),frequency,1e-12) &&
           results[i]->get_iteration() > iteration) {
@@ -1488,7 +1488,7 @@ int ResultDatabase::get_lastIteration (double frequency)
 
 void ResultDatabase::print ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       results[i]->print();
       i++;
@@ -1524,7 +1524,7 @@ bool ResultDatabase::save_as_test (string testFilename,struct projectData *projD
 
    if (rank == 0) out << "# ResultDatabase::save_as_test" << endl;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < unique_frequencies.size()) {
       Result *result=this->get_Result(unique_frequencies[i]);  // gets the active result
       if (result) result->save_as_test (&out, projData->project_name,i,casenumber);
@@ -1607,7 +1607,7 @@ bool ResultDatabase::loadCSV (const char *filename)
 
 ResultDatabase::~ResultDatabase ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < results.size()) {
       delete results[i];
       i++;

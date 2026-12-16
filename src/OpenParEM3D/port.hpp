@@ -136,7 +136,7 @@ class Boundary
       keywordPair material;                          // surface impedance boundary only
       keywordPair wave_impedance;                    // radiation only
       std::vector<keywordPair *> pathNameList;
-      std::vector<long unsigned int> pathIndexList;
+      std::vector<size_t> pathIndexList;
       std::vector<bool> reverseList;
       mfem::Vector normal;                           // normal facing outward from the 3D volume
       Path *outline=nullptr;                         // outline of the boundary
@@ -163,7 +163,7 @@ class Boundary
       int get_endLine () {return endLine;}
       Path* get_outline () {return outline;}
       void set_outline (Path *outline_) {outline=outline_; modified=true;}
-      void push_path (keywordPair *name, long unsigned int index, bool reverse) {
+      void push_path (keywordPair *name, size_t index, bool reverse) {
           pathNameList.push_back(name);
           pathIndexList.push_back(index);
           reverseList.push_back(reverse);
@@ -191,12 +191,12 @@ class Boundary
       std::string get_material () {return material.get_value();}
       double get_wave_impedance () {return wave_impedance.get_dbl_value();}
       void set_wave_impedance (double value) {wave_impedance.set_dbl_value(value);}
-      std::string get_pathName (long unsigned int i) {return pathNameList[i]->get_value();}
-      int get_pathName_lineNumber (long unsigned int i) {return pathNameList[i]->get_lineNumber();}
-      bool get_reverse (long unsigned int i) {return reverseList[i];}
-      long unsigned int get_pathIndexList_size () {return pathIndexList.size();}
-      long unsigned int get_path (long unsigned int i) {return pathIndexList[i];}
-      void push (long unsigned int a) {pathIndexList.push_back(a); modified=true;}
+      std::string get_pathName (size_t i) {return pathNameList[i]->get_value();}
+      int get_pathName_lineNumber (size_t i) {return pathNameList[i]->get_lineNumber();}
+      bool get_reverse (size_t i) {return reverseList[i];}
+      size_t get_pathIndexList_size () {return pathIndexList.size();}
+      size_t get_path (size_t i) {return pathIndexList[i];}
+      void push (size_t a) {pathIndexList.push_back(a); modified=true;}
       bool is_surface_impedance ();
       bool is_perfect_electric_conductor();
       bool is_perfect_magnetic_conductor();
@@ -266,8 +266,8 @@ class OPEMIntegrationPointList
       void set_reverse (bool reverse_) {reverse=reverse_;}
       bool get_reverse () {return reverse;}
       void push (OPEMIntegrationPoint *a) {points.push_back(a);}
-      long unsigned int get_size() {return points.size();}
-      OPEMIntegrationPoint* get_point (long unsigned int i) {return points[i];}
+      size_t get_size() {return points.size();}
+      OPEMIntegrationPoint* get_point (size_t i) {return points[i];}
       void update (mfem::ParMesh *);
       void get_fieldValues (mfem::ParGridFunction *, mfem::ParGridFunction *);
       void resetElementNumbers ();
@@ -285,7 +285,7 @@ class IntegrationPath
       keywordPair type;                                 // voltage or current
       keywordPair scale;                                // default = 1
       std::vector<keywordPair *> pathNameList;
-      std::vector<long unsigned int> pathIndexList;
+      std::vector<size_t> pathIndexList;
       std::vector<bool> reverseList;
       std::vector<OPEMIntegrationPointList *> pointsList;
       std::complex<double> integratedValue;
@@ -303,11 +303,11 @@ class IntegrationPath
       void set_unmodified () {modified=false;}
       int get_startLine () {return startLine;}
       int get_endLine () {return endLine;}
-      long unsigned int get_pathCount () {return pathNameList.size();}
+      size_t get_pathCount () {return pathNameList.size();}
       std::string get_type () {return type.get_value();}
       double get_scale () {return scale.get_dbl_value();}
       void set_scale (double scale_) {scale.set_dbl_value(scale_); scale.set_loaded(true); modified=true;}
-      std::vector<long unsigned int>* get_pathIndexList () {return &pathIndexList;}
+      std::vector<size_t>* get_pathIndexList () {return &pathIndexList;}
       std::vector<OPEMIntegrationPointList *>* get_pointsList () {return &pointsList;}
       std::vector<bool>* get_reverseList () {return &reverseList;}
       bool load (std::string *, inputFile *);
@@ -398,7 +398,7 @@ class FieldSet
       void build2Dgrids (mfem::ParFiniteElementSpace *, mfem::ParFiniteElementSpace *);
       void build3Dgrids (mfem::ParFiniteElementSpace *, mfem::ParFiniteElementSpace *);
       void build2DModalGrids (mfem::ParFiniteElementSpace *, mfem::ParFiniteElementSpace *);
-      void fillIntegrationPoints (std::vector<Path *> *, std::vector<long unsigned int> *, std::vector<OPEMIntegrationPointList *> *, std::vector<bool> *);
+      void fillIntegrationPoints (std::vector<Path *> *, std::vector<size_t> *, std::vector<OPEMIntegrationPointList *> *, std::vector<bool> *);
       void transfer_2Dsolution_2Dgrids_to_3Dgrids ();
       void transfer_2Dsolution_3Dgrids_to_2Dgrids ();
       void save2DParaView (mfem::ParSubMesh *, struct projectData *, double, bool, int);
@@ -467,10 +467,10 @@ class Mode
       int get_Sport() {return Sport.get_int_value();}
       void set_Sport (int Sport_) {Sport.set_int_value(Sport_); Sport.set_loaded(true); modified=true;}
       int get_Sport_lineNumber() {return Sport.get_lineNumber();}
-      long unsigned int get_integrationPathList_size () {return integrationPathList.size();}
-      IntegrationPath* get_integrationPath (long unsigned int i) {return integrationPathList[i];}
-      void erase_integrationPath (long unsigned int i) {integrationPathList.erase(integrationPathList.begin()+i);}
-      std::string get_type (long unsigned int i) {return integrationPathList[i]->get_type();}
+      size_t get_integrationPathList_size () {return integrationPathList.size();}
+      IntegrationPath* get_integrationPath (size_t i) {return integrationPathList[i];}
+      void erase_integrationPath (size_t i) {integrationPathList.erase(integrationPathList.begin()+i);}
+      std::string get_type (size_t i) {return integrationPathList[i]->get_type();}
       double get_alpha() {return fields.get_alpha();}
       double get_beta() {return fields.get_beta();}
       std::complex<double> get_impedance () {return fields.get_impedance();}
@@ -498,11 +498,11 @@ class Mode
       bool load(std::string *, inputFile *);
       void flip2DmodalSign () {fields.flip2DmodalSign();}
       bool inModeBlock (int);
-      bool check(std::string *, std::vector<Path *> *, bool, long unsigned int);
+      bool check(std::string *, std::vector<Path *> *, bool, size_t);
       bool align_current_paths (std::string *, std::vector<Path *> *, bool);
       bool checkBoundingBox (mfem::Vector *, mfem::Vector *, std::string *, double, std::vector<Path *> *);
       bool assignPathIndices(std::vector<Path *> *);
-      bool is_enclosedByPath (std::vector<Path *> *, Path *, long unsigned int *);
+      bool is_enclosedByPath (std::vector<Path *> *, Path *, size_t *);
       void print (std::string);
       void save (std::ofstream *);
       void output (std::ofstream *, std::vector<Path *> *, Path *, bool);
@@ -521,7 +521,7 @@ class Mode
       void alignDirections (mfem::ParMesh *, fem3D *, IntegrationPath *, IntegrationPath *);
       void addWeight (std::complex<double> value) {weight.push_back(value);}
       void setWeight (int drivingSet, std::complex<double> value) {weight[drivingSet]=value;}
-      std::complex<double> getWeight (long unsigned int i) {return weight[i];}
+      std::complex<double> getWeight (size_t i) {return weight[i];}
       void calculateSplits (mfem::ParFiniteElementSpace *, mfem::ParGridFunction *, mfem::ParGridFunction *, mfem::ParGridFunction *,
                             mfem::ParGridFunction *, mfem::ParGridFunction *, mfem::ParGridFunction *, mfem::ParGridFunction *, mfem::ParGridFunction *,
                             mfem::Vector);
@@ -606,7 +606,7 @@ class Port
       int endLine;
       keywordPair name;                            // alphanumeric name 
       std::vector<keywordPair *> pathNameList;
-      std::vector<long unsigned int> pathIndexList;     // outline of the port
+      std::vector<size_t> pathIndexList;     // outline of the port
       std::vector<bool> reverseList;
       keywordPair impedance_definition;            // VI, PV, or PI
       keywordPair impedance_calculation;           // modal | line
@@ -673,13 +673,13 @@ class Port
       std::string get_impedance_calculation () {return impedance_calculation.get_value();}
       void set_impedance_definition (std::string value) {impedance_definition.set_value(value); modified=true;}
       void set_impedance_calculation (std::string value) {impedance_calculation.set_value(value); modified=true;}
-      void push_path (keywordPair *name, long unsigned int index, bool reverse) {
+      void push_path (keywordPair *name, size_t index, bool reverse) {
           pathNameList.push_back(name);
           pathIndexList.push_back(index);
           reverseList.push_back(reverse);
           modified=true;
       }
-      long unsigned int get_modeCount ();
+      size_t get_modeCount ();
       int get_SportCount ();
       int get_minSportCount ();
       int get_maxSportCount ();
@@ -701,8 +701,8 @@ class Port
       bool inBlock (int);
       bool inModeBlocks (int);
       bool findModeBlocks (inputFile *);
-      long unsigned int get_modeList_size () {return modeList.size();}
-      Mode* get_mode (long unsigned int i) {return modeList[i];}
+      size_t get_modeList_size () {return modeList.size();}
+      Mode* get_mode (size_t i) {return modeList[i];}
       void push_mode (Mode *mode) {modeList.push_back(mode); modified=true;}
       bool inDifferentialPairBlocks (int);
       bool findLineBlocks (inputFile *);
@@ -711,13 +711,13 @@ class Port
       bool assignPathIndices (std::vector<Path *> *);
       bool checkBoundingBox (mfem::Vector *, mfem::Vector *, std::string *, double, std::vector<Path *> *);
       std::vector<int> get_SportList ();
-      void push (long unsigned int a) {pathIndexList.push_back(a);}
+      void push (size_t a) {pathIndexList.push_back(a);}
       bool merge (std::vector<Path *> *);
       bool is_point_inside (double, double, double);
       bool is_triangleInside (mfem::DenseMatrix *);
       bool is_modePathInside (std::string *, std::vector<Path *> *);
       bool createRotated (std::vector<Path *> *, std::string);
-      bool create2Dmesh (int, mfem::ParMesh *, std::vector<mfem::ParSubMesh> *, long unsigned int, double);
+      bool create2Dmesh (int, mfem::ParMesh *, std::vector<mfem::ParSubMesh> *, size_t, double);
       void saveMesh (MeshMaterialList *, std::string *, mfem::ParSubMesh *);
       bool postProcessMesh (std::string, std::string);
       void save2Dsetup(struct projectData *, std::string *, double, Gamma *);
@@ -780,7 +780,7 @@ class Port
       void reset ();
       void aggregateDifferentialPairList (std::vector<DifferentialPair *> *);
       void buildAggregateModeList (std::vector<Mode *> *);
-      bool has_mode (Mode *, long unsigned int *);
+      bool has_mode (Mode *, size_t *);
       void deleteMode (std::string);
       void assignPathNormals (std::vector<Path *> *);
       bool isPathInside (Path *);
@@ -826,10 +826,10 @@ class BoundaryDatabase
       std::string get_drivingSetName () {return drivingSetName;}
       void assignAttributes (mfem::Mesh *);
       Boundary* get_defaultBoundary ();
-      long unsigned int get_boundaryListSize() {return boundaryList.size();}
-      Boundary* get_boundary (long unsigned int i) {return boundaryList[i];}
+      size_t get_boundaryListSize() {return boundaryList.size();}
+      Boundary* get_boundary (size_t i) {return boundaryList[i];}
       void push_boundary (Boundary *boundary) {boundaryList.push_back(boundary);}
-      void erase_boundary (long unsigned int i) {boundaryList.erase(boundaryList.begin()+i);}
+      void erase_boundary (size_t i) {boundaryList.erase(boundaryList.begin()+i);}
       bool markMeshBoundaries (mfem::Mesh *mesh);
       bool createDefaultBoundary (struct projectData *, mfem::Mesh *, MaterialDatabase *, BoundaryDatabase *);
       bool inBlocks (int);
@@ -857,11 +857,11 @@ class BoundaryDatabase
       bool create2Dmeshes (int, mfem::ParMesh *, std::vector<mfem::ParSubMesh> *);
       //std::vector<Path *> get_pathList () {return pathList;}
       std::vector<Path *>* get_pathList_ptr () {return &pathList;}
-      Path* get_path (long unsigned int i) {return pathList[i];}
+      Path* get_path (size_t i) {return pathList[i];}
       void push_path (Path *path) {pathList.push_back(path);}
-      long unsigned int get_pathList_size () {return pathList.size();}
-      long unsigned int get_path_index (Path *);
-      void erase_path (long unsigned int i) {pathList.erase(pathList.begin()+i);}
+      size_t get_pathList_size () {return pathList.size();}
+      size_t get_path_index (Path *);
+      void erase_path (size_t i) {pathList.erase(pathList.begin()+i);}
       int getLastAttribute ();
       void savePortMeshes (MeshMaterialList *, std::vector<mfem::ParSubMesh> *);
       void save2Dsetups (struct projectData *, double, GammaDatabase *);
@@ -911,11 +911,11 @@ class BoundaryDatabase
       PetscErrorCode build_M (Mat *, std::vector<DifferentialPair *> *, BoundaryDatabase *);
       void aggregateDifferentialPairList (std::vector<DifferentialPair *> *);
       bool buildAggregateModeList (std::vector<Mode *> *);
-      long unsigned int get_portList_size () {return portList.size();}
-      Port* get_port (long unsigned int i) {return portList[i];}
+      size_t get_portList_size () {return portList.size();}
+      Port* get_port (size_t i) {return portList[i];}
       void push_port (Port *port) {portList.push_back(port);}
-      void erase_port (long unsigned int i) {portList.erase(portList.begin()+i);}
-      bool get_port_from_mode (Mode *, Port **, long unsigned int *);
+      void erase_port (size_t i) {portList.erase(portList.begin()+i);}
+      bool get_port_from_mode (Mode *, Port **, size_t *);
       void reset();
       bool has_Ti ();
       bool has_Tv ();
@@ -926,7 +926,7 @@ class BoundaryDatabase
                                        mfem::ParGridFunction *, mfem::ParGridFunction *, mfem::ParGridFunction *, mfem::ParGridFunction *);
       void collectRadiationCurrents ();
       void deleteRadiationCurrents ();
-      void calculateFarField (double, mfem::Vector, double, double, std::vector<OPEMpoint *> *, long unsigned int, long unsigned int);
+      void calculateFarField (double, mfem::Vector, double, double, std::vector<OPEMpoint *> *, size_t, size_t);
       void calculateFarField (double, mfem::Vector, double, double, std::vector<OPEMpoint *> *);
       void deletePort (std::string);
       void deleteBoundary (std::string);

@@ -151,7 +151,7 @@ void Gamma::print()
 
 void GammaDatabase::reset ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < gammaList.size()) {
       delete gammaList[i];
       i++;
@@ -163,10 +163,10 @@ Gamma* GammaDatabase::getGamma (int Sport, int modeNumber2D, double frequency)
 {
    Gamma* gamma=nullptr;
    double frequencyDifference=DBL_MAX;
-   long unsigned int ikeep=-1,max=-1;
+   size_t ikeep=-1,max=-1;
 
    // get the result with the closest frequency
-   long unsigned int i=0;
+   size_t i=0;
    while (i < gammaList.size()) {
       if (gammaList[i]->is_match(Sport,modeNumber2D)) {
          double gammaFrequency=gammaList[i]->get_frequency();
@@ -189,7 +189,7 @@ Gamma* GammaDatabase::getGamma (int Sport, int modeNumber2D, double frequency)
 void GammaDatabase::print ()
 {
    cout << "GammaDatabase: " << this << endl;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < gammaList.size()) {
       gammaList[i]->print();
       i++;
@@ -198,7 +198,7 @@ void GammaDatabase::print ()
 
 GammaDatabase::~GammaDatabase ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < gammaList.size()) {
       delete gammaList[i];
       i++;
@@ -356,7 +356,7 @@ void OPEMIntegrationPoint::print()
 
 void OPEMIntegrationPointList::update (ParMesh *pmesh)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       points[i]->update(pmesh);
       i++;
@@ -367,7 +367,7 @@ void OPEMIntegrationPointList::get_fieldValues (ParGridFunction *grid_re, ParGri
 {
    if (!grid_re || !grid_im) return;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       points[i]->get_fieldValue(grid_re,grid_im);
       i++;
@@ -384,7 +384,7 @@ void OPEMIntegrationPointList::assemble()
    if (rank == 0) {
      int i=1;
      while (i < size) {
-        long unsigned int j=0;
+        size_t j=0;
         while (j < points.size()) {
            int pointNumber_;
            int rank_;
@@ -410,7 +410,7 @@ void OPEMIntegrationPointList::assemble()
         i++;
      }
    } else {
-      long unsigned int i=0;
+      size_t i=0;
       while (i < points.size()) {
          points[i]->send(0);
          i++;
@@ -421,7 +421,7 @@ void OPEMIntegrationPointList::assemble()
    if (rank == 0) {
       int i=1;
       while (i < size) {
-         long unsigned int j=0;
+         size_t j=0;
          while (j < points.size()) {
            points[j]->send(i);
            j++;
@@ -429,7 +429,7 @@ void OPEMIntegrationPointList::assemble()
          i++;
       }
    } else {
-      long unsigned int j=0;
+      size_t j=0;
       while (j < points.size()) {
          int pointNumber_;
          int rank_;
@@ -476,7 +476,7 @@ void OPEMIntegrationPointList::integrate ()
       nhatz=(z2-z1)/length;
    }
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()-1) {
       points[i]->get_location(&x1,&y1,&z1);
       points[i+1]->get_location(&x2,&y2,&z2);
@@ -503,7 +503,7 @@ void OPEMIntegrationPointList::integrate ()
 
 void OPEMIntegrationPointList::resetElementNumbers ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       points[i]->resetElementNumber();
       i++;
@@ -513,7 +513,7 @@ void OPEMIntegrationPointList::resetElementNumbers ()
 void OPEMIntegrationPointList::print()
 {
    cout << "reverse=" << reverse << endl;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       points[i]->print();
       i++;
@@ -522,7 +522,7 @@ void OPEMIntegrationPointList::print()
 
 OPEMIntegrationPointList::~OPEMIntegrationPointList ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < points.size()) {
       if (points[i]) delete points[i];
       i++;
@@ -791,7 +791,7 @@ void Boundary::print ()
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"   type=%s\n",get_type().c_str());
    if (is_surface_impedance() && type.is_loaded()) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"   material=%s\n",get_material().c_str());}
    if (is_radiation()) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"   wave_impedance=%g\n",get_wave_impedance());}
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathNameList.size()) {
       if (i == 0) {
          if (reverseList[i]) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"   path=-%s\n",pathNameList[i]->get_value().c_str());}
@@ -825,7 +825,7 @@ void Boundary::save (ofstream *out)
     *out << "      type=" << get_type() << endl;
     if (is_surface_impedance() && type.is_loaded()) {*out << "      material=" << get_material() << endl;}
     if (is_radiation()) {*out << "      wave_impedance=" << get_wave_impedance() << endl;}
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathNameList.size()) {
         if (i == 0) {
             if (reverseList[i]) {*out << "      path=-" << pathNameList[i]->get_value() << endl;}
@@ -898,10 +898,10 @@ bool Boundary::check (string *indent, std::vector<Path *> pathList)
    }
 
    // paths exist
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathNameList.size()) {
       bool found=false;
-      long unsigned int j=0;
+      size_t j=0;
       while (j < pathList.size()) {
          if (pathNameList[i]->get_value().compare(pathList[j]->get_name()) == 0) {found=true; break;}
          j++;
@@ -917,7 +917,7 @@ bool Boundary::check (string *indent, std::vector<Path *> pathList)
    // paths are not duplicated
    i=0;
    while (i < pathNameList.size()-1) {
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (j < pathNameList.size()) {
          if (pathNameList[i]->get_value().compare(pathNameList[j]->get_value()) == 0) {
             prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sERROR3029: Boundary block at line %d duplicates path \"%s\".\n",
@@ -936,10 +936,10 @@ bool Boundary::assignPathIndices (vector<Path *> *pathList)
 {
    bool fail=false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathNameList.size()) {
       bool found=false;
-      long unsigned int j=0;
+      size_t j=0;
       while (j < (*pathList).size()) {
          if ((*pathList)[j]->get_name().compare(pathNameList[i]->get_value()) == 0) {
             pathIndexList.push_back(j);
@@ -962,7 +962,7 @@ bool Boundary::checkBoundingBox (mfem::Vector *lowerLeft, mfem::Vector *upperRig
 {
    bool fail=false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathIndexList.size()) {
       if ((*pathList)[pathIndexList[i]]->checkBoundingBox(lowerLeft, upperRight, indent, tol)) fail=true;
       i++;
@@ -1050,7 +1050,7 @@ bool Boundary::is_overlapPath (vector<Path *> *pathList, Path *testPath)
    }
 
    // any point interior constitutes an overlap
-   long unsigned int i=0;
+   size_t i=0;
    while (i < testPath->get_points_size()) {
       if (outline->is_point_interior(testPath->get_point_value(i))) return true;
       i++;
@@ -1418,7 +1418,7 @@ void Boundary::collectRadiationCurrents (vector<Current *> *collectedCurrents)
       double *pack=(double *)malloc(length*sizeof(double));
       MPI_Send(&length,1,MPI_INT,0,10000,PETSC_COMM_WORLD);
 
-      long unsigned int i=0;
+      size_t i=0;
       while (i < radiationCurrents.size()) {
          pack[varCount*i+0]=radiationCurrents[i]->get_x();
          pack[varCount*i+1]=radiationCurrents[i]->get_y();
@@ -1449,7 +1449,7 @@ void Boundary::collectRadiationCurrents (vector<Current *> *collectedCurrents)
 
 void Boundary::deleteRadiationCurrents ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < radiationCurrents.size()) {
       delete radiationCurrents[i];
       i++;
@@ -1480,9 +1480,9 @@ void Boundary::recalculatePathIndexList (std::vector<Path *> *pathList)
 {
     //std::cout << "Boundary::recalculatePathIndexList" << std::endl; std::cout.flush();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathNameList.size()) {
-        long unsigned int j=0;
+        size_t j=0;
         while (j < pathList->size()) {
             if (pathNameList[i]->get_value().compare((*pathList)[j]->get_name()) == 0) {
                 pathIndexList[i]=j;
@@ -1510,7 +1510,7 @@ void Boundary::draw (Relay *relay, struct projectData *projData, BoundaryDatabas
     // link paths -  assumes there is only one path, which is checked when loading the database
 
     if (pathIndexList.size() == 0) return;
-    long unsigned int index=pathIndexList[0];
+    size_t index=pathIndexList[0];
 
     std::vector<Path *> *pathList=boundaryDatabase->get_pathList_ptr();
     if (pathList->size() < index+1) return;
@@ -1622,7 +1622,7 @@ IntegrationPath::IntegrationPath (vector<Path *> *pathList, vector<Path *> *path
 
    // data
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathsToAdd->size()) {
 
        // path name
@@ -1638,7 +1638,7 @@ IntegrationPath::IntegrationPath (vector<Path *> *pathList, vector<Path *> *path
        pathNameList.push_back(path);
 
        // path index in the path database
-       long unsigned int j=0;
+       size_t j=0;
        while (j < pathList->size()) {
            if ((*pathsToAdd)[i] == (*pathList)[j]) {
               pathIndexList.push_back(j);
@@ -1663,7 +1663,7 @@ void IntegrationPath::addPaths (vector<Path *> *pathList, vector<Path *> *pathsT
 {
    // data
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathsToAdd->size()) {
 
        // path name
@@ -1679,7 +1679,7 @@ void IntegrationPath::addPaths (vector<Path *> *pathList, vector<Path *> *pathsT
        pathNameList.push_back(path);
 
        // path index in the path database
-       long unsigned int j=0;
+       size_t j=0;
        while (j < pathList->size()) {
            if ((*pathsToAdd)[i] == (*pathList)[j]) {
               pathIndexList.push_back(j);
@@ -1873,10 +1873,10 @@ bool IntegrationPath::check (string *indent, vector<Path *> *pathList)
    }
 
    // paths exist
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathNameList.size()) {
       bool found=false;
-      long unsigned int j=0;
+      size_t j=0;
       while (j < pathList->size()) {
          if (pathNameList[i]->get_value().compare((*pathList)[j]->get_name()) == 0) {found=true; break;}
          j++;
@@ -1892,7 +1892,7 @@ bool IntegrationPath::check (string *indent, vector<Path *> *pathList)
    // paths are not duplicated
    i=0;
    while (pathNameList.size() > 0 && i < pathNameList.size()-1) {
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (j < pathNameList.size()) {
          if (pathNameList[i]->get_value().compare(pathNameList[j]->get_value()) == 0) {
             prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sERROR3042: IntegrationPath block at line %d duplicates path \"%s\".\n",
@@ -1910,7 +1910,7 @@ bool IntegrationPath::check (string *indent, vector<Path *> *pathList)
 bool IntegrationPath::checkBoundingBox (Vector *lowerLeft, Vector *upperRight, string *indent, double tol, vector<Path *> *pathList)
 {
    bool fail=false;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathIndexList.size()) {
       if ((*pathList)[pathIndexList[i]]->checkBoundingBox(lowerLeft, upperRight, indent, tol)) fail=true;
       i++;
@@ -1923,16 +1923,16 @@ bool IntegrationPath::align (string *indent, vector<Path *> *pathList, double *a
    bool fail=false;
    bool start_new_path;
    double path_area;
-   long unsigned int path_index;
+   size_t path_index;
    Path *path;
    double xend,yend,zend;
    struct point p0,pend;
-   vector<long unsigned int> pathComponents;
+   vector<size_t> pathComponents;
    vector<bool> used;
 
    if (pathIndexList.size() == 0) {fail=true; return fail;}
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathIndexList.size()) {
       used.push_back(false);
       i++;
@@ -1967,7 +1967,7 @@ bool IntegrationPath::align (string *indent, vector<Path *> *pathList, double *a
 
       // get a path
       path=nullptr;
-      long unsigned int j=0;
+      size_t j=0;
       while (j < used.size()) {
          if (!used[j]) {
             if (start_new_path) {
@@ -1979,7 +1979,7 @@ bool IntegrationPath::align (string *indent, vector<Path *> *pathList, double *a
                Path *tpj=(*pathList)[pathIndexList[j]];
                int match_start_count=0;
                int match_end_count=0;
-               long unsigned int k=0;
+               size_t k=0;
                while (k < used.size()) {
                   if (!used[k] && k != j) {
                      Path *tpk=(*pathList)[pathIndexList[k]];
@@ -2051,7 +2051,7 @@ bool IntegrationPath::align (string *indent, vector<Path *> *pathList, double *a
          // reverse path if clockwise
          if (path_area < 0) {
             path_area=-path_area;
-            long unsigned int j=0;
+            size_t j=0;
             while (j < pathComponents.size()) {
                (*pathList)[pathIndexList[pathComponents[j]]]->reverseOrder();
                j++;
@@ -2062,7 +2062,7 @@ bool IntegrationPath::align (string *indent, vector<Path *> *pathList, double *a
          // check that all the segments have the same direction
          int count_forward=0;
          int count_reverse=0;
-         long unsigned int j=0;
+         size_t j=0;
          while (j < pathComponents.size()) {
             if (reverseList[pathComponents[j]]) count_reverse++;
             else count_forward++;
@@ -2099,7 +2099,7 @@ bool IntegrationPath::align (string *indent, vector<Path *> *pathList, double *a
          // reverse path if clockwise
          if (path_area < 0) {
             path_area=-path_area;
-            long unsigned int j=0;
+            size_t j=0;
             while (j < pathComponents.size()) {
                (*pathList)[pathIndexList[pathComponents[j]]]->reverseOrder();
                j++;
@@ -2111,7 +2111,7 @@ bool IntegrationPath::align (string *indent, vector<Path *> *pathList, double *a
          // check that all the segments have the same direction
          int count_forward=0;
          int count_reverse=0;
-         long unsigned int j=0;
+         size_t j=0;
          while (j < pathComponents.size()) {
             if (reverseList[pathComponents[j]]) count_reverse++;
             else count_forward++;
@@ -2156,10 +2156,10 @@ bool IntegrationPath::assignPathIndices (vector<Path *> *pathList)
 {
    bool fail=false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathNameList.size()) {
       bool found=false;
-      long unsigned int j=0;
+      size_t j=0;
       while (j < (*pathList).size()) {
          if ((*pathList)[j]->get_name().compare(pathNameList[i]->get_value()) == 0) {
             pathIndexList.push_back(j);
@@ -2181,7 +2181,7 @@ bool IntegrationPath::assignPathIndices (vector<Path *> *pathList)
 // snap the path to the mesh boundary, where possible
 void IntegrationPath::snapToMeshBoundary (vector<Path *> *pathList, Mesh *mesh)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathIndexList.size()) {
       Path *path=(*pathList)[pathIndexList[i]];
       path->snapToMeshBoundary(mesh);
@@ -2191,7 +2191,7 @@ void IntegrationPath::snapToMeshBoundary (vector<Path *> *pathList, Mesh *mesh)
 
 bool IntegrationPath::is_enclosedByPath (vector<Path *> *pathList, Path *testPath)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathIndexList.size()) {
       if (! testPath->is_path_inside((*pathList)[pathIndexList[i]])) return false;
       i++;
@@ -2205,7 +2205,7 @@ void IntegrationPath::calculateLineIntegral (ParMesh *pmesh, ParGridFunction *gr
    if (!grid_re || !grid_im) return;
 
    integratedValue=complex<double>(0,0);
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointsList.size()) {
       OPEMIntegrationPointList *points=pointsList[i];
       points->update(pmesh);
@@ -2224,7 +2224,7 @@ void IntegrationPath::calculateLineIntegral (ParMesh *pmesh, ParGridFunction *gr
 
 void IntegrationPath::resetElementNumbers ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointsList.size()) {
       pointsList[i]->resetElementNumbers();
       i++;
@@ -2238,7 +2238,7 @@ void IntegrationPath::print (string indent)
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s   type=%s\n",indent.c_str(),get_type().c_str());
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s   scale=%g\n",indent.c_str(),get_scale());
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathNameList.size()) {
       if (i == 0) {
          if (reverseList[i]) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s   path=-%s\n",indent.c_str(),pathNameList[i]->get_value().c_str());}
@@ -2276,7 +2276,7 @@ void IntegrationPath::save (ofstream *out)
     *out << "         type=" << get_type() << endl;
     if (!double_compare(get_scale(),1,1e-14)) {*out << "         scale=" << get_scale() << endl;}
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathNameList.size()) {
         if (i == 0) {
             if (reverseList[i]) {*out << "         path=-" << pathNameList[i]->get_value() << endl;}
@@ -2298,7 +2298,7 @@ void IntegrationPath::output (ofstream *out, vector<Path *> *pathList, Path *rot
    Path *path;
 
    // paths
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathIndexList.size()) {
       path=(*pathList)[pathIndexList[i]]->clone();
       path->rotateToPath(rotatedPath,spin180degrees);
@@ -2332,7 +2332,7 @@ void IntegrationPath::output (ofstream *out, vector<Path *> *pathList, Path *rot
 
 void IntegrationPath::assignPathNormals (struct point normal, std::vector<Path *> *pathList)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathIndexList.size()) {
         (*pathList)[pathIndexList[i]]->assignPathNormal(normal);
         i++;
@@ -2343,7 +2343,7 @@ void IntegrationPath::renamePath(std::string from, std::string to)
 {
     //std::cout << "IntegrationPath::renamePath  from=" << from << " to=" << to << std::endl; std::cout.flush();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathNameList.size()) {
         if (pathNameList[i]->get_value().compare(from) == 0) {
             pathNameList[i]->set_value(to);
@@ -2357,9 +2357,9 @@ void IntegrationPath::recalculatePathIndexList (std::vector<Path *> *pathList)
 {
     //std::cout << "IntegrationPath::recalculatePathIndexList" << std::endl; std::cout.flush();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathNameList.size()) {
-        long unsigned int j=0;
+        size_t j=0;
         while (j < pathList->size()) {
             if (pathNameList[i]->get_value().compare((*pathList)[j]->get_name()) == 0) {
                 pathIndexList[i]=j;
@@ -2375,7 +2375,7 @@ void IntegrationPath::removePath (Path *path)
 {
     //std::cout << "IntegrationPath::removePath" << std::endl; std::cout.flush();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathNameList.size()) {
         if (pathNameList[i]->get_value().compare(path->get_name()) == 0) {
             pathNameList.erase(pathNameList.begin()+i);
@@ -2421,7 +2421,7 @@ void IntegrationPath::draw (Relay *relay, BoundaryDatabase *boundaryDatabase,
 
     // paths
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathIndexList.size()) {
 
         // signed name
@@ -2480,7 +2480,7 @@ void IntegrationPath::draw (Relay *relay, BoundaryDatabase *boundaryDatabase,
 
 IntegrationPath::~IntegrationPath ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathNameList.size()) {
       if (pathNameList[i]) delete pathNameList[i];
       i++;
@@ -2842,7 +2842,7 @@ void FieldSet::build2DModalGrids (ParFiniteElementSpace *fes_ND, ParFiniteElemen
    *grid2DmodalImHz=0.0;
 }
 
-void FieldSet::fillIntegrationPoints (vector<Path *> *pathList, vector<long unsigned int> *pathIndexList,
+void FieldSet::fillIntegrationPoints (vector<Path *> *pathList, vector<size_t> *pathIndexList,
                                       vector<OPEMIntegrationPointList *> *pointsList, vector<bool> *reverseList)
 {
    PetscMPIInt rank;
@@ -2853,14 +2853,14 @@ void FieldSet::fillIntegrationPoints (vector<Path *> *pathList, vector<long unsi
    int pointsCount=100;     // 100, number of points along each line segment for integration
 
    // loop through the paths
-   long unsigned int iPath=0;
+   size_t iPath=0;
    while (iPath < pathIndexList->size()) {
 
       Path *path=(*pathList)[(*pathIndexList)[iPath]];
 
       // loop through the path segments
 
-      long unsigned int limit=path->get_points_size();
+      size_t limit=path->get_points_size();
       if (path->is_closed()) limit++;
 
       struct point p2=path->get_point_value(0);
@@ -2868,7 +2868,7 @@ void FieldSet::fillIntegrationPoints (vector<Path *> *pathList, vector<long unsi
       y2=p2.y;
       z2=p2.z;
 
-      long unsigned int j=1;
+      size_t j=1;
       while (j < limit) {
 
          x1=x2;
@@ -3258,7 +3258,7 @@ bool Mode::is_modified ()
 {
     if (modified) return true;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < integrationPathList.size()) {
         if (integrationPathList[i]->is_modified()) return true;
         i++;
@@ -3269,7 +3269,7 @@ bool Mode::is_modified ()
 
 bool Mode::inIntegrationPathBlocks (int lineNumber)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]->inIntegrationPathBlock(lineNumber)) return true;
       i++;
@@ -3317,7 +3317,7 @@ bool Mode::load(string *indent, inputFile *inputs)
 
    if (findIntegrationPathBlocks(inputs)) fail=true;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]->load(indent, inputs)) fail=true;
       i++;
@@ -3375,7 +3375,7 @@ bool Mode::inModeBlock (int lineNumber)
    return false;
 }
 
-bool Mode::check (std::string *indent, std::vector<Path *> *pathList, bool is_modal, long unsigned int modeCount)
+bool Mode::check (std::string *indent, std::vector<Path *> *pathList, bool is_modal, size_t modeCount)
 {
    bool fail=false;
 
@@ -3390,7 +3390,7 @@ bool Mode::check (std::string *indent, std::vector<Path *> *pathList, bool is_mo
 
    // integration paths
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]->check(indent,pathList)) fail=true;
       i++;
@@ -3443,7 +3443,7 @@ bool Mode::checkBoundingBox (Vector *lowerLeft, Vector *upperRight, string *inde
 {
    bool fail=false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]->checkBoundingBox(lowerLeft,upperRight,indent,tol,pathList)) fail=true;
       i++;
@@ -3454,7 +3454,7 @@ bool Mode::checkBoundingBox (Vector *lowerLeft, Vector *upperRight, string *inde
 
 bool Mode::has_voltage ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]->get_type().compare("voltage") == 0) return true;
       i++;
@@ -3465,7 +3465,7 @@ bool Mode::has_voltage ()
 
 bool Mode::has_current ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]->get_type().compare("current") == 0) return true;
       i++;
@@ -3478,7 +3478,7 @@ bool Mode::align_current_paths (string *indent, vector<Path *> *pathList, bool c
 {
    bool fail=false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]->is_current()) {
          double path_area=0;
@@ -3509,7 +3509,7 @@ void Mode::print (string indent)
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s   modeNumber2D=%d\n",indent.c_str(),modeNumber2D);
 
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s   weight: ",indent.c_str());
-   long unsigned int i=0;
+   size_t i=0;
    while (i < weight.size()) {
       PetscPrintf(PETSC_COMM_WORLD,"(%g,%g),",real(weight[i]),imag(weight[i]));
       i++;
@@ -3552,7 +3552,7 @@ void Mode::save (std::ofstream *out)
     *out << "      Sport=" << get_Sport() << endl;
     if (net_is_loaded()) {*out << "      net=" << get_net() << endl;}
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < integrationPathList.size()) {
         integrationPathList[i]->save(out);
         i++;
@@ -3579,7 +3579,7 @@ bool Mode::assignPathIndices(vector<Path *> *pathList)
 {
    bool fail=false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]->assignPathIndices(pathList)) {fail=true; break;}
       i++;
@@ -3588,9 +3588,9 @@ bool Mode::assignPathIndices(vector<Path *> *pathList)
    return fail;
 }
 
-bool Mode::is_enclosedByPath (vector<Path *> *pathList, Path *testPath, long unsigned int *index)
+bool Mode::is_enclosedByPath (vector<Path *> *pathList, Path *testPath, size_t *index)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       *index=i;
       if (!integrationPathList[i]->is_enclosedByPath(pathList,testPath)) return false;
@@ -3601,7 +3601,7 @@ bool Mode::is_enclosedByPath (vector<Path *> *pathList, Path *testPath, long uns
 
 void Mode::output (ofstream *out, vector<Path *> *pathList, Path *rotatedPath, bool spin180degrees)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       integrationPathList[i]->output(out,pathList,rotatedPath,spin180degrees,is_modal(),modeNumber2D);
       i++;
@@ -3763,7 +3763,7 @@ void Mode::build2DModalGrids (ParFiniteElementSpace *fes_ND, ParFiniteElementSpa
 
 void Mode::fillIntegrationPoints (vector<Path *> *pathList)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       fields.fillIntegrationPoints(pathList,integrationPathList[i]->get_pathIndexList(),integrationPathList[i]->get_pointsList(),
                                             integrationPathList[i]->get_reverseList());
@@ -3773,7 +3773,7 @@ void Mode::fillIntegrationPoints (vector<Path *> *pathList)
 
 IntegrationPath* Mode::get_voltageIntegrationPath ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]->is_voltage()) return integrationPathList[i];
       i++;
@@ -3783,7 +3783,7 @@ IntegrationPath* Mode::get_voltageIntegrationPath ()
 
 IntegrationPath* Mode::get_currentIntegrationPath ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]->is_current()) return integrationPathList[i];
       i++;
@@ -3794,7 +3794,7 @@ IntegrationPath* Mode::get_currentIntegrationPath ()
 // integrate using the paths attached to the Mode
 void Mode::calculateLineIntegrals (ParMesh *pmesh, fem3D *fem)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]->is_voltage()) {
          integrationPathList[i]->calculateLineIntegral(pmesh,fields.get_grid3DReEt(),fields.get_grid3DImEt());
@@ -3841,7 +3841,7 @@ void Mode::alignDirections (ParMesh *pmesh, fem3D *fem, IntegrationPath *Vpath, 
    // use the paths defined for the mode
 
    bool hasVoltage=false;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]->is_voltage()) hasVoltage=true;
       i++;
@@ -4015,7 +4015,7 @@ void Mode::save2DModalParaView (ParSubMesh *psubmesh2D, struct projectData *proj
 
 void Mode::resetElementNumbers ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       integrationPathList[i]->resetElementNumbers();
       i++;
@@ -4025,7 +4025,7 @@ void Mode::resetElementNumbers ()
 // snap the path to the mesh boundary, where possible
 void Mode::snapToMeshBoundary (vector<Path *> *pathList, Mesh *mesh)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       integrationPathList[i]->snapToMeshBoundary(pathList,mesh);
       i++;
@@ -4047,7 +4047,7 @@ void Mode::reset()
 
 void Mode::assignPathNormals (struct point normal, std::vector<Path *> *pathList)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < integrationPathList.size()) {
        integrationPathList[i]->assignPathNormals(normal,pathList);
        i++;
@@ -4058,7 +4058,7 @@ void Mode::renamePath (std::string from, std::string to)
 {
      //std::cout << "Mode::renamePath  from=" << from << " to=" << to << std::endl; std::cout.flush();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < integrationPathList.size()) {
         integrationPathList[i]->renamePath(from,to);
         if (integrationPathList[i]->is_modified()) modified=true;
@@ -4070,7 +4070,7 @@ void Mode::recalculatePathIndexList (std::vector<Path *> *pathList)
 {
     //std::cout << "Mode::recalculatePathIndexList" << std::endl; std::cout.flush();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < integrationPathList.size()) {
         integrationPathList[i]->recalculatePathIndexList(pathList);
         i++;
@@ -4080,7 +4080,7 @@ void Mode::recalculatePathIndexList (std::vector<Path *> *pathList)
 void Mode::removeIntegrationPath (std::string type, Path *path)
 {
     // remove the path
-    long unsigned int i=0;
+    size_t i=0;
     while (i < integrationPathList.size()) {
         if (integrationPathList[i]->get_type().compare(type) == 0) {
             integrationPathList[i]->removePath(path);
@@ -4104,7 +4104,7 @@ void Mode::set_unmodified ()
 {
     modified=false;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < integrationPathList.size()) {
         integrationPathList[i]->set_unmodified();
         i++;
@@ -4144,7 +4144,7 @@ ModeItem* Mode::draw (Relay *relay, BoundaryDatabase *boundaryDatabase,
     VIItem *voltageItem=new VIItem(mw,modeItem,10);
     modeItem->addChild(voltageItem);
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < integrationPathList.size()) {
         if (integrationPathList[i]->is_voltage()) {
             integrationPathList[i]->draw(relay,boundaryDatabase,mw,drawingWindow,drawingItemTree,rootPathItem,voltageItem);
@@ -4172,7 +4172,7 @@ ModeItem* Mode::draw (Relay *relay, BoundaryDatabase *boundaryDatabase,
 
 Mode::~Mode()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < integrationPathList.size()) {
       if (integrationPathList[i]) delete integrationPathList[i];
       i++;
@@ -4390,7 +4390,7 @@ bool Port::is_modified ()
 {
     if (modified) return true;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < modeList.size()) {
         if (modeList[i]->is_modified()) return true;
         i++;
@@ -4409,7 +4409,7 @@ void Port::set_unmodified ()
 {
     modified=false;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < modeList.size()) {
         modeList[i]->set_unmodified();
         i++;
@@ -4424,7 +4424,7 @@ void Port::set_unmodified ()
 
 bool Port::netNameExists (string netName)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < modeList.size()) {
         if (modeList[i]->get_net().compare(netName) == 0) return true;
         i++;
@@ -4442,7 +4442,7 @@ bool Port::load (string *indent, inputFile *inputs)
    // modes
    if (findModeBlocks(inputs)) fail=true;
    if (findLineBlocks(inputs)) fail=true;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       if (modeList[i]->load(indent,inputs)) fail=true;
       i++;
@@ -4625,7 +4625,7 @@ bool Port::inBlock (int lineNumber)
 
 bool Port::inModeBlocks (int lineNumber)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       if (modeList[i]->inModeBlock(lineNumber)) return true;
       i++;
@@ -4679,7 +4679,7 @@ bool Port::findLineBlocks (inputFile *inputs)
 
 bool Port::inDifferentialPairBlocks (int lineNumber)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < differentialPairList.size()) {
       if (differentialPairList[i]->inDifferentialPairBlock(lineNumber)) return true;
       i++;
@@ -4756,10 +4756,10 @@ bool Port::check (string *indent, vector<Path *> *pathList, bool check_closed_lo
    }
 
    // paths exist
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathNameList.size()) {
       bool found=false;
-      long unsigned int j=0;
+      size_t j=0;
       while (j < pathList->size()) {
          if (pathNameList[i]->get_value().compare((*pathList)[j]->get_name()) == 0) {found=true; break;}
          j++;
@@ -4775,7 +4775,7 @@ bool Port::check (string *indent, vector<Path *> *pathList, bool check_closed_lo
    // paths are not duplicated
    i=0;
    while (pathNameList.size() > 0 && i < pathNameList.size()-1) {
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (j < pathNameList.size()) {
          if (pathNameList[i]->get_value().compare(pathNameList[j]->get_value()) == 0) {
             prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sERROR3072: Port block at line %d duplicates path \"%s\".\n",
@@ -4846,7 +4846,7 @@ bool Port::check (string *indent, vector<Path *> *pathList, bool check_closed_lo
 
          // Sport_P
          bool found=false;
-         long unsigned int j=0;
+         size_t j=0;
          while (j < modeList.size()) {
             if (differentialPairList[i]->get_Sport_P() == modeList[j]->get_Sport()) {found=true; break;}
             j++;
@@ -4893,7 +4893,7 @@ bool Port::is_overlapPath (Path *testPath)
    }
 
    // any point interior constitutes an overlap
-   long unsigned int i=0;
+   size_t i=0;
    while (i < testPath->get_points_size()) {
       if (outline->is_point_interior(testPath->get_point_value(i))) return true;
       i++;
@@ -4921,10 +4921,10 @@ bool Port::assignPathIndices (vector<Path *> *pathList)
 {
    bool fail=false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathNameList.size()) {
       bool found=false;
-      long unsigned int j=0;
+      size_t j=0;
       while (j < pathList->size()) {
          if ((*pathList)[j]->get_name().compare(pathNameList[i]->get_value()) == 0) {
             pathIndexList.push_back(j);
@@ -4953,7 +4953,7 @@ vector<int> Port::get_SportList ()
 {
    vector<int> SportList;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       SportList.push_back(modeList[i]->get_Sport());
       i++;
@@ -4966,7 +4966,7 @@ bool Port::checkBoundingBox (Vector *lowerLeft, Vector *upperRight, string *inde
 {
    bool fail=false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathIndexList.size()) {
       if ((*pathList)[pathIndexList[i]]->checkBoundingBox(lowerLeft, upperRight, indent, tol)) fail=true;
       i++;
@@ -4984,7 +4984,7 @@ bool Port::checkBoundingBox (Vector *lowerLeft, Vector *upperRight, string *inde
 void Port::set2DModeNumbers ()
 {
    int modeNumber=1;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->set_modeNumber2D(modeNumber);
       modeNumber++;
@@ -4997,7 +4997,7 @@ void Port::print ()
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"Port\n");
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"   name=%s\n",get_name().c_str());
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathNameList.size()) {
       if (i == 0) {
          if (reverseList[i]) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"   path=-%s\n",pathNameList[i]->get_value().c_str());}
@@ -5092,7 +5092,7 @@ void Port::save (std::ofstream *out)
 
     *out << "Port" << endl;
     *out << "   name=" << get_name() << endl;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathNameList.size()) {
         if (i == 0) {
             if (reverseList[i]) {*out << "   path=-" << pathNameList[i]->get_value() << endl;}
@@ -5129,7 +5129,7 @@ void Port::printPaths (vector<Path *> *pathList)
 {
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"Port=%s\n",get_name().c_str());
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"   Paths:\n");
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathIndexList.size()) {
       (*pathList)[pathIndexList[i]]->print("      ");
       i++;
@@ -5418,7 +5418,7 @@ void Port::saveModeFile (struct projectData *projData, vector<Path *> *pathList,
       struct point p1=path->get_point_value(0);
       x1=p1.x; y1=p1.y; z1=p1.z;
 
-      long unsigned int i=0;
+      size_t i=0;
       while (i < path->get_points_size()) {
          if (!path->is_closed() && i == path->get_points_size()-1) break;
 
@@ -5573,7 +5573,7 @@ bool Port::is_modePathInside (string *indent, vector<Path *> *pathList)
 
    long unsigned i=0;
    while (i < modeList.size()) {
-      long unsigned int index=-1; 
+      size_t index=-1; 
       if (! modeList[i]->is_enclosedByPath(pathList,outline,&index)) {
          prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sERROR3083: Port %s Mode %d of type \"%s\" is not enclosed within the port.\n",
             indent->c_str(),indent->c_str(),get_name().c_str(),modeList[i]->get_Sport(),modeList[i]->get_type(index).c_str());
@@ -5588,7 +5588,7 @@ bool Port::is_modePathInside (string *indent, vector<Path *> *pathList)
 
 bool Port::has_attribute (int attribute)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < attributeList.size()) {
       if (attributeList[i]->has_attribute(attribute)) return true;
       i++;
@@ -5596,7 +5596,7 @@ bool Port::has_attribute (int attribute)
    return false;
 }
 
-bool Port::create2Dmesh (int order, ParMesh *mesh3D, vector<ParSubMesh> *parSubMeshesPort, long unsigned int parSubMeshIndex, double tol)
+bool Port::create2Dmesh (int order, ParMesh *mesh3D, vector<ParSubMesh> *parSubMeshesPort, size_t parSubMeshIndex, double tol)
 {
    PetscMPIInt rank,size;
    MPI_Comm_rank(PETSC_COMM_WORLD, &rank);
@@ -6126,7 +6126,7 @@ bool Port::load_modeMetrics (string *directory, double frequency)
             entry++;
 
             // save with the mode
-            long unsigned int j=0;
+            size_t j=0;
             while (j < modeList.size()) {
                if (i+1 == modeList[j]->get_modeNumber2D()) {
                   modeList[j]->set_alpha(alpha);
@@ -6164,7 +6164,7 @@ bool Port::loadSolution (string *directory, double frequency)
    load_modeMetrics(directory,frequency);
    loadTiTv(directory);
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       if (modeList[i]->loadSolution(directory,get_name(),t_size,z_size)) return true;
       if (modeList[i]->scaleSolution()) return true;
@@ -6293,7 +6293,7 @@ bool Port::loadTiTv (string *directory)
 
 void Port::build2Dgrids()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->build2Dgrids(fes2D_ND,fes2D_H1);
       i++;
@@ -6302,7 +6302,7 @@ void Port::build2Dgrids()
 
 void Port::build3Dgrids(ParFiniteElementSpace *fes3D_ND, ParFiniteElementSpace *fes3D_H1)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->build3Dgrids(fes3D_ND,fes3D_H1);
       i++;
@@ -6311,7 +6311,7 @@ void Port::build3Dgrids(ParFiniteElementSpace *fes3D_ND, ParFiniteElementSpace *
 
 void Port::build2DModalGrids()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->build2DModalGrids(fes2D_ND,fes2D_H1);
       i++;
@@ -6345,7 +6345,7 @@ void Port::build2DSolutionGrids ()
    *grid2DsolutionImHz=0.0;
 }
 
-long unsigned int Port::get_modeCount ()
+size_t Port::get_modeCount ()
 {
    return modeList.size();
 }
@@ -6353,7 +6353,7 @@ long unsigned int Port::get_modeCount ()
 int Port::get_SportCount()
 {
    int count=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       if (modeList[i]->get_Sport() > count) count=modeList[i]->get_Sport();
       i++;
@@ -6364,7 +6364,7 @@ int Port::get_SportCount()
 int Port::get_minSportCount ()
 {
    int count=INT_MAX;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       if (modeList[i]->get_Sport() < count) count=modeList[i]->get_Sport();
       i++;
@@ -6375,7 +6375,7 @@ int Port::get_minSportCount ()
 int Port::get_maxSportCount ()
 {
    int count=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       if (modeList[i]->get_Sport() > count) count=modeList[i]->get_Sport();
       i++;
@@ -6385,7 +6385,7 @@ int Port::get_maxSportCount ()
 
 int Port::get_attribute (int adjacent_element_attribute)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < attributeList.size()) {
       if (attributeList[i]->get_adjacent_element_attribute() == adjacent_element_attribute) {
          return attributeList[i]->get_attribute();
@@ -6413,7 +6413,7 @@ int Port::get_last_attribute ()
 {
    int attribute=-1;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < attributeList.size()) {
       if (attributeList[i]->get_attribute() > attribute) attribute=attributeList[i]->get_attribute();
       i++;
@@ -6424,7 +6424,7 @@ int Port::get_last_attribute ()
 
 int Port::get_adjacent_element_attribute (int attribute)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < attributeList.size()) {
       if (attributeList[i]->get_attribute() == attribute) {
          return attributeList[i]->get_adjacent_element_attribute();
@@ -6444,7 +6444,7 @@ void Port::printSolution (string indent)
       cout << indent << indent << "t_size=" << t_size << endl;
       cout << indent << indent << "z_size=" << z_size << endl;
 
-      long unsigned int i=0;
+      size_t i=0;
       while (i < modeList.size()) {
 //ToDo: need to re-write printSolution for Mode
 //         modeList[i]->printSolution();
@@ -6460,7 +6460,7 @@ void Port::build_essTdofList (ParFiniteElementSpace *fespace, ParMesh *pmesh)
    border_attributes=0;
 
    // enable this port
-   long unsigned int i=0;
+   size_t i=0;
    while (i < attributeList.size()) {
       if (attributeList[i]->get_adjacent_element_attribute() >= 0) {
          border_attributes[attributeList[i]->get_attribute()-1]=1;
@@ -6476,7 +6476,7 @@ void Port::build_essTdofList (ParFiniteElementSpace *fespace, ParMesh *pmesh)
 
 void Port::fillX (Vec *X, Vec *Xdofs, int drivingSet)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->fillX(X,Xdofs,ess_tdof_list,offset,drivingSet);
       i++;
@@ -6495,7 +6495,7 @@ bool Port::addPortIntegrators (ParMesh *pmesh, ParBilinearForm *pmblf, PWConstCo
    bool found=false;
    complex<double> max_gamma=complex<double>(0,0);
    complex<double> min_gamma=complex<double>(DBL_MAX,DBL_MAX);
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       complex<double> test=complex<double>(modeList[i]->get_alpha(),modeList[i]->get_beta());
       if (abs(test) > abs(max_gamma)) max_gamma=test;
@@ -6580,7 +6580,7 @@ bool Port::addPortIntegrators (ParMesh *pmesh, ParBilinearForm *pmblf, PWConstCo
 void Port::extract2Dmesh (ParMesh *pmesh, vector<ParSubMesh> *parSubMeshesPort)
 {
    int count=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < attributeList.size()) {
       if (attributeList[i]->get_adjacent_element_attribute() >= 0) count++;
       i++;
@@ -6605,7 +6605,7 @@ void Port::extract2Dmesh (ParMesh *pmesh, vector<ParSubMesh> *parSubMeshesPort)
 
 void Port::addWeight (complex<double> value)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->addWeight(value);
       i++;
@@ -6614,7 +6614,7 @@ void Port::addWeight (complex<double> value)
 
 void Port::calculateSplits ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->calculateSplits(fes2D_L2,grid2DsolutionReEt,grid2DsolutionImEt,grid2DsolutionReEz,grid2DsolutionImEz,grid2DsolutionReHt,
                                    grid2DsolutionImHt,grid2DsolutionReHz,grid2DsolutionImHz,normal);
@@ -6624,7 +6624,7 @@ void Port::calculateSplits ()
 
 bool Port::isDriving (int drivingSet)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       if (modeList[i]->get_weight(drivingSet-1) != 0) return true;
       i++;
@@ -6634,7 +6634,7 @@ bool Port::isDriving (int drivingSet)
 
 Mode* Port::getDrivingMode (int drivingSport)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       if (modeList[i]->get_Sport() == drivingSport) {
          return modeList[i];
@@ -6646,7 +6646,7 @@ Mode* Port::getDrivingMode (int drivingSport)
 
 void Port::fillIntegrationPoints (vector<Path *> *pathList)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->fillIntegrationPoints(pathList);
       i++;
@@ -6655,7 +6655,7 @@ void Port::fillIntegrationPoints (vector<Path *> *pathList)
 
 void Port::calculateLineIntegrals (ParMesh *pmesh, fem3D *fem)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->calculateLineIntegrals(pmesh,fem);
       i++;
@@ -6681,7 +6681,7 @@ void Port::alignDirections (ParMesh *pmesh, fem3D *fem)
    if (Ipath) IkeepValue=Ipath->get_integratedValue();
 
    // align
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->alignDirections(pmesh,fem,Vpath,Ipath);
       i++;
@@ -6694,7 +6694,7 @@ void Port::alignDirections (ParMesh *pmesh, fem3D *fem)
 
 void Port::transfer_2Dsolution_2Dgrids_to_3Dgrids ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->transfer_2Dsolution_2Dgrids_to_3Dgrids();
       i++;    
@@ -6703,7 +6703,7 @@ void Port::transfer_2Dsolution_2Dgrids_to_3Dgrids ()
 
 void Port::transfer_2Dsolution_3Dgrids_to_2Dgrids ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->transfer_2Dsolution_3Dgrids_to_2Dgrids();
       i++;
@@ -6751,7 +6751,7 @@ void Port::transfer_3Dsolution_3Dgrids_to_2Dgrids (fem3D *fem)
 
 void Port::save2DParaView (ParSubMesh *psubmesh2D, struct projectData *projData, double frequency, bool add_extension)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->save2DParaView(psubmesh2D,projData,frequency,add_extension);
       i++;
@@ -6760,7 +6760,7 @@ void Port::save2DParaView (ParSubMesh *psubmesh2D, struct projectData *projData,
 
 void Port::save3DParaView(ParMesh *pmesh, struct projectData *projData, double frequency, bool add_extension)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->save3DParaView(pmesh,projData,frequency,add_extension);
       i++;
@@ -6799,7 +6799,7 @@ void Port::save2DSolutionParaView(ParSubMesh *psubmesh2D, struct projectData *pr
 
 void Port::save2DModalParaView (ParSubMesh *psubmesh2D, struct projectData *projData, double frequency, bool add_extension)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->save2DModalParaView(psubmesh2D,projData,frequency,add_extension);
       i++;
@@ -6808,7 +6808,7 @@ void Port::save2DModalParaView (ParSubMesh *psubmesh2D, struct projectData *proj
 
 void Port::resetElementNumbers ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->resetElementNumbers();
       i++;
@@ -6831,7 +6831,7 @@ bool Port::snapToMeshBoundary (vector<Path *> *pathList, Mesh *mesh, string inde
    }
 
    // snap the mode path to the mesh boundary
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->snapToMeshBoundary(pathList,mesh);
       i++;
@@ -6842,7 +6842,7 @@ bool Port::snapToMeshBoundary (vector<Path *> *pathList, Mesh *mesh, string inde
 
 void Port::populateGamma (double frequency, GammaDatabase *gammaDatabase)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->populateGamma(frequency,gammaDatabase);
       i++;
@@ -6851,7 +6851,7 @@ void Port::populateGamma (double frequency, GammaDatabase *gammaDatabase)
 
 void Port::reset()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       modeList[i]->reset();
       i++;
@@ -6887,7 +6887,7 @@ void Port::reset()
 
 void Port::aggregateDifferentialPairList (vector<DifferentialPair *> *aggregateList)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < differentialPairList.size()) {
       aggregateList->push_back(differentialPairList[i]);
       i++;
@@ -6896,16 +6896,16 @@ void Port::aggregateDifferentialPairList (vector<DifferentialPair *> *aggregateL
 
 void Port::buildAggregateModeList (vector<Mode *> *aggregateModeList)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       aggregateModeList->push_back(modeList[i]);
       i++;
    }
 }
 
-bool Port::has_mode (Mode *mode, long unsigned int *index)
+bool Port::has_mode (Mode *mode, size_t *index)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < modeList.size()) {
       if (modeList[i] == mode) {
          *index=i;
@@ -6918,7 +6918,7 @@ bool Port::has_mode (Mode *mode, long unsigned int *index)
 
 void Port::deleteMode (std::string net)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < modeList.size()) {
         if (modeList[i]->get_net().compare(net) == 0) {
             delete modeList[i];
@@ -6931,7 +6931,7 @@ void Port::deleteMode (std::string net)
 
 void Port::assignPathNormals (std::vector<Path *> *pathList)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < modeList.size()) {
         if (modeList[i]) {
             if (outline) {
@@ -6952,7 +6952,7 @@ void Port::renamePath (std::string from, std::string to)
 {
     //std::cout << "Port::renamePath  from=" << from << " to=" << to << std::endl; std::cout.flush();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathNameList.size()) {
         if (pathNameList[i]->get_value().compare(from) == 0) {
             pathNameList[i]->set_value(to);
@@ -6973,9 +6973,9 @@ void Port::recalculatePathIndexList (std::vector<Path *> *pathList)
 {
     //std::cout << "Port::recalculatePathIndexList" << std::endl; std::cout.flush();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathNameList.size()) {
-        long unsigned int j=0;
+        size_t j=0;
         while (j < pathList->size()) {
             if (pathNameList[i]->get_value().compare((*pathList)[j]->get_name()) == 0) {
                 pathIndexList[i]=j;
@@ -7213,7 +7213,7 @@ void Port::draw (Relay *relay, struct projectData *projData, BoundaryDatabase *b
     // link paths -  assumes there is only one path, which is checked when loading the database
 
     if (pathIndexList.size() == 0) return;
-    long unsigned int index=pathIndexList[0];
+    size_t index=pathIndexList[0];
 
     std::vector<Path *> *pathList=boundaryDatabase->get_pathList_ptr();
     if (pathList->size() < index+1) return;
@@ -7250,7 +7250,7 @@ void Port::draw (Relay *relay, struct projectData *projData, BoundaryDatabase *b
 
     // keep track of modes that have been drawn
     std::vector<bool> drawnModes;
-    long unsigned int i=0;
+    size_t i=0;
     while (i < modeList.size()) {
         drawnModes.push_back(false);
         i++;
@@ -7264,7 +7264,7 @@ void Port::draw (Relay *relay, struct projectData *projData, BoundaryDatabase *b
             Mode *mode_P=nullptr;
             Mode *mode_N=nullptr;
 
-            long unsigned int j=0;
+            size_t j=0;
             while (j < modeList.size()) {
                 if (modeList[j]->get_Sport() == pair->get_Sport_P()) {mode_P=modeList[j]; drawnModes[j]=true;}
                 if (modeList[j]->get_Sport() == pair->get_Sport_N()) {mode_N=modeList[j]; drawnModes[j]=true;}
@@ -7304,7 +7304,7 @@ void Port::draw (Relay *relay, struct projectData *projData, BoundaryDatabase *b
 
 Port::~Port ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathNameList.size()) {
       if (pathNameList[i]) delete pathNameList[i];
       i++;
@@ -7359,7 +7359,7 @@ bool BoundaryDatabase::is_modified ()
 {
     if (modified) return true;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathList.size()) {
         if (pathList[i]->is_modified()) return true;
         i++;
@@ -7505,7 +7505,7 @@ bool BoundaryDatabase::load (const char *filename, bool check_closed_loop) {
    // Source
    if (findSourceFileBlocks()) {fail=true;}
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < sourceFileList.size()) {
       if (sourceFileList[i]->load(&indent, &inputs)) fail=true;
       i++;
@@ -7573,7 +7573,7 @@ void BoundaryDatabase::print ()
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s %s\n",version_name.c_str(),version_value.c_str());
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"drivingSetName=%s\n",drivingSetName.c_str());
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < sourceFileList.size()) {
       sourceFileList[i]->print();
       i++;
@@ -7608,7 +7608,7 @@ void BoundaryDatabase::save (std::ofstream *out)
     *out << version_name << " " << version_value << endl;
     *out << endl;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < sourceFileList.size()) {
         sourceFileList[i]->save(out);
         i++;
@@ -7637,7 +7637,7 @@ void BoundaryDatabase::save (std::ofstream *out)
 
 bool BoundaryDatabase::inBlocks (int lineNumber)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathList.size()) {
       if (pathList[i]->inBlock(lineNumber)) return true;
       i++;
@@ -7675,7 +7675,7 @@ bool BoundaryDatabase::check (bool check_closed_loop)
       fail=true;
    }
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < sourceFileList.size()) {
       if (sourceFileList[i]->check (&indent)) fail=true;
       i++;
@@ -7691,7 +7691,7 @@ bool BoundaryDatabase::check (bool check_closed_loop)
       // cross block checks
 
       // duplicated names
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (pathList.size() > 0 && i < pathList.size()-1 && j < pathList.size()) {
          if (pathList[i]->name_is_loaded() && pathList[j]->name_is_loaded()) {
             if (pathList[i]->get_name().compare(pathList[j]->get_name()) == 0) {
@@ -7716,7 +7716,7 @@ bool BoundaryDatabase::check (bool check_closed_loop)
       // cross block checks
 
       // duplicated names
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (boundaryList.size() > 0 && i < boundaryList.size()-1 && j < boundaryList.size()) {
          if (boundaryList[i]->name_is_loaded() && boundaryList[j]->name_is_loaded()) {
             if (boundaryList[i]->get_name().compare(boundaryList[j]->get_name()) == 0) {
@@ -7774,11 +7774,11 @@ bool BoundaryDatabase::check (bool check_closed_loop)
    // check for duplicate net names
 
    std::vector<std::string> netNames;
-   long unsigned int m=0;
+   size_t m=0;
    while (m < portList.size()) {
        Port *port=portList[m];
        if (port) {
-           long unsigned int n=0;
+           size_t n=0;
            while (n < port->get_modeList_size()) {
                Mode *mode=port->get_mode(n);
                if (mode) {
@@ -7795,7 +7795,7 @@ bool BoundaryDatabase::check (bool check_closed_loop)
    if (netNames.size() > 0) {
        m=0;
        while (m < netNames.size()-1) {
-           long unsigned int n=m+1;
+           size_t n=m+1;
            while (n < netNames.size()) {
               if (netNames[m].compare(netNames[n]) == 0) {
                   prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sERROR3255: Net name %s is duplicated.\n",indent.c_str(),indent.c_str(),netNames[m].c_str());
@@ -7819,11 +7819,11 @@ bool BoundaryDatabase::checkSportNumbering()
    vector<int> subList;
    vector<int> fullList;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       subList=portList[i]->get_SportList();
 
-      long unsigned int j=0;
+      size_t j=0;
       while (j < subList.size()) {
          fullList.push_back(subList[j]);
          j++;
@@ -7869,7 +7869,7 @@ bool BoundaryDatabase::check_scale (Mesh *mesh, int order)
    Vector lowerLeft,upperRight;
    mesh->GetBoundingBox(lowerLeft,upperRight,max(order,1));
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < boundaryList.size()) {
       if (boundaryList[i]->checkBoundingBox(&lowerLeft,&upperRight,&indent,tol,&pathList)) fail=true;
       i++;
@@ -7894,9 +7894,9 @@ bool BoundaryDatabase::check_overlaps ()
    bool fail=false;
 
    // ports cannot overlap ports
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
-      long unsigned int j=0;
+      size_t j=0;
       while (j < portList.size()) {
          if (i != j && portList[i]->is_overlapPath(pathList[portList[j]->get_pathIndex(0)])) {
             prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sERROR3115: Port %s and Port %s overlap.\n",
@@ -7911,7 +7911,7 @@ bool BoundaryDatabase::check_overlaps ()
    // ports cannot overlap boundaries
    i=0;
    while (i < portList.size()) {
-      long unsigned int j=0;
+      size_t j=0;
       while (j < boundaryList.size()) {
          if (boundaryList[j]->is_overlapPath(&pathList,pathList[portList[i]->get_pathIndex(0)])) {
             prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sERROR3116: Port %s and Boundary %s overlap.\n",
@@ -7926,7 +7926,7 @@ bool BoundaryDatabase::check_overlaps ()
    // boundaries cannot overlap boundaries
    i=0;
    while (i < boundaryList.size()) {
-      long unsigned int j=0;
+      size_t j=0;
       while (j < boundaryList.size()) {
          if (i != j && boundaryList[i]->is_overlapPath(&pathList,pathList[boundaryList[j]->get_pathIndex(0)])) {
             prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sERROR3117: Boundary %s and Boundary %s overlap.\n",
@@ -7945,7 +7945,7 @@ bool BoundaryDatabase::check_overlaps ()
 // Used for OpenParEMg.
 bool BoundaryDatabase::has_complex_path ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < portList.size()) {
         if (portList[i]->has_complex_path()) return true;
         i++;
@@ -7963,7 +7963,7 @@ bool BoundaryDatabase::has_complex_path ()
 
 bool BoundaryDatabase::portNameExists (string name)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < portList.size()) {
         if (portList[i]->get_name().compare(name) == 0) return true;
         i++;
@@ -7973,7 +7973,7 @@ bool BoundaryDatabase::portNameExists (string name)
 
 bool BoundaryDatabase::netNameExists (string name)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < portList.size()) {
         if (portList[i]->netNameExists(name)) return true;
         i++;
@@ -7983,7 +7983,7 @@ bool BoundaryDatabase::netNameExists (string name)
 
 bool BoundaryDatabase::pathNameExists (string name)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathList.size()) {
         if (pathList[i]->get_name().compare(name) == 0) return true;
         i++;
@@ -7993,7 +7993,7 @@ bool BoundaryDatabase::pathNameExists (string name)
 
 bool BoundaryDatabase::boundaryNameExists (string name)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < boundaryList.size()) {
         if (boundaryList[i]->get_name().compare(name) == 0) return true;
         i++;
@@ -8010,7 +8010,7 @@ bool BoundaryDatabase::alignRadiationNormals ()
    bool fail=false;
 
    // check for each radiation boundary
-   long unsigned int i=0;
+   size_t i=0;
    while (i < boundaryList.size()) {
       if (boundaryList[i]->is_radiation()) {
 
@@ -8026,7 +8026,7 @@ bool BoundaryDatabase::alignRadiationNormals ()
 
          // check for wrong direction
          bool flip=false;
-         long unsigned int j=0;
+         size_t j=0;
          while (j < boundaryList.size()) {
             if (boundaryList[j]->is_radiation() && j != i) {
                Path *path2=pathList[boundaryList[j]->get_pathIndex(0)];
@@ -8075,9 +8075,9 @@ bool BoundaryDatabase::alignRadiationNormals ()
 // remove overlaps in paths
 void BoundaryDatabase::subdivide_paths ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathList.size()) {
-      long unsigned int j=0;
+      size_t j=0;
       while (j < pathList.size()) {
          if (i != j) pathList[i]->subdivide(pathList[j]);
          j++;
@@ -8088,7 +8088,7 @@ void BoundaryDatabase::subdivide_paths ()
 
 bool BoundaryDatabase::is_line ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (portList[i]->is_modal()) return false;
       i++;
@@ -8098,7 +8098,7 @@ bool BoundaryDatabase::is_line ()
 
 bool BoundaryDatabase::is_modal ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (portList[i]->is_line()) return false;
       i++;
@@ -8108,7 +8108,7 @@ bool BoundaryDatabase::is_modal ()
 
 bool BoundaryDatabase::is_mixed_mode ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (portList[i]->is_mixed_mode()) return true;
       i++;
@@ -8119,7 +8119,7 @@ bool BoundaryDatabase::is_mixed_mode ()
 bool BoundaryDatabase::create2Dmeshes (int order, ParMesh *mesh3D, vector<ParSubMesh> *parSubMeshesPort)
 {
    bool fail=false;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (portList[i]->create2Dmesh(order,mesh3D,parSubMeshesPort,i,tol)) fail=true;
       i++;
@@ -8140,10 +8140,10 @@ void BoundaryDatabase::assignAttributes (Mesh *mesh)
    int attribute=getLastAttribute()+1;
    if (attribute < 2) attribute=2;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
-      long unsigned int j=1;
-      while (j <= (long unsigned int)regions) {
+      size_t j=1;
+      while (j <= (size_t)regions) {
          PortAttribute *newPortAttribute=new PortAttribute(attribute,-1);  // not yet assigned to an element; may not use all of these
          portList[i]->push_portAttribute(newPortAttribute);
          attribute++;
@@ -8166,7 +8166,7 @@ void BoundaryDatabase::assignAttributes (Mesh *mesh)
 
 Boundary* BoundaryDatabase::get_defaultBoundary ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < boundaryList.size()) {
       if (boundaryList[i]->is_default_boundary()) return boundaryList[i];
       i++;
@@ -8211,7 +8211,7 @@ bool BoundaryDatabase::markMeshBoundaries (Mesh *mesh)
          mesh->GetBdrPointMatrix(i,pointMat);
 
          // loop through the ports
-         long unsigned int j=0;
+         size_t j=0;
          while (j < portList.size()) {
             if (portList[j]->is_triangleInside(&pointMat)) {
                 attribute=portList[j]->get_attribute(adjacent_element_attribute);
@@ -8246,7 +8246,7 @@ bool BoundaryDatabase::markMeshBoundaries (Mesh *mesh)
 
    bool missingAssignment=false;
 
-   long unsigned int j=0;
+   size_t j=0;
    while (j < portList.size()) {
       if (!portList[j]->is_assignedToMesh()) {
          prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sERROR3181: Port \"%s\" could not be assigned to the mesh boundary.\n",
@@ -8275,7 +8275,7 @@ int BoundaryDatabase::getLastAttribute ()
 {
    int attribute=-1;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (portList[i]->get_last_attribute() > attribute) attribute=portList[i]->get_last_attribute();
       i++;
@@ -8290,9 +8290,9 @@ int BoundaryDatabase::getLastAttribute ()
    return attribute;
 }
 
-long unsigned int BoundaryDatabase::get_path_index (Path *path)
+size_t BoundaryDatabase::get_path_index (Path *path)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathList.size()) {
         if (pathList[i] == path) return i;
         i++;
@@ -8335,7 +8335,7 @@ bool BoundaryDatabase::createDefaultBoundary (struct projectData *projData, Mesh
 
 void BoundaryDatabase::savePortMeshes (MeshMaterialList *materials, vector<ParSubMesh> *parSubMeshesPort)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->saveMesh(materials,&tempDirectory,&((*parSubMeshesPort)[i]));
       i++;
@@ -8346,7 +8346,7 @@ void BoundaryDatabase::savePortMeshes (MeshMaterialList *materials, vector<ParSu
 // Can only provide one initial guess to an eigenvalue solution [OpenParEM2D] that (optionally) produces several modes on output.
 void BoundaryDatabase::save2Dsetups (struct projectData *projData, double frequency, GammaDatabase *gammaDatabase)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->save2Dsetup(projData,&tempDirectory,frequency,gammaDatabase->getGamma(portList[i]->get_minSportCount(),1,frequency));
       i++;
@@ -8355,7 +8355,7 @@ void BoundaryDatabase::save2Dsetups (struct projectData *projData, double freque
 
 void BoundaryDatabase::saveModeFiles (struct projectData *projData)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->saveModeFile (projData,&pathList,this);
       i++;
@@ -8365,7 +8365,7 @@ void BoundaryDatabase::saveModeFiles (struct projectData *projData)
 // return the boundary that encloses the segment defined by (x1,y1,z1) to (x2,y2,z2) [unrotated]
 Boundary* BoundaryDatabase::get_matchBoundary (double x1, double y1, double z1, double x2, double y2, double z2)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < boundaryList.size()) {
       if (!boundaryList[i]->is_default_boundary()) {
          if (boundaryList[i]->is_point_inside(x1,y1,z1) && boundaryList[i]->is_point_inside(x2,y2,z2)) return boundaryList[i];
@@ -8378,7 +8378,7 @@ Boundary* BoundaryDatabase::get_matchBoundary (double x1, double y1, double z1, 
 bool BoundaryDatabase::createPortDirectories ()
 {
    bool fail=false;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (portList[i]->createDirectory(&tempDirectory)) fail=true;
       i++;
@@ -8388,7 +8388,7 @@ bool BoundaryDatabase::createPortDirectories ()
 
 void BoundaryDatabase::extract2Dmesh(ParMesh *pmesh, vector<ParSubMesh> *parSubMeshesPort)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->extract2Dmesh(pmesh,parSubMeshesPort);
       i++;
@@ -8420,7 +8420,7 @@ bool BoundaryDatabase::solvePorts (int fem_order, ParMesh *pmesh, vector<ParSubM
    logFile.append(".log");
 
    // loop over the ports
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
 
       //prefix(); PetscPrintf(PETSC_COMM_WORLD,"         ------------------------------------------------------------------------------------------------------------------------------------\n");
@@ -8460,7 +8460,7 @@ bool BoundaryDatabase::solvePorts (int fem_order, ParMesh *pmesh, vector<ParSubM
 bool BoundaryDatabase::loadPortSolutions (double frequency)
 {
    bool fail=false;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (portList[i]->loadSolution(&tempDirectory,frequency)) fail=true;
       i++;
@@ -8472,7 +8472,7 @@ void BoundaryDatabase::populateGamma (double frequency, GammaDatabase *gammaData
 {
    gammaDatabase->reset();
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->populateGamma(frequency,gammaDatabase);
       i++;
@@ -8481,7 +8481,7 @@ void BoundaryDatabase::populateGamma (double frequency, GammaDatabase *gammaData
 
 void BoundaryDatabase::printPortSolutions()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->printSolution("   ");
       i++;
@@ -8491,7 +8491,7 @@ void BoundaryDatabase::printPortSolutions()
 int BoundaryDatabase::get_totalModeCount()
 {
    int count=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       count+=portList[i]->get_modeCount();
       i++;
@@ -8502,7 +8502,7 @@ int BoundaryDatabase::get_totalModeCount()
 int BoundaryDatabase::get_SportCount()
 {
    int count=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (portList[i]->get_SportCount() > count) count=portList[i]->get_SportCount();
       i++;
@@ -8512,7 +8512,7 @@ int BoundaryDatabase::get_SportCount()
 
 void BoundaryDatabase::set2DModeNumbers()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->set2DModeNumbers();
       i++;
@@ -8521,7 +8521,7 @@ void BoundaryDatabase::set2DModeNumbers()
 
 void BoundaryDatabase::build_portEssTdofLists (ParFiniteElementSpace *fespace, ParMesh *pmesh)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->build_essTdofList(fespace,pmesh);
       i++;
@@ -8530,7 +8530,7 @@ void BoundaryDatabase::build_portEssTdofLists (ParFiniteElementSpace *fespace, P
 
 void BoundaryDatabase::fillX (Vec *X, Vec *Xdofs, int drivingSet)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->fillX(X,Xdofs,drivingSet);
       i++;
@@ -8542,7 +8542,7 @@ bool BoundaryDatabase::addPortIntegrators (ParMesh *pmesh, ParBilinearForm *pmbl
                                            vector<ConstantCoefficient *> &RekConstList, vector<ConstantCoefficient *> &ImkConstList,
                                            bool isReal, int drivingSport, bool solution_check_homogeneous, string indent)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (portList[i]->addPortIntegrators(pmesh,pmblf,Inv_mur,neg_ko2_Re_er,neg_ko2_Im_er,
                                           borderAttributesList,ReInvGammaConstList,ImInvGammaConstList,RekConstList,ImkConstList,
@@ -8557,7 +8557,7 @@ bool BoundaryDatabase::addPortIntegrators (ParMesh *pmesh, ParBilinearForm *pmbl
 void BoundaryDatabase::addImpedanceIntegrators (double frequency, double temperature, ParMesh *pmesh, ParBilinearForm *pmblf, MaterialDatabase *materialDatabase,
                                                 vector<Array<int> *> &borderAttributesList, vector<ConstantCoefficient *> &ZconstList, bool isReal)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < boundaryList.size()) {
       boundaryList[i]->addImpedanceIntegrator(frequency,temperature,pmesh,pmblf,materialDatabase,borderAttributesList,ZconstList,isReal);
       i++;
@@ -8570,7 +8570,7 @@ bool is_vectorMatch (vector<Mode *> *v1, vector<Mode *> *v2)
    if (v2 == nullptr) return false;
    if (v1->size() != v2->size()) return false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < v1->size()) {
       if ((*v1)[i] != (*v2)[i]) return false;
       i++;
@@ -8601,7 +8601,7 @@ void BoundaryDatabase::createDrivingSets ()
       // initialize all weights to zero
       int i=0;
       while (i < portCount) {
-         long unsigned int j=0;
+         size_t j=0;
          while (j < portList.size()) {
             portList[j]->addWeight(complex<double>(0,0));
             j++;
@@ -8630,7 +8630,7 @@ void BoundaryDatabase::createDrivingSets ()
       // initialize all weights to zero
       int i=0;
       while (i < portCount) {
-         long unsigned int j=0;
+         size_t j=0;
          while (j < portList.size()) {
             portList[j]->addWeight(complex<double>(0,0));
             j++;
@@ -8668,7 +8668,7 @@ void BoundaryDatabase::createDrivingSets ()
       while (i < portCount) {
          counts.push_back(0);
 
-         long unsigned int j=0;
+         size_t j=0;
          while ((int)j < i) {
             if (is_vectorMatch(modeArray[i],modeArray[j])) counts[i]++;
             j++;
@@ -8683,7 +8683,7 @@ void BoundaryDatabase::createDrivingSets ()
          Mode *modei=getDrivingMode(i+1);
 
          vector<Mode *> *testVector=modeArray[i];
-         long unsigned int j=0;
+         size_t j=0;
          while (j < testVector->size()) {
             Mode *modej=(*testVector)[j];
             modei->setWeight(modej->get_Sport()-1,complex<double>(1,0));
@@ -8699,7 +8699,7 @@ void BoundaryDatabase::createDrivingSets ()
       }
 
       // clean up
-      long unsigned int j=0;
+      size_t j=0;
       while (j < modeArray.size()) {
          delete modeArray[j];
          j++;
@@ -8735,7 +8735,7 @@ void BoundaryDatabase::createDrivingSets ()
 
 void BoundaryDatabase::calculateSplits ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->calculateSplits();
       i++;
@@ -8879,7 +8879,7 @@ Mode* BoundaryDatabase::getDrivingMode (int drivingSport)
 {
    Mode *mode=nullptr;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       mode=portList[i]->getDrivingMode(drivingSport);
       if (mode) break;
@@ -8891,7 +8891,7 @@ Mode* BoundaryDatabase::getDrivingMode (int drivingSport)
 
 void BoundaryDatabase::fillIntegrationPoints ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
          portList[i]->fillIntegrationPoints(&pathList);
       i++;
@@ -8900,7 +8900,7 @@ void BoundaryDatabase::fillIntegrationPoints ()
 
 void BoundaryDatabase::calculateLineIntegrals (ParMesh *pmesh, fem3D *fem)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->calculateLineIntegrals(pmesh,fem);
       i++;
@@ -8909,7 +8909,7 @@ void BoundaryDatabase::calculateLineIntegrals (ParMesh *pmesh, fem3D *fem)
 
 void BoundaryDatabase::alignDirections (ParMesh *pmesh, fem3D *fem)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->alignDirections(pmesh,fem);
       i++;
@@ -8918,7 +8918,7 @@ void BoundaryDatabase::alignDirections (ParMesh *pmesh, fem3D *fem)
 
 void BoundaryDatabase::build2Dgrids()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->build2Dgrids();
       i++;
@@ -8927,7 +8927,7 @@ void BoundaryDatabase::build2Dgrids()
 
 void BoundaryDatabase::build2DModalGrids()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->build2DModalGrids();
       i++;
@@ -8936,7 +8936,7 @@ void BoundaryDatabase::build2DModalGrids()
 
 void BoundaryDatabase::build3Dgrids(ParFiniteElementSpace *fes3D_ND, ParFiniteElementSpace *fes3D_H1)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->build3Dgrids(fes3D_ND,fes3D_H1);
       i++;
@@ -8945,7 +8945,7 @@ void BoundaryDatabase::build3Dgrids(ParFiniteElementSpace *fes3D_ND, ParFiniteEl
 
 void BoundaryDatabase::build2DSolutionGrids()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->build2DSolutionGrids();
       i++;
@@ -8954,7 +8954,7 @@ void BoundaryDatabase::build2DSolutionGrids()
 
 void BoundaryDatabase::transfer_2Dsolution_2Dgrids_to_3Dgrids()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->transfer_2Dsolution_2Dgrids_to_3Dgrids();
       i++;
@@ -8963,7 +8963,7 @@ void BoundaryDatabase::transfer_2Dsolution_2Dgrids_to_3Dgrids()
 
 void BoundaryDatabase::transfer_2Dsolution_3Dgrids_to_2Dgrids()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->transfer_2Dsolution_3Dgrids_to_2Dgrids();
       i++;
@@ -8972,7 +8972,7 @@ void BoundaryDatabase::transfer_2Dsolution_3Dgrids_to_2Dgrids()
 
 void BoundaryDatabase::transfer_3Dsolution_3Dgrids_to_2Dgrids(fem3D *fem)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->transfer_3Dsolution_3Dgrids_to_2Dgrids(fem);
       i++;
@@ -8981,7 +8981,7 @@ void BoundaryDatabase::transfer_3Dsolution_3Dgrids_to_2Dgrids(fem3D *fem)
 
 void BoundaryDatabase::save2DParaView(vector<ParSubMesh> *parSubMeshesPort, struct projectData *projData, double frequency, bool add_extension)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->save2DParaView(&((*parSubMeshesPort)[i]),projData,frequency,add_extension);
       i++;
@@ -8990,7 +8990,7 @@ void BoundaryDatabase::save2DParaView(vector<ParSubMesh> *parSubMeshesPort, stru
 
 void BoundaryDatabase::save3DParaView(ParMesh *pmesh, struct projectData *projData, double frequency, bool add_extension)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->save3DParaView(pmesh,projData,frequency,add_extension);
       i++;
@@ -8999,7 +8999,7 @@ void BoundaryDatabase::save3DParaView(ParMesh *pmesh, struct projectData *projDa
 
 void BoundaryDatabase::save2DSolutionParaView(vector<ParSubMesh> *parSubMeshesPort, struct projectData *projData, double frequency, int drivingSport, bool add_extension)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->save2DSolutionParaView(&((*parSubMeshesPort)[i]),projData,frequency,drivingSport,add_extension);
       i++;
@@ -9008,7 +9008,7 @@ void BoundaryDatabase::save2DSolutionParaView(vector<ParSubMesh> *parSubMeshesPo
 
 void BoundaryDatabase::save2DModalParaView(vector<ParSubMesh> *parSubMeshesPort, struct projectData *projData, double frequency, bool add_extension)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->save2DModalParaView(&((*parSubMeshesPort)[i]),projData,frequency,add_extension);
       i++;
@@ -9069,7 +9069,7 @@ bool BoundaryDatabase::solve2Dports (ParMesh *pmesh, vector<ParSubMesh> *parSubM
 
 void BoundaryDatabase::resetElementNumbers ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->resetElementNumbers();
       i++;
@@ -9080,7 +9080,7 @@ bool BoundaryDatabase::snapToMeshBoundary (Mesh *mesh)
 {
    bool fail=false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < boundaryList.size()) {
       if (boundaryList[i]->snapToMeshBoundary(&pathList,mesh,indent)) fail=true;
       i++;
@@ -9122,7 +9122,7 @@ PetscErrorCode BoundaryDatabase::build_M (Mat *M, vector<DifferentialPair *> *di
    }
 
    // set differential pairs
-   long unsigned int i=0;
+   size_t i=0;
    while (i < differentialPairList->size()) {
       int p=(*differentialPairList)[i]->get_Sport_P()-1;
       int n=(*differentialPairList)[i]->get_Sport_N()-1;
@@ -9154,7 +9154,7 @@ PetscErrorCode BoundaryDatabase::build_M (Mat *M, vector<DifferentialPair *> *di
 
 void BoundaryDatabase::aggregateDifferentialPairList (vector<DifferentialPair *> *aggregateList)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->aggregateDifferentialPairList(aggregateList);
       i++;
@@ -9163,7 +9163,7 @@ void BoundaryDatabase::aggregateDifferentialPairList (vector<DifferentialPair *>
 
 void BoundaryDatabase::reset ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->reset();
       i++;
@@ -9181,7 +9181,7 @@ void BoundaryDatabase::reset ()
 bool BoundaryDatabase::buildAggregateModeList (vector<Mode *> *aggregateModeList)
 {
    // build the list
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       portList[i]->buildAggregateModeList(aggregateModeList);
       i++;
@@ -9190,7 +9190,7 @@ bool BoundaryDatabase::buildAggregateModeList (vector<Mode *> *aggregateModeList
    // sort them in order of Sport
    i=0;
    while (i < aggregateModeList->size()-1) {
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (j < aggregateModeList->size()) {
          if ((*aggregateModeList)[j]->get_Sport() < (*aggregateModeList)[i]->get_Sport()) {
             Mode *temp=(*aggregateModeList)[j];
@@ -9216,9 +9216,9 @@ bool BoundaryDatabase::buildAggregateModeList (vector<Mode *> *aggregateModeList
 }
 
 // given mode, return port and index
-bool BoundaryDatabase::get_port_from_mode (Mode *mode, Port **port, long unsigned int *index)
+bool BoundaryDatabase::get_port_from_mode (Mode *mode, Port **port, size_t *index)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (portList[i]->has_mode(mode,index)) {
          *port=portList[i];
@@ -9231,7 +9231,7 @@ bool BoundaryDatabase::get_port_from_mode (Mode *mode, Port **port, long unsigne
 
 bool BoundaryDatabase::has_Ti ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (!portList[i]->has_Ti()) return false;
       i++;
@@ -9241,7 +9241,7 @@ bool BoundaryDatabase::has_Ti ()
 
 bool BoundaryDatabase::has_Tv ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (!portList[i]->has_Tv()) return false;
       i++;
@@ -9252,9 +9252,9 @@ bool BoundaryDatabase::has_Tv ()
 Port* BoundaryDatabase::get_port (Mode *mode)
 {
    Port *port=nullptr;
-   long unsigned int index=0;
+   size_t index=0;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (portList[i]->has_mode(mode,&index)) {
          port=portList[i];
@@ -9268,7 +9268,7 @@ Port* BoundaryDatabase::get_port (Mode *mode)
 
 Port* BoundaryDatabase::get_port (std::string portName)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < portList.size()) {
       if (portList[i]->get_name().compare(portName) == 0) return portList[i];
       i++;
@@ -9278,7 +9278,7 @@ Port* BoundaryDatabase::get_port (std::string portName)
 
 bool BoundaryDatabase::hasRadiationBoundary ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < boundaryList.size()) {
       if (boundaryList[i]->is_radiation()) return true;
       i++;
@@ -9291,7 +9291,7 @@ bool BoundaryDatabase::calculateRadiationCurrents (ParMesh *pmesh, struct projec
 {
    bool fail=false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < boundaryList.size()) {
       if (boundaryList[i]->calculateRadiationCurrents(pmesh,projData,center,radiation_beta,lengthLimit,gridReE,gridImE,gridReH,gridImH)) fail=true;
       i++;
@@ -9309,7 +9309,7 @@ void BoundaryDatabase::collectRadiationCurrents ()
    int varCount=16;
 
    // collect at rank 0
-   long unsigned int i=0;
+   size_t i=0;
    while (i < boundaryList.size()) {
       boundaryList[i]->collectRadiationCurrents(&radiationCurrents);
       i++;
@@ -9320,7 +9320,7 @@ void BoundaryDatabase::collectRadiationCurrents ()
 
       int length=varCount*radiationCurrents.size();
       double *pack=(double *)malloc(length*sizeof(double));
-      long unsigned int i=0;
+      size_t i=0;
       while (i < radiationCurrents.size()) {
          pack[varCount*i+0]=radiationCurrents[i]->get_x();
          pack[varCount*i+1]=radiationCurrents[i]->get_y();
@@ -9378,7 +9378,7 @@ void BoundaryDatabase::collectRadiationCurrents ()
 
 void BoundaryDatabase::deleteRadiationCurrents ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < boundaryList.size()) {
       boundaryList[i]->deleteRadiationCurrents();
       i++;
@@ -9399,7 +9399,7 @@ void BoundaryDatabase::deleteRadiationCurrents ()
 // variables and formulas follow:
 // Constantine Balanis, Advanced Engineering Electromagnetics, John Wiley and Sons, 1989, pp. 288-289.
 void BoundaryDatabase::calculateFarField (double r, Vector center, double radiation_beta, double wave_impedance,
-                                          vector<OPEMpoint *> *pointList, long unsigned int start, long unsigned int stop)
+                                          vector<OPEMpoint *> *pointList, size_t start, size_t stop)
 {
    complex<double> Ntheta,Nphi,Ltheta,Lphi;
    complex<double> Jx,Jy,Jz,Mx,My,Mz;
@@ -9410,7 +9410,7 @@ void BoundaryDatabase::calculateFarField (double r, Vector center, double radiat
 
    // pre-calculation to speed up inner loop
    vector<double> xp,yp,zp,rp,inv_rp;
-   long unsigned int k=0;
+   size_t k=0;
    while (k < radiationCurrents.size()) {
       xp.push_back(radiationCurrents[k]->get_x()-center(0));
       yp.push_back(radiationCurrents[k]->get_y()-center(1));
@@ -9421,7 +9421,7 @@ void BoundaryDatabase::calculateFarField (double r, Vector center, double radiat
    }
 
    complex<double> j=complex<double>(0,1);
-   long unsigned int i=start;
+   size_t i=start;
    while (i < stop) {
 
       // get the far-field point
@@ -9447,7 +9447,7 @@ void BoundaryDatabase::calculateFarField (double r, Vector center, double radiat
       complex<double> Htheta=0;
 
       // inner loop simplified for speed
-      long unsigned int k=0;
+      size_t k=0;
       while (k < radiationCurrents.size()) {
 
          Jx=radiationCurrents[k]->get_Jx();
@@ -9554,7 +9554,7 @@ void BoundaryDatabase::calculateFarField (double r, Vector center, double radiat
    if (rank == 0) {
       int i=1;
       while (i < size) {
-         long unsigned int j=0;
+         size_t j=0;
          while (j < pointList->size()) {
             (*pointList)[j]->sendFieldsTo(i);
             j++;
@@ -9562,7 +9562,7 @@ void BoundaryDatabase::calculateFarField (double r, Vector center, double radiat
          i++;
       }
    } else {
-      long unsigned int j=0;
+      size_t j=0;
       while (j < pointList->size()) {
          (*pointList)[j]->recvFieldsFrom(0);
          j++;
@@ -9572,7 +9572,7 @@ void BoundaryDatabase::calculateFarField (double r, Vector center, double radiat
 
 void BoundaryDatabase::deletePort (string name)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < portList.size()) {
         if (portList[i]->get_name().compare(name) == 0) {
             delete portList[i];
@@ -9586,7 +9586,7 @@ void BoundaryDatabase::deletePort (string name)
 
 void BoundaryDatabase::deleteBoundary (string name)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < boundaryList.size()) {
         if (boundaryList[i]->get_name().compare(name) == 0) {
             delete boundaryList[i];
@@ -9602,7 +9602,7 @@ void BoundaryDatabase::deleteBoundary (string name)
 // Look for paths without normals and assign the normal from the associated port to the path.
 void BoundaryDatabase::assignPathNormals ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < portList.size()) {
         portList[i]->assignPathNormals(&pathList);
         i++;
@@ -9611,7 +9611,7 @@ void BoundaryDatabase::assignPathNormals ()
 
 Port* BoundaryDatabase::get_matchingPort (Path *path)
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < portList.size()) {
         if (portList[i]->isPathInside(path)) return portList[i];
         i++;
@@ -9623,7 +9623,7 @@ void BoundaryDatabase::renamePath (std::string from, std::string to)
 {
     //std::cout << "BoundaryDatabase::renamePath  from=" << from << " to=" << to << std::endl; std::cout.flush();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathList.size()) {
         if (pathList[i]->has_name(from)) pathList[i]->set_name(to);
         if (pathList[i]->is_modified()) modified=true;
@@ -9642,7 +9642,7 @@ void BoundaryDatabase::deletePath (Path *path)
 {
     //std::cout << "BoundaryDatabase::deletePath" << std::endl; std::cout.flush();
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathList.size()) {
         if (pathList[i] == path) {
             pathList.erase(pathList.begin()+i);
@@ -9670,7 +9670,7 @@ void BoundaryDatabase::set_unmodified ()
 {
     modified=false;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathList.size()) {
         pathList[i]->set_unmodified();
         i++;
@@ -9698,7 +9698,7 @@ void BoundaryDatabase::draw (Relay *relay, struct projectData *projData,
     //std::cout << "BoundaryDatabase::draw" << std::endl; std::cout.flush();
 
     // paths
-    long unsigned int i=0;
+    size_t i=0;
     while (i < pathList.size()) {
         pathList[i]->create_polywire_item(mw,drawingWindow,rootPathItem);
         i++;
@@ -9742,7 +9742,7 @@ BoundaryItem* BoundaryDatabase::draw_boundary (Relay *relay, Boundary *boundary,
 // void BoundaryDatabase::set_drawingToItemMap (std::unordered_map<Handle(AIS_Shape), BaseItem*> *drawingToItemMap)
 // {
 //     // ports
-//     long unsigned int i=0;
+//     size_t i=0;
 //     while (i < portList.size()) {
 //         portList[i]->set_drawingToItemMap(drawingToItemMap);
 //         i++;
@@ -9758,7 +9758,7 @@ BoundaryItem* BoundaryDatabase::draw_boundary (Relay *relay, Boundary *boundary,
 
 // void BoundaryDatabase::set_comboZdef ()
 // {
-//     long unsigned int i=0;
+//     size_t i=0;
 //     while (i < portList.size()) {
 //         if (portList[i]) {
 //             PortItem *portItem=portList[i]->get_PortItem();
@@ -9774,7 +9774,7 @@ BoundaryItem* BoundaryDatabase::draw_boundary (Relay *relay, Boundary *boundary,
 
 BoundaryDatabase::~BoundaryDatabase ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < sourceFileList.size()) {
       if (sourceFileList[i]) {
          delete sourceFileList[i];

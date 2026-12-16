@@ -41,7 +41,7 @@ void MaterialSelection::populate (std::string materialType)
 {
     if (!materialDatabase) return;
 
-    long unsigned int i=0;
+    size_t i=0;
     while (i < materialDatabase->get_size()) {
         Material *material=materialDatabase->get_material(i);
         if (material) {

@@ -298,8 +298,8 @@ bool Boundary::load(string *indent, inputFile *inputs, bool is_boundary, int att
 
 struct EdgeAttribute Boundary::is_segmentOnPath (int border_element, struct point p1, struct point p2, vector<Path *> *pathList)
 {
-   long unsigned int max=-1;
-   long unsigned int i=0;
+   size_t max=-1;
+   size_t i=0;
    struct EdgeAttribute attribute;
 
    attribute.border_element=-1;
@@ -312,7 +312,7 @@ struct EdgeAttribute Boundary::is_segmentOnPath (int border_element, struct poin
    attribute.y2=DBL_MAX;
 
    while (i < pathIndexList.size()) {
-      long unsigned int segment_index=(*pathList)[pathIndexList[i]]->is_segmentOnLine(p1,p2);
+      size_t segment_index=(*pathList)[pathIndexList[i]]->is_segmentOnLine(p1,p2);
       if (segment_index != max) {
          attribute.border_element=border_element;
          attribute.boundary=get_attribute();
@@ -407,7 +407,7 @@ void Boundary::print()
       prefix(); PetscPrintf(PETSC_COMM_WORLD,"   name=%s\n",get_name().c_str());
       prefix(); PetscPrintf(PETSC_COMM_WORLD,"   type=%s\n",get_type().c_str());
       if (is_surface_impedance() && type.is_loaded()) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"   material=%s\n",get_material().c_str());}
-      long unsigned int i=0;
+      size_t i=0;
       while (i < pathNameList.size()) {
          if (i == 0) {
             if (reverseList[i]) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"   path=-%s\n",pathNameList[i]->get_value().c_str());}
@@ -434,7 +434,7 @@ void Boundary::print()
       }
       prefix(); PetscPrintf(PETSC_COMM_WORLD,"   type=%s\n",get_type().c_str());
       prefix(); PetscPrintf(PETSC_COMM_WORLD,"   scale=%g\n",get_scale());
-      long unsigned int i=0;
+      size_t i=0;
       while (i < pathNameList.size()) {
          if (i == 0) {
             if (reverseList[i]) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"   path=-%s\n",pathNameList[i]->get_value().c_str());}
@@ -542,10 +542,10 @@ bool Boundary::check(string *indent)
 bool Boundary::align (string *indent, vector<Path *> *pathList, double *area, bool check_closed_loop)
 {
    bool fail=false;
-   long unsigned int path_index;
+   size_t path_index;
    Path *path;
    struct point pt0,ptend;
-   vector<long unsigned int> pathComponents;
+   vector<size_t> pathComponents;
 
    if (pathIndexList.size() == 0) {fail=true; return fail;}
 
@@ -554,7 +554,7 @@ bool Boundary::align (string *indent, vector<Path *> *pathList, double *area, bo
 
    // initialized the used markers
    vector<bool> used;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathIndexList.size()) {
       used.push_back(false);
       i++;
@@ -591,7 +591,7 @@ bool Boundary::align (string *indent, vector<Path *> *pathList, double *area, bo
 
       // get a path
       path=nullptr;
-      long unsigned int j=0;
+      size_t j=0;
       while (j < used.size()) {
          if (!used[j]) {
 
@@ -605,7 +605,7 @@ bool Boundary::align (string *indent, vector<Path *> *pathList, double *area, bo
 
                int match_start_count=0;
                int match_end_count=0;
-               long unsigned int k=0;
+               size_t k=0;
                while (k < used.size()) {
                   if (!used[k] && k != j) {
                      Path *tpk=(*pathList)[pathIndexList[k]];
@@ -681,7 +681,7 @@ bool Boundary::align (string *indent, vector<Path *> *pathList, double *area, bo
          // reverse path if clockwise
          if (path_area < 0) {
             path_area=-path_area;
-            long unsigned int j=0;
+            size_t j=0;
             while (j < pathComponents.size()) {
                (*pathList)[pathIndexList[pathComponents[j]]]->reverseOrder();
                j++;
@@ -692,7 +692,7 @@ bool Boundary::align (string *indent, vector<Path *> *pathList, double *area, bo
          // check that all the segments have the same direction
          int count_forward=0;
          int count_reverse=0;
-         long unsigned int j=0;
+         size_t j=0;
          while (j < pathComponents.size()) {
             if (reverseList[pathComponents[j]]) count_reverse++;
             else count_forward++;
@@ -727,7 +727,7 @@ bool Boundary::align (string *indent, vector<Path *> *pathList, double *area, bo
          // reverse path if clockwise
          if (path_area < 0) {
             path_area=-path_area;
-            long unsigned int j=0;
+            size_t j=0;
             while (j < pathComponents.size()) {
                (*pathList)[pathIndexList[pathComponents[j]]]->reverseOrder();
                j++;
@@ -739,7 +739,7 @@ bool Boundary::align (string *indent, vector<Path *> *pathList, double *area, bo
          // check that all the segments have the same direction
          int count_forward=0;
          int count_reverse=0;
-         long unsigned int j=0;
+         size_t j=0;
          while (j < pathComponents.size()) {
             if (reverseList[pathComponents[j]]) count_reverse++;
             else count_forward++;
@@ -806,7 +806,7 @@ bool Boundary::checkBoundingBox (Vector *lowerLeft, Vector *upperRight, string *
 {
    bool fail=false;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathIndexList.size()) {
       if ((*pathList)[pathIndexList[i]]->checkBoundingBox(lowerLeft,upperRight,indent,tol)) fail=true;
       i++;
@@ -819,7 +819,7 @@ bool Boundary::checkBoundingBox (Vector *lowerLeft, Vector *upperRight, string *
 // The mesh is local, so the border database is local.
 void Boundary::markMeshBoundaries (Mesh *mesh, ParMesh *pmesh, BorderDatabase *borderDatabase, vector<Path *> *pathList)
 {
-   long unsigned int max=-1;
+   size_t max=-1;
    struct EdgeAttribute test_attribute;
 
    int nbe=-1;
@@ -871,7 +871,7 @@ void Boundary::markMeshBoundaries (Mesh *mesh, ParMesh *pmesh, BorderDatabase *b
 
 Boundary::~Boundary()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathNameList.size()) {
       delete pathNameList[i];
       i++;
@@ -907,7 +907,7 @@ void BoundaryDatabase::mark_boundaries (Mesh *mesh, ParMesh *pmesh, BorderDataba
    // set the attributes to index into a BorderDatabase
    // the BorderDatabase is set up in the process
    // The boundary database is global, but the generated borderDatabase is local.
-   long unsigned int i=0;
+   size_t i=0;
    while (i < boundaryList.size()) {
       boundaryList[i]->markMeshBoundaries(mesh,pmesh,borderDatabase,&pathList);
       i++;
@@ -1062,7 +1062,7 @@ bool BoundaryDatabase::load(const char *filename, bool check_closed_loop) {
    // Source
    if (findSourceFileBlocks()) {fail=true;}
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < sourceFileList.size()) {
       if (sourceFileList[i]->load(&indent,&inputs)) fail=true;
       i++;
@@ -1080,7 +1080,7 @@ bool BoundaryDatabase::load(const char *filename, bool check_closed_loop) {
    // Boundary
 
    if (findBoundaryBlocks()) fail=true;
-   long unsigned int boundaryCount=boundaryList.size();
+   size_t boundaryCount=boundaryList.size();
 
    i=0;
    while (i < boundaryCount) {
@@ -1106,10 +1106,10 @@ bool BoundaryDatabase::load(const char *filename, bool check_closed_loop) {
    // fill out with path pointers for later convenience
    i=0;
    while (i < boundaryList.size()) {
-      long unsigned int j=0;
+      size_t j=0;
       while (j < boundaryList[i]->get_pathNameList_size()) {
          bool found=false;
-         long unsigned int k=0;
+         size_t k=0;
          while (k < pathList.size()) {
             if (pathList[k]->get_name().compare(boundaryList[i]->get_pathName(j)) == 0) {
                boundaryList[i]->push(k);
@@ -1146,7 +1146,7 @@ void BoundaryDatabase::print()
 {
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s %s\n",version_name.c_str(),version_value.c_str());
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < sourceFileList.size()) {
       sourceFileList[i]->print();
       i++;
@@ -1167,7 +1167,7 @@ void BoundaryDatabase::print()
 
 bool BoundaryDatabase::inBlocks(int lineNumber)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathList.size()) {
       if (pathList[i]->inBlock(lineNumber)) return true;
       i++;
@@ -1199,7 +1199,7 @@ bool BoundaryDatabase::check ()
       fail=true;
    }
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < sourceFileList.size()) {
       if (sourceFileList[i]->check (&indent)) fail=true;
       i++;
@@ -1215,7 +1215,7 @@ bool BoundaryDatabase::check ()
       // cross block checks
 
       // duplicated names
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (pathList.size() > 0 && i < pathList.size()-1 && j < pathList.size()) {
          if (pathList[i]->name_is_loaded() && pathList[j]->name_is_loaded()) {
             if (pathList[i]->get_name().compare(pathList[j]->get_name()) == 0) {
@@ -1241,7 +1241,7 @@ bool BoundaryDatabase::check ()
 
       if (boundaryList[i]->is_boundary()) {
          // duplicated names
-         long unsigned int j=i+1;
+         size_t j=i+1;
          while (boundaryList.size() > 0 && i < boundaryList.size()-1 && j < boundaryList.size()) {
             if (boundaryList[i]->name_is_loaded() && boundaryList[j]->name_is_loaded()) {
                if (boundaryList[i]->get_name().compare(boundaryList[j]->get_name()) == 0) {
@@ -1255,10 +1255,10 @@ bool BoundaryDatabase::check ()
       }
 
       // paths exist
-      long unsigned int j=0;
+      size_t j=0;
       while (j < boundaryList[i]->get_pathNameList_size()) {
          bool found=false;
-         long unsigned int k=0;
+         size_t k=0;
          while (k < pathList.size()) {
             if (boundaryList[i]->get_pathName(j).compare(pathList[k]->get_name()) == 0) {found=true; break;}
             k++;
@@ -1275,7 +1275,7 @@ bool BoundaryDatabase::check ()
       // paths are not duplicated
       j=0;
       while (boundaryList[i]->get_pathNameList_size() < 0 && j < boundaryList[i]->get_pathNameList_size()-1) {
-         long unsigned int k=j+1;
+         size_t k=j+1;
          while (k < boundaryList[i]->get_pathNameList_size()) {
             if (boundaryList[i]->get_pathName(j).compare(boundaryList[i]->get_pathName(k)) == 0) {
                prefix(); PetscPrintf(PETSC_COMM_WORLD,"%s%sERROR2198: path at line %d duplicates the path at line %d.\n",
@@ -1302,7 +1302,7 @@ bool BoundaryDatabase::check ()
    while (modeNumber <= highestModeNumber) {
       bool foundVoltage=false;
       bool foundCurrent=false;
-      long unsigned int i=0;
+      size_t i=0;
       while (i < boundaryList.size()) {
          if (boundaryList[i]->is_mode() && boundaryList[i]->get_mode() == modeNumber) {
             if (boundaryList[i]->is_mode_voltage()) {
@@ -1370,14 +1370,14 @@ bool BoundaryDatabase::check ()
    }
 
    // voltage
-   long unsigned int lastNonZero_voltage=modeNumbers_voltage.size()-1;
+   size_t lastNonZero_voltage=modeNumbers_voltage.size()-1;
    while (modeNumbers_voltage.size() > 0 && lastNonZero_voltage > 0) {
       if (modeNumbers_voltage[lastNonZero_voltage] > 0) break;
       lastNonZero_voltage--;
    }
 
    // current
-   long unsigned int lastNonZero_current=modeNumbers_current.size()-1;
+   size_t lastNonZero_current=modeNumbers_current.size()-1;
    while (modeNumbers_current.size() > 0 && lastNonZero_current > 0) {
       if (modeNumbers_current[lastNonZero_current] > 0) break;
       lastNonZero_current--;
@@ -1428,7 +1428,7 @@ bool BoundaryDatabase::check_scale (Mesh *mesh, ParMesh *pmesh, int order)
    if (mesh) mesh->GetBoundingBox(lowerLeft,upperRight,max(order,1));
    if (pmesh) pmesh->GetBoundingBox(lowerLeft,upperRight,max(order,1));
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < boundaryList.size()) {
       if (boundaryList[i]->checkBoundingBox(&lowerLeft,&upperRight,&indent,tol,&pathList)) fail=true;
       i++;
@@ -1445,9 +1445,9 @@ bool BoundaryDatabase::check_scale (Mesh *mesh, ParMesh *pmesh, int order)
 // remove overlaps in paths
 void BoundaryDatabase::subdivide_paths ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pathList.size()) {
-      long unsigned int j=0;
+      size_t j=0;
       while (j < pathList.size()) {
          if (i != j) pathList[i]->subdivide(pathList[j]);
          j++;
@@ -1458,7 +1458,7 @@ void BoundaryDatabase::subdivide_paths ()
 
 BoundaryDatabase::~BoundaryDatabase ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < sourceFileList.size()) {
       delete sourceFileList[i];
       i++;
@@ -1490,7 +1490,7 @@ Border::Border()
 
 bool Border::has_boundary()
 {
-   long unsigned int max=-1;
+   size_t max=-1;
    if (boundary.boundary == max) return false;
    return true;
 }
@@ -1502,7 +1502,7 @@ bool Border::has_mode()
    return false;
 }
 
-struct EdgeAttribute Border::get_mode(long unsigned int i)
+struct EdgeAttribute Border::get_mode(size_t i)
 {
    struct EdgeAttribute temp;
    temp.border_element=-1;
@@ -1519,9 +1519,9 @@ struct EdgeAttribute Border::get_mode(long unsigned int i)
 }
 
 // specified modeNumber
-bool Border::has_mode(long unsigned int modeNumber)
+bool Border::has_mode(size_t modeNumber)
 {
-   long unsigned int max=-1;
+   size_t max=-1;
 
    if (mode.size() < modeNumber+1) return false;
    if (mode[modeNumber].boundary == max) return false;
@@ -1535,7 +1535,7 @@ void Border::set(struct EdgeAttribute attribute)
 }
 
 // for mode 
-void Border::set(struct EdgeAttribute attribute, long unsigned int modeNumber)
+void Border::set(struct EdgeAttribute attribute, size_t modeNumber)
 {
    struct EdgeAttribute temp;
    temp.border_element=-1;
@@ -1548,7 +1548,7 @@ void Border::set(struct EdgeAttribute attribute, long unsigned int modeNumber)
    temp.y2=DBL_MAX;
 
    // make sure there is enough space
-   long unsigned int i=mode.size();
+   size_t i=mode.size();
    while (i <= modeNumber) {
       mode.push_back(temp);
       i++;
@@ -1565,7 +1565,7 @@ bool Border::exists(struct EdgeAttribute test_attribute)
 }
 
 // for modes
-bool Border::exists(struct EdgeAttribute test_attribute, long unsigned int modeNumber)
+bool Border::exists(struct EdgeAttribute test_attribute, size_t modeNumber)
 {
    if (! (modeNumber < mode.size())) return false;
    if (mode[modeNumber] == test_attribute) return true;
@@ -1575,7 +1575,7 @@ bool Border::exists(struct EdgeAttribute test_attribute, long unsigned int modeN
 // for modes
 bool Border::exists_any_mode(struct EdgeAttribute test_attribute)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < mode.size()) {
       if (mode[i] == test_attribute) return true;
       i++;
@@ -1586,7 +1586,7 @@ bool Border::exists_any_mode(struct EdgeAttribute test_attribute)
 // for modes
 bool Border::exists_test_boundary_only(struct EdgeAttribute test_attribute)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < mode.size()) {
       if (mode[i].boundary == test_attribute.boundary) return true;
       i++;
@@ -1608,10 +1608,10 @@ void Border::sendToRank (PetscMPIInt rank)
    MPI_Send(&(boundary.x2),1,MPI_DOUBLE,rank,11,PETSC_COMM_WORLD);
    MPI_Send(&(boundary.y2),1,MPI_DOUBLE,rank,12,PETSC_COMM_WORLD);
 
-   long unsigned int mode_size=mode.size();
+   size_t mode_size=mode.size();
    MPI_Send(&mode_size,1,MPI_UNSIGNED_LONG,rank,13,PETSC_COMM_WORLD);
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < mode_size) {
       MPI_Send(&(mode[i].border_element),1,MPI_INT,rank,14,PETSC_COMM_WORLD);
       MPI_Send(&(mode[i].boundary),1,MPI_UNSIGNED_LONG,rank,15,PETSC_COMM_WORLD);
@@ -1639,10 +1639,10 @@ void Border::receiveFromRank (PetscMPIInt rank)
    MPI_Recv(&(boundary.x2),1,MPI_DOUBLE,rank,11,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
    MPI_Recv(&(boundary.y2),1,MPI_DOUBLE,rank,12,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
 
-   long unsigned int mode_size;
+   size_t mode_size;
    MPI_Recv(&mode_size,1,MPI_UNSIGNED_LONG,rank,13,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < mode_size) {
       struct EdgeAttribute new_mode;
       MPI_Recv(&(new_mode.border_element),1,MPI_INT,rank,14,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
@@ -1676,7 +1676,7 @@ void Border::print()
         << "   boundary.y2=" << boundary.y2 << endl;
 
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < mode.size()) {
       cout << "   mode[" << i << "].border_element=" << mode[i].border_element
            << "   mode[" << i << "].boundary=" << mode[i].boundary
@@ -1709,9 +1709,9 @@ BorderDatabase::BorderDatabase()
 }
 
 // for boundaries
-long unsigned int BorderDatabase::exists(struct EdgeAttribute test_attribute)
+size_t BorderDatabase::exists(struct EdgeAttribute test_attribute)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < borderList.size()) {
       if (borderList[i]->exists(test_attribute)) return i;
       i++;
@@ -1720,9 +1720,9 @@ long unsigned int BorderDatabase::exists(struct EdgeAttribute test_attribute)
 }
 
 // for modes
-long unsigned int BorderDatabase::exists(struct EdgeAttribute test_attribute, long unsigned int modeNumber)
+size_t BorderDatabase::exists(struct EdgeAttribute test_attribute, size_t modeNumber)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < borderList.size()) {
       if (borderList[i]->exists(test_attribute,modeNumber)) return i;
       i++;
@@ -1731,9 +1731,9 @@ long unsigned int BorderDatabase::exists(struct EdgeAttribute test_attribute, lo
 }
 
 // for modes
-long unsigned int BorderDatabase::exists_any_mode(struct EdgeAttribute test_attribute)
+size_t BorderDatabase::exists_any_mode(struct EdgeAttribute test_attribute)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < borderList.size()) {
       if (borderList[i]->exists_any_mode(test_attribute)) return i;
       i++;
@@ -1742,9 +1742,9 @@ long unsigned int BorderDatabase::exists_any_mode(struct EdgeAttribute test_attr
 }
 
 // for modes
-long unsigned int BorderDatabase::exists_test_boundary_only(struct EdgeAttribute test_attribute)
+size_t BorderDatabase::exists_test_boundary_only(struct EdgeAttribute test_attribute)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < borderList.size()) {
       if (borderList[i]->exists_test_boundary_only(test_attribute)) return i;
       i++;
@@ -1752,13 +1752,13 @@ long unsigned int BorderDatabase::exists_test_boundary_only(struct EdgeAttribute
    return -1;
 }
 
-long unsigned int BorderDatabase::add(struct EdgeAttribute edgeAttribute, int existing_bdr_attribute)
+size_t BorderDatabase::add(struct EdgeAttribute edgeAttribute, int existing_bdr_attribute)
 {
    PetscMPIInt rank;
    MPI_Comm_rank(PETSC_COMM_WORLD, &rank);
 
-   long unsigned int max=-1;
-   long unsigned int border_index=-1;
+   size_t max=-1;
+   size_t border_index=-1;
 
    if (existing_bdr_attribute == 1) {
       // see if it exists already
@@ -1788,13 +1788,13 @@ long unsigned int BorderDatabase::add(struct EdgeAttribute edgeAttribute, int ex
 }
 
 // for modes
-long unsigned int BorderDatabase::add(struct EdgeAttribute edgeAttribute, long unsigned int modeNumber, int existing_bdr_attribute)
+size_t BorderDatabase::add(struct EdgeAttribute edgeAttribute, size_t modeNumber, int existing_bdr_attribute)
 {
    PetscMPIInt rank;
    MPI_Comm_rank(PETSC_COMM_WORLD, &rank);
 
-   long unsigned int max=-1;
-   long unsigned int border_index=-1;
+   size_t max=-1;
+   size_t border_index=-1;
 
    if (existing_bdr_attribute == 1) {
       // see if this case exists already
@@ -1855,11 +1855,11 @@ long unsigned int BorderDatabase::add(struct EdgeAttribute edgeAttribute, long u
 
 
 // return an Array that includes the borderDatabase entries that reference a given boundary
-Array<int>* BorderDatabase::build_entry_list (bool is_boundary, long unsigned int test_index, int modeNumber)
+Array<int>* BorderDatabase::build_entry_list (bool is_boundary, size_t test_index, int modeNumber)
 {
    Array<int> *entry_list=new Array<int>;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < borderList.size()) {
 
       if (is_boundary && borderList[i]->has_boundary() && borderList[i]->get_boundary().boundary == test_index) {
@@ -1888,10 +1888,10 @@ void BorderDatabase::merge ()
    if (rank == 0) {
       int i=1;
       while (i < size) {
-         long unsigned int border_size;
+         size_t border_size;
          MPI_Recv(&border_size,1,MPI_UNSIGNED_LONG,i,1,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
 
-         long unsigned int j=2;
+         size_t j=2;
          while (j < border_size) {
             Border *border=new Border();
             border->receiveFromRank (i);
@@ -1901,10 +1901,10 @@ void BorderDatabase::merge ()
          i++;
       }
    } else {
-      long unsigned int border_size=borderList.size();
+      size_t border_size=borderList.size();
       MPI_Send(&border_size,1,MPI_UNSIGNED_LONG,0,1,PETSC_COMM_WORLD);
 
-      long unsigned int i=2;  // 0 already has the required first two entries (see the constructor)
+      size_t i=2;  // 0 already has the required first two entries (see the constructor)
       while (i < border_size) {
          borderList[i]->sendToRank(0);
          i++;
@@ -1913,7 +1913,7 @@ void BorderDatabase::merge ()
 
    // set the global attributes
    if (rank == 0) {
-      long unsigned int i=0;
+      size_t i=0;
       while (i < borderList.size()) {
          borderList[i]->set_global_attribute(i);
          i++;
@@ -1924,12 +1924,12 @@ void BorderDatabase::merge ()
 
    if (rank == 0) {
 
-      long unsigned int i=1;
-      while (i < (long unsigned int)size) {
-         long unsigned int border_size=borderList.size();
+      size_t i=1;
+      while (i < (size_t)size) {
+         size_t border_size=borderList.size();
          MPI_Send(&border_size,1,MPI_UNSIGNED_LONG,i,1,PETSC_COMM_WORLD);
 
-         long unsigned int j=0;
+         size_t j=0;
          while (j < borderList.size()) {
             borderList[j]->sendToRank(i);
             j++;
@@ -1942,7 +1942,7 @@ void BorderDatabase::merge ()
 
       // remove the existing data
 
-      long unsigned int i=0;
+      size_t i=0;
       while (i < borderList.size()) {
          if (borderList[i]) delete borderList[i];
          i++;
@@ -1951,7 +1951,7 @@ void BorderDatabase::merge ()
 
       // refill with data from 0
 
-      long unsigned int border_size;
+      size_t border_size;
       MPI_Recv(&border_size,1,MPI_UNSIGNED_LONG,0,1,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
 
       i=0;
@@ -1971,7 +1971,7 @@ void BorderDatabase::reassign_mesh_attributes (ParMesh *pmesh)
 
    int i=0;
    while (i < pmesh->GetNBE()) {
-      long unsigned int j=0;
+      size_t j=0;
       while (j < borderList.size()) {
          if (rank == borderList[j]->get_local_rank()) {
             if (pmesh->GetBdrAttribute(i) == (int)borderList[j]->get_local_attribute()) {
@@ -1987,7 +1987,7 @@ void BorderDatabase::reassign_mesh_attributes (ParMesh *pmesh)
 
 void BorderDatabase::print()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < borderList.size()) {
       borderList[i]->print();
       i++;
@@ -1996,7 +1996,7 @@ void BorderDatabase::print()
 
 BorderDatabase::~BorderDatabase()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < borderList.size()) {
       delete borderList[i];
       i++;

@@ -805,7 +805,7 @@ PetscErrorCode load_project_file (const char *filename, struct projectData *data
    int lineIterationMax,lineRefinementTolerance,lineSolutionTolerance,lineRefinementVariable,lineImpedanceDefinition;
    int lineRefinementFrequency=0;
    int i;
-   long unsigned int j;
+   size_t j;
    double x,y;
    int pointsPerDecade;
    double start,stop,step,frequency;

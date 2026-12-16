@@ -62,7 +62,7 @@ class inputFile
       bool checkVersion (std::string, std::string);
       void print ();
       bool findBlock (int, int, int *, int *, std::string, std::string, bool);
-      unsigned long int get_size () {return lineNumberList.size();}
+      size_t get_size () {return lineNumberList.size();}
       int get_lineNumber (int i) {return lineNumberList[i];}
       int get_first_lineNumber ();
       int get_last_lineNumber();

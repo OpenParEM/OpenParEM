@@ -67,8 +67,8 @@ public:
         unknown=0;
     }
 
-    long unsigned int line,polyline,rectangle,polycircle;                           // polywire objects
-    long unsigned int extrude,merge,subtract;                                       // operation objects
-    long unsigned int vertex,edge,wire,face,solid,compsolid,compound,shell,unknown; // general AIS shapes
+    size_t line,polyline,rectangle,polycircle;                           // polywire objects
+    size_t extrude,merge,subtract;                                       // operation objects
+    size_t vertex,edge,wire,face,solid,compsolid,compound,shell,unknown; // general AIS shapes
 };
 #endif // OBJECTCOUNTS_H

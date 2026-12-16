@@ -28,14 +28,14 @@ class SportNumbers
 {
 public:
     SportNumbers();
-    void add (long unsigned int);
-    void remove (long unsigned int);
-    bool isAssigned (long unsigned int);
+    void add (size_t);
+    void remove (size_t);
+    bool isAssigned (size_t);
     bool isStartWith1 ();
     bool isContiguous ();
     bool hasDuplicates ();
     void clear ();
-    long unsigned int next ();
+    size_t next ();
     void print ();
 
 private:

@@ -50,7 +50,7 @@ public:
         }
     }
 
-    void nullify (long unsigned int index)
+    void nullify (size_t index)
     {
         if (data[index]) {
             if (data[index]) {
@@ -68,7 +68,7 @@ public:
     void nullify (BaseItem *item)
     {
         if (item) {
-            long unsigned int i=0;
+            size_t i=0;
             while (i < data.size()) {
                 if (item == data[i]) {
                     nullify(i);
@@ -81,11 +81,11 @@ public:
 
     void compact ()
     {
-        long unsigned int i=0;
+        size_t i=0;
         while (i < data.size()) {
             if (!data[i]) {
                 bool found=false;
-                long unsigned int j=i+1;
+                size_t j=i+1;
                 while (j < data.size()) {
                     if (data[j]) {
                         data[i]=data[j];
@@ -111,11 +111,11 @@ public:
         currentBoundaryCount=0;
     }
 
-    long unsigned int size () {return data.size();}
-    long unsigned int count () {return currentCount;}
-    long unsigned int pathCount () {return currentPathCount;}
-    long unsigned int portCount () {return currentPortCount;}
-    long unsigned int boundaryCount () {return currentBoundaryCount;}
+    size_t size () {return data.size();}
+    size_t count () {return currentCount;}
+    size_t pathCount () {return currentPathCount;}
+    size_t portCount () {return currentPortCount;}
+    size_t boundaryCount () {return currentBoundaryCount;}
 
     // report duplicates
     void duplicateAudit () {
@@ -124,7 +124,7 @@ public:
         int i=0;
         while (i < limit) {
             if (data[i]) {
-                long unsigned int j=i+1;
+                size_t j=i+1;
                 while (j < data.size()) {
                     if (data[j]) {
                         if (data[i] == data[j]) {
@@ -142,11 +142,11 @@ public:
     void crossDuplicateAudit (ItemVector *itemVector)
     {
         std::cout << "   missing entries:" << std::endl; std::cout.flush();
-        long unsigned int i=0;
+        size_t i=0;
         while (i < data.size()) {
             if (data[i]) {
                 bool found;
-                long unsigned int j=0;
+                size_t j=0;
                 while (j < itemVector->size()) {
                     if ((*itemVector)[j]) {
                         if (data[i] == (*itemVector)[j]) {
@@ -168,7 +168,7 @@ public:
     void selectedItemAudit (Handle(AIS_InteractiveContext) viewerContext)
     {
         std::cout << "   unselected items:" << std::endl; std::cout.flush();
-        long unsigned int i=0;
+        size_t i=0;
         while (i < data.size()) {
             if (data[i]) {
                 if (!viewerContext->IsSelected(data[i]->getShape())) {
@@ -183,7 +183,7 @@ public:
     void itemInMapAudit (std::unordered_map<Handle(AIS_Shape), BaseItem*> *shapeToItemMap)
     {
         std::cout << "   missing entries:" << std::endl; std::cout.flush();
-        long unsigned int i=0;
+        size_t i=0;
         while (i < data.size()) {
             if (data[i]) {
                 bool found=false;
@@ -203,16 +203,16 @@ public:
         }
     }
 
-    BaseItem* operator[](long unsigned int index) {
+    BaseItem* operator[](size_t index) {
         return data[index];
     }
 
 private:
     std::vector<BaseItem *> data;
-    long unsigned int currentCount;          // number of non-void entries
-    long unsigned int currentPathCount;
-    long unsigned int currentPortCount;
-    long unsigned int currentBoundaryCount;
+    size_t currentCount;          // number of non-void entries
+    size_t currentPathCount;
+    size_t currentPortCount;
+    size_t currentBoundaryCount;
 };
 
 class ItemTracker : public QObject
@@ -245,7 +245,7 @@ public:
     {
         if (showTracking) {std::cout << "ItemTracker::isValidShow" << std::endl; std::cout.flush();}
 
-        long unsigned int i=0;
+        size_t i=0;
         while (i < selectedItems.size()) {
             BaseItem *item=selectedItems[i];
             if (item) {
@@ -271,7 +271,7 @@ public:
     {
         if (showTracking) {std::cout << "ItemTracker::isNetValidShow" << std::endl; std::cout.flush();}
 
-        long unsigned int i=0;
+        size_t i=0;
         while (i < selectedItems.size()) {
             BaseItem *item=selectedItems[i];
             if (item) {
@@ -316,7 +316,7 @@ public:
     {
         if (hideTracking) {std::cout << "ItemTracker::isValidHide" << std::endl; std::cout.flush();}
 
-        long unsigned int i=0;
+        size_t i=0;
         while (i < selectedItems.size()) {
             BaseItem *item=selectedItems[i];
             if (item) {
@@ -342,7 +342,7 @@ public:
     {
         if (hideTracking) {std::cout << "ItemTracker::isNetValidHide" << std::endl; std::cout.flush();}
 
-        long unsigned int i=0;
+        size_t i=0;
         while (i < selectedItems.size()) {
             BaseItem *item=selectedItems[i];
             if (item) {
@@ -397,7 +397,7 @@ public:
     void refreshSelectedItems ()
     {
         viewerContext->ClearSelected(Standard_False);
-        long unsigned int i=0;
+        size_t i=0;
         while (i < selectedItems.size()) {
             if (selectedItems[i]) {
                 SelectShape(selectedItems[i]->getShape());
@@ -422,7 +422,7 @@ public:
         if (!item) return;
 
         // see if the item is already selected
-        long unsigned int i=0;
+        size_t i=0;
         while (i < selectedItems.size()) {
             if (item == selectedItems[i]) {
                 SelectShape(item->getShape());
@@ -452,7 +452,7 @@ public:
             // select the linked items for paths
             PathItem *pathItem=dynamic_cast<PathItem *>(item);
             if (pathItem) {
-                long unsigned int i=0;
+                size_t i=0;
                 while (i < pathItem->linkedItems_size()) {
                     if (pathItem->get_linkedItem(i)) {
                         if (!pathItem->get_linkedItem(i)->getShape().IsNull()) {
@@ -509,7 +509,7 @@ public:
     {
         if (selectTracking) {std::cout << "ItemTracker::hasSelectedItems" << std::endl; std::cout.flush();}
 
-        long unsigned int i=0;
+        size_t i=0;
         while (i < selectedItems.size()) {
             if (selectedItems[i] && selectedItems[i]->get_itemType() == itemType) return true;
             i++;
@@ -527,7 +527,7 @@ public:
     {
         if (unselectTracking) {std::cout << "ItemTracker::unselectAllItems" << std::endl; std::cout.flush();}
 
-        long unsigned int i=0;
+        size_t i=0;
         while (i < selectedItems.size()) {
             unselectItem(i);
             i++;
@@ -552,7 +552,7 @@ public:
         }
     }
 
-    void unselectItem (BaseItem *item, long unsigned int index)
+    void unselectItem (BaseItem *item, size_t index)
     {
         if (unselectTracking) {std::cout << "ItemTracker::unselectItem" << std::endl; std::cout.flush();}
 
@@ -574,7 +574,7 @@ public:
         }
     }
 
-    void unselectItem (long unsigned int index)
+    void unselectItem (size_t index)
     {
         if (unselectTracking) {std::cout << "ItemTracker::unselectItem" << std::endl; std::cout.flush();}
 
@@ -606,7 +606,7 @@ public:
         if (selectedItems.size() == 0) return false;
 
         // only top-level drawing items can be deleted
-        long unsigned int i=0;
+        size_t i=0;
         while (i < selectedItems.size()) {
             DrawingItem *drawingItem=dynamic_cast<DrawingItem *>(selectedItems[i]);
             if (drawingItem && drawingItem->is_drawing()) {
@@ -655,9 +655,9 @@ public:
         shapeToItemMap.clear();
     }
 
-    long unsigned int getSelectedItemsSize () {return selectedItems.size();}
-    BaseItem* getSelectedItem (long unsigned int i) {return selectedItems[i];}
-    long unsigned int getSelectedItemsCount () {return selectedItems.count();}
+    size_t getSelectedItemsSize () {return selectedItems.size();}
+    BaseItem* getSelectedItem (size_t i) {return selectedItems[i];}
+    size_t getSelectedItemsCount () {return selectedItems.count();}
     void compactSelectedItems () {selectedItems.compact();}
 
     void printStats () {

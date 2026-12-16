@@ -640,11 +640,11 @@ int eigensolve (struct projectData *projData, int use_initial_guess, double freq
    //SVD svd;
    PetscReal tol;
    double pi,ko;
-   long int TtHeight,TtWidth,TtSparseWidth;   // PetscInt
-   long int GHeight,GWidth,GSparseWidth;
-   long int GTHeight,GTWidth,GTSparseWidth;   // transpose of G
-   long int TzHeight,TzWidth,TzSparseWidth;
-   long int SzHeight,SzWidth,SzSparseWidth;
+   PetscInt TtHeight,TtWidth,TtSparseWidth;   // PetscInt
+   PetscInt GHeight,GWidth,GSparseWidth;
+   PetscInt GTHeight,GTWidth,GTSparseWidth;   // transpose of G
+   PetscInt TzHeight,TzWidth,TzSparseWidth;
+   PetscInt SzHeight,SzWidth,SzSparseWidth;
    double *Et_re_dof=NULL,*Et_im_dof=NULL,*Ez_re_dof=NULL,*Ez_im_dof=NULL;
    size_t Et_re_count,Et_im_count,Ez_re_count,Ez_im_count;
    PetscScalar *dof;

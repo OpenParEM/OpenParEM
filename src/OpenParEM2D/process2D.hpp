@@ -51,7 +51,7 @@ class Result
       float final_error;
       float elapsed_time;
       bool modalImpedanceCalculation;
-      long unsigned int modeCount;
+      size_t modeCount;
       vector<complex<double>> gamma;
       vector<complex<double>> impedance;
       vector<complex<double>> voltage;
@@ -74,12 +74,12 @@ class Result
       void push_current (complex<double> a) {current.push_back(a);}
       void push_Pz (complex<double> a) {Pz.push_back(a);}
       bool get_modalImpedanceCalculation() {return modalImpedanceCalculation;}
-      long unsigned int get_modeCount() {return modeCount;}
-      complex<double> get_gamma (double, unsigned long int);
-      complex<double> get_impedance (double, unsigned long int);
-      complex<double> get_voltage (double, unsigned long int);
-      complex<double> get_current (double, unsigned long int);
-      complex<double> get_Pz (double, unsigned long int);
+      size_t get_modeCount() {return modeCount;}
+      complex<double> get_gamma (double, size_t);
+      complex<double> get_impedance (double, size_t);
+      complex<double> get_voltage (double, size_t);
+      complex<double> get_current (double, size_t);
+      complex<double> get_Pz (double, size_t);
       void print();
 };
 
@@ -92,10 +92,10 @@ class ResultDatabase
       bool loadResults (const char *);
       bool is_populated() {if (resultList.size() > 0) return true; return false;}
       complex<double> get_gamma(double, int);
-      complex<double> get_impedance(double, long unsigned int);
-      complex<double> get_voltage(double, long unsigned int);
-      complex<double> get_current(double, long unsigned int);
-      complex<double> get_Pz(double, long unsigned int);
+      complex<double> get_impedance(double, size_t);
+      complex<double> get_voltage(double, size_t);
+      complex<double> get_current(double, size_t);
+      complex<double> get_Pz(double, size_t);
       void print();
 };
 
@@ -103,7 +103,7 @@ class EMfield
 {
    private:
       double frequency;
-      unsigned long int mode;
+      size_t mode;
       double x,y;
       complex<double> Ex,Ey,Ez,Hx,Hy,Hz;
    public:
@@ -117,7 +117,7 @@ class EMfield
       void set_Hx (complex<double> Hx_) {Hx=Hx_;}
       void set_Hy (complex<double> Hy_) {Hy=Hy_;}
       void set_Hz (complex<double> Hz_) {Hz=Hz_;}
-      bool get_EMfield (string, double, unsigned long int, double, double, double *);
+      bool get_EMfield (string, double, size_t, double, double, double *);
       void print();
 };
 
@@ -129,7 +129,7 @@ class EMfieldDatabase
       ~EMfieldDatabase();
       bool loadEMfields (const char *);
       bool is_populated() {if (EMfieldList.size() > 0) return true; return false;}
-      bool get_EMfield (string, double, unsigned long int, double, double, double *);
+      bool get_EMfield (string, double, size_t, double, double, double *);
       void print();
 };
 
@@ -151,7 +151,7 @@ class TestCase
       double threshold;             // for testFunction "lessthan"
       bool passed;
       bool evaluated;
-      long unsigned int index;      // for sorting
+      size_t index;      // for sorting
    public:
       void errorEvaluation (bool);
       void set_name (string name_) {name=name_;}
@@ -167,19 +167,19 @@ class TestCase
       void set_threshold (double threshold_) {threshold=threshold_;}
       void set_passed (bool passed_) {passed=passed_;}
       void set_evaluated (bool evaluated_) {evaluated=evaluated_;}
-      void set_index(long unsigned int i) {index=i;}
+      void set_index(size_t i) {index=i;}
       string get_testFunction() {return testFunction;}
       double get_error_or_tolerance();
       bool get_evaluated() {return evaluated;}
       bool get_passed() {return passed;}
-      long unsigned int get_index() {return index;}
+      size_t get_index() {return index;}
       void evaluate(ResultDatabase *, EMfieldDatabase *);
       void show_evaluation(ostream *);
       void print();
       void printAllFormatted();
       void print_as_testcase();
-      void audit(string, string, unsigned long int *, unsigned long int *, unsigned long int *, unsigned long int *,
-                 double *, double *, double *, unsigned long int *, unsigned long int);
+      void audit(string, string, size_t *, size_t *, size_t *, size_t *,
+                 double *, double *, double *, size_t *, size_t);
       void trim_error();
 };
 

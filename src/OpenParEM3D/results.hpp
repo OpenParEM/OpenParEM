@@ -105,7 +105,7 @@ class Result
       void save (ostream *, struct projectData *, int);
       void saveFormatted (ostream *, double, double, double, double, double, double *, double);
       void saveCSV (ostream *, struct projectData *, double);
-      void save_result_component (ofstream *, const char *, int, int *, const char *, long unsigned int);
+      //void save_result_component (ofstream *, const char *, int, int *, const char *, size_t);
       bool get_isRefined () {return isRefined;}
       bool get_isConverged () {return isConverged;}
       bool get_hasRadiation () {return hasRadiation;}

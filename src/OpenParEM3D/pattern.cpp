@@ -373,7 +373,7 @@ void OPEMpoint::save (std::ostream *out, double area)
 // OPEMtriangle
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-OPEMtriangle::OPEMtriangle (long unsigned int a_, long unsigned int b_, long unsigned int c_)
+OPEMtriangle::OPEMtriangle (size_t a_, size_t b_, size_t c_)
 {
    a=a_;
    b=b_;
@@ -400,7 +400,7 @@ void OPEMtriangle::copy (OPEMtriangle *t)
    area=t->area;
 }
 
-bool OPEMtriangle::has_point_index (long unsigned int index)
+bool OPEMtriangle::has_point_index (size_t index)
 {
    if (a == index) return true;
    if (b == index) return true;
@@ -488,7 +488,7 @@ bool OPEMtriangle::is_matched ()
 
 // return false if an unmatched edge still exists
 // return true if all edges are matched
-bool OPEMtriangle::has_shared_edge (OPEMtriangle *t, long unsigned int index, long unsigned int t_index)
+bool OPEMtriangle::has_shared_edge (OPEMtriangle *t, size_t index, size_t t_index)
 {
    // check to see if this triangle is already matched from prior operations
    if (is_matched()) return true;
@@ -574,7 +574,7 @@ Sphere* Sphere::clone ()
    b->radius=radius;
    b->center.copy(&center);
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       OPEMpoint *point=new OPEMpoint();
       point->copy(pointList[i]);
@@ -609,7 +609,7 @@ void Sphere::pushOPEMpoint (double x, double y, double z)
    pointList.push_back(point);
 }
 
-void Sphere::pushOPEMtriangle (long unsigned int a, long unsigned int b, long unsigned int c)
+void Sphere::pushOPEMtriangle (size_t a, size_t b, size_t c)
 {
    OPEMtriangle *triangle=new OPEMtriangle (a,b,c);
    triangleList.push_back(triangle);
@@ -654,10 +654,10 @@ void Sphere::create ()
    pushOPEMtriangle(7,2,11);
 }
 
-long unsigned int Sphere::get_index (OPEMpoint *a)
+size_t Sphere::get_index (OPEMpoint *a)
 {
    // see if the point already exists
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       if (pointList[i]->is_match(a)) {
          delete a;
@@ -672,13 +672,13 @@ long unsigned int Sphere::get_index (OPEMpoint *a)
    return pointList.size()-1;
 }
 
-void Sphere::refine (long unsigned int iterations)
+void Sphere::refine (size_t iterations)
 {
-   long unsigned int k=0;
+   size_t k=0;
    while (k < iterations) {
 
-      long unsigned int listSize=triangleList.size();
-      long unsigned int i=0;
+      size_t listSize=triangleList.size();
+      size_t i=0;
       while (i < listSize) {
 
          // corners of the triangle
@@ -697,9 +697,9 @@ void Sphere::refine (long unsigned int iterations)
          ca->normalize(radius);
 
          // indices to the midpoints
-         long unsigned int index_ab=get_index(ab);
-         long unsigned int index_bc=get_index(bc);
-         long unsigned int index_ca=get_index(ca);
+         size_t index_ab=get_index(ab);
+         size_t index_bc=get_index(bc);
+         size_t index_ca=get_index(ca);
 
          // new triangles
          pushOPEMtriangle(index_ab,triangleList[i]->get_b(),index_bc);
@@ -722,12 +722,12 @@ void Sphere::refine (long unsigned int iterations)
 void Sphere::findNeighbors ()
 {
    // loop through all the triangles
-   long unsigned int i=0;
+   size_t i=0;
    while (i < triangleList.size()-1) {
       // skip if the triangle is already matched up with neighbors
       if (! triangleList[i]->is_matched()) {
          // loop through the remaining triangles
-         long unsigned int j=i+1;
+         size_t j=i+1;
          while (j < triangleList.size()) {
             // match and check if done with this triangle
             if (triangleList[i]->has_shared_edge(triangleList[j],i,j)) break;
@@ -741,7 +741,7 @@ void Sphere::findNeighbors ()
 void Sphere::checkNeighbors ()
 {
    std::cout << "Sphere::checkNeighbors:" << std::endl;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < triangleList.size()) {
       if (! triangleList[i]->is_matched()) {
          std::cout << "Unmatched triangle:" << std::endl;
@@ -754,7 +754,7 @@ void Sphere::checkNeighbors ()
 void Sphere::allocateAreasToPoints ()
 {
    // allocate the list and initialize
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       areaList.push_back(0);
       i++;
@@ -793,7 +793,7 @@ void Sphere::allocateAreasToPoints ()
 
 void Sphere::setMetrics ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < triangleList.size()) {
       triangleList[i]->set_metrics(&center,radius,&pointList);
       i++;
@@ -803,7 +803,7 @@ void Sphere::setMetrics ()
 double Sphere::getTotalArea ()
 {
    double total=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < triangleList.size()) {
       total+=triangleList[i]->get_area();
       i++;
@@ -816,7 +816,7 @@ double Sphere::getMaxAbsValue (std::string quantity)
    if (quantity.compare("") == 0) return -DBL_MAX;
 
    double maxAbsValue=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       std::complex<double> fieldValue=pointList[i]->get_fieldValue(quantity);
 
@@ -839,7 +839,7 @@ std::complex<double> Sphere::getMaxValue (std::string quantity)
    if (quantity.compare("") == 0) return std::complex<double>(-DBL_MAX,-DBL_MAX);
 
    std::complex<double> maxValue=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       std::complex<double> fieldValue=pointList[i]->get_fieldValue(quantity);
       if (quantity.compare("G") == 0) {
@@ -858,7 +858,7 @@ std::complex<double> Sphere::getMaxValue (std::string quantity)
 std::complex<double> Sphere::getRadiatedPower ()
 {
    std::complex<double> radiatedPower=0;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       radiatedPower+=pointList[i]->get_power()*areaList[i];
       i++;
@@ -898,7 +898,7 @@ void Sphere::createPatternMesh (struct projectData *projData, double totalArea, 
    if (rank == 0) {
 
       // pre-fill with an error condition
-      long unsigned int j=0;
+      size_t j=0;
       while (j < pointList.size()) {
          vertexValues.push_back(-DBL_MAX);
          j++;
@@ -1013,7 +1013,7 @@ void Sphere::createPatternMesh (struct projectData *projData, double totalArea, 
       mfem::Mesh *mesh=new mfem::Mesh(2,pointList.size(),triangleList.size(),0,3);
 
       // apply the values to the pattern
-      long unsigned int i=0;
+      size_t i=0;
       while (i < vertexValues.size()) {
 
          double scaleValue=vertexValues[i];
@@ -1124,9 +1124,9 @@ void Sphere::createPatternMesh (struct projectData *projData, double totalArea, 
 void Sphere::calculateAngularResolution ()
 {
    angularResolution=DBL_MAX;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()-1) {
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (j < pointList.size()-1) {
          double angle=pointList[i]->get_angle(pointList[j],&center);
          if (abs(angle) < angularResolution) angularResolution=abs(angle);
@@ -1144,7 +1144,7 @@ void Sphere::calculateAngularResolution ()
 double Sphere::calculateIsotropicGain (std::complex<double> acceptedPower, double totalArea)
 {
    double gain=-DBL_MAX;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       // point value
       std::complex<double> gaini=pointList[i]->get_power()/(acceptedPower/totalArea);
@@ -1161,7 +1161,7 @@ double Sphere::calculateIsotropicGain (std::complex<double> acceptedPower, doubl
 double Sphere::calculateDirectivity (std::complex<double> radiatedPower, double totalArea)
 {
    double directivity=-DBL_MAX;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       // point value
       std::complex<double> directivityi=pointList[i]->get_power()/(radiatedPower/totalArea);
@@ -1185,7 +1185,7 @@ void Sphere::print ()
       std::cout << "      radius=" << radius << std::endl;
       std::cout << "      center=(" << center.get_x() << "," << center.get_y() << "," << center.get_z() << ")" << std::endl;
       std::cout << "      pointList=" << &pointList << std::endl;
-      long unsigned int i=0;
+      size_t i=0;
       while (i < pointList.size()) {
          pointList[i]->print();
          i++;
@@ -1200,7 +1200,7 @@ void Sphere::save (std::ostream *out)
 
    *out << "#3D pattern" << std::endl;
    if (pointList.size() > 0) pointList[0]->saveHeader(out,areaList[0]);
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       pointList[i]->save(out,areaList[i]);
       i++;
@@ -1211,7 +1211,7 @@ void Sphere::save (std::ostream *out)
 
 Sphere::~Sphere ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       if (pointList[i]) delete pointList[i];
       pointList[i]=nullptr;
@@ -1264,7 +1264,7 @@ Circle* Circle::clone ()
    b->rotation=rotation;
    b->nPoints=nPoints;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
 
       OPEMpoint *point=new OPEMpoint();
@@ -1537,7 +1537,7 @@ void Circle::createPatternMesh (struct projectData *projData, double totalArea, 
    std::vector<double> vertexValues;
 
    // loop for each point
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
 
       std::complex<double> fieldValue=pointList[i]->get_fieldValue(quantity);
@@ -1755,7 +1755,7 @@ bool Circle::createReport (struct projectData *projData, std::string quantity1, 
 
       // quantity1
 
-      long unsigned int i=0;
+      size_t i=0;
       while (i < pointList.size()) {
 
          // unrotated coordinates in the x-y plane
@@ -2141,7 +2141,7 @@ bool Circle::createReport (struct projectData *projData, std::string quantity1, 
 void Circle::calculateAngularResolution ()
 {
    angularResolution=DBL_MAX;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       OPEMpoint *next;
       if (i == pointList.size()-1) next=pointList[0];
@@ -2157,7 +2157,7 @@ void Circle::calculateAngularResolution ()
 double Circle::calculateIsotropicGain (std::complex<double> acceptedPower, double totalArea)
 {
    double gain=-DBL_MAX;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       // point value
       std::complex<double> gaini=pointList[i]->get_power()/(acceptedPower/totalArea);
@@ -2174,7 +2174,7 @@ double Circle::calculateIsotropicGain (std::complex<double> acceptedPower, doubl
 double Circle::calculateDirectivity (std::complex<double> radiatedPower, double totalArea)
 {
    double directivity=-DBL_MAX;
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       // point value
       std::complex<double> directivityi=pointList[i]->get_power()/(radiatedPower/totalArea);
@@ -2212,7 +2212,7 @@ void Circle::print (PetscMPIInt rank_)
       std::cout << "      nPoints=" << nPoints << std::endl;
       std::cout << "      xyzList=" << &xyzList << std::endl;
       std::cout << "      pointList=" << &pointList << std::endl;
-      long unsigned int i=0;
+      size_t i=0;
       while (i < pointList.size()) {
          pointList[i]->print();
          i++;
@@ -2231,7 +2231,7 @@ void Circle::save (std::ostream *out)
         << ", latitude=" << latitude*180/M_PI << "(deg)"
         << ", rotation=" << rotation*180/M_PI << "(deg)" << std::endl;
    if (pointList.size() > 0) pointList[0]->saveHeader(out,0);
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       pointList[i]->save(out,0);
       i++;
@@ -2242,7 +2242,7 @@ void Circle::save (std::ostream *out)
 
 Circle::~Circle ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < pointList.size()) {
       if (pointList[i]) delete pointList[i];
       pointList[i]=nullptr;
@@ -2660,7 +2660,7 @@ void PatternDatabase::addPattern (double frequency, int Sport, int iteration, st
    patternList.push_back(pattern);
 
    // make the prior iteration inactive
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       if (patternList[i]->is_prior_version(pattern)) patternList[i]->set_inactive();
       i++;
@@ -2690,7 +2690,7 @@ void PatternDatabase::addPattern (double frequency, int Sport, int iteration, st
          found=false;
          i=0;
          while (i < unique_frequencies.size()-1) {
-            long unsigned int j=i+1;
+            size_t j=i+1;
             while (j < unique_frequencies.size()) {
                if (unique_frequencies[j] < unique_frequencies[i]) {
                   found=true;
@@ -2708,7 +2708,7 @@ void PatternDatabase::addPattern (double frequency, int Sport, int iteration, st
 
 Pattern* PatternDatabase::get_Pattern (double frequency, int Sport)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < patternList.size()) {
       if (patternList[i]->is_active() &&
           patternList[i]->get_Sport() == Sport &&
@@ -2720,7 +2720,7 @@ Pattern* PatternDatabase::get_Pattern (double frequency, int Sport)
 
 void PatternDatabase::calculateTotalArea (double frequency, int iteration)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       if (patternList[i]->is_match(frequency,iteration)) patternList[i]->calculateTotalArea();
       i++;
@@ -2729,7 +2729,7 @@ void PatternDatabase::calculateTotalArea (double frequency, int iteration)
 
 void PatternDatabase::calculateRadiatedPower (double frequency, int iteration)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       if (patternList[i]->is_match(frequency,iteration)) patternList[i]->calculateRadiatedPower();
       i++;
@@ -2738,7 +2738,7 @@ void PatternDatabase::calculateRadiatedPower (double frequency, int iteration)
 
 void PatternDatabase::calculateIsotropicGain (double frequency, int iteration)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       if (patternList[i]->is_match(frequency,iteration)) {
          patternList[i]->calculateIsotropicGain();
@@ -2749,7 +2749,7 @@ void PatternDatabase::calculateIsotropicGain (double frequency, int iteration)
 
 void PatternDatabase::calculateDirectivity (double frequency, int iteration)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       if (patternList[i]->is_match(frequency,iteration)) {
          patternList[i]->calculateDirectivity();
@@ -2760,7 +2760,7 @@ void PatternDatabase::calculateDirectivity (double frequency, int iteration)
 
 void PatternDatabase::calculateRadiationEfficiency (double frequency, int iteration)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       if (patternList[i]->is_match(frequency,iteration)) {
          patternList[i]->calculateRadiationEfficiency();
@@ -2773,7 +2773,7 @@ void PatternDatabase::calculateRadiationEfficiency (double frequency, int iterat
 Circle* PatternDatabase::get_circle (double frequency, int Sport, int iteration, Circle *a)
 {
    Circle *circle=nullptr;
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       if (patternList[i]->is_match(frequency,Sport,iteration) && patternList[i]->is_match(a)) {
          circle=patternList[i]->get_circle();
@@ -2788,7 +2788,7 @@ Circle* PatternDatabase::get_circle (double frequency, int Sport, int iteration,
 Sphere* PatternDatabase::get_sphere (double frequency, int Sport, int iteration, Sphere *a)
 {
    Sphere *sphere=nullptr;
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       if (patternList[i]->is_match(frequency,Sport,iteration)) {
          sphere=patternList[i]->get_sphere();
@@ -2803,7 +2803,7 @@ Sphere* PatternDatabase::get_sphere (double frequency, int Sport, int iteration,
 void PatternDatabase::populate_sphere (double frequency, int Sport, int iteration)
 {
    Pattern *pattern=nullptr;
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       pattern=patternList[i];
       if (pattern->is_3D() && pattern->is_match(frequency,Sport,iteration)) break;
@@ -2825,7 +2825,7 @@ void PatternDatabase::populate_sphere (double frequency, int Sport, int iteratio
 
 void PatternDatabase::saveParaView (struct projectData *projData, double frequency, int iteration)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       patternList[i]->set_hasSavedSphere(false);
       patternList[i]->set_hasSavedCircle(false);
@@ -2844,7 +2844,7 @@ double PatternDatabase::get_gain (double frequency, int Sport, int iteration)
 {
    std::string quantity="G";
    double gain=-DBL_MAX;
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       if (patternList[i]->is_match(frequency,Sport,iteration,quantity)) {
          gain=patternList[i]->get_gain();
@@ -2859,7 +2859,7 @@ double PatternDatabase::get_directivity (double frequency, int Sport, int iterat
 {
    std::string quantity="D";
    double directivity=-DBL_MAX;
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       if (patternList[i]->is_match(frequency,Sport,iteration,quantity)) {
          directivity=patternList[i]->get_directivity();
@@ -2875,7 +2875,7 @@ double PatternDatabase::get_radiationEfficiency (double frequency, int Sport, in
    std::string quantityG="G";
    std::string quantityD="D";
    double radiationEfficiency=-DBL_MAX;
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       if (patternList[i]->is_match(frequency,Sport,iteration,quantityG)) {
          radiationEfficiency=patternList[i]->get_radiationEfficiency();
@@ -2898,7 +2898,7 @@ bool PatternDatabase::saveCSV (struct projectData *projData, std::vector<double>
    MPI_Comm_rank(PETSC_COMM_WORLD, &rank);
    MPI_Comm_size(PETSC_COMM_WORLD, &size);
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       patternList[i]->set_hasSavedSphere(false);
       patternList[i]->set_hasSavedCircle(false);
@@ -2949,9 +2949,9 @@ bool PatternDatabase::saveCSV (struct projectData *projData, std::vector<double>
 
       int Sport=1;
       while (Sport <= SportCount) {
-         long unsigned int j=0;
+         size_t j=0;
          while (j < unique_frequencies->size()) {
-            long unsigned int k=0;
+            size_t k=0;
             while (k < patternList.size()) {
                bool found=false;
                if (patternList[k]->is_3D() && patternList[k]->is_match((*unique_frequencies)[j],Sport,quantityG)) found=true;
@@ -3051,12 +3051,12 @@ bool PatternDatabase::loadCSV (std::string filename, struct projectData *projDat
 
 void PatternDatabase::reset ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < patternList.size()) {
       if (patternList[i]) {
          Sphere *sphere=patternList[i]->get_sphere();
          if (sphere) {
-            long unsigned int j=i+1;
+            size_t j=i+1;
             while (j < patternList.size()) {
                if (patternList[j]->get_sphere() == sphere) patternList[j]->set_sphere(nullptr);
                j++;
@@ -3065,7 +3065,7 @@ void PatternDatabase::reset ()
 
          Circle *circle=patternList[i]->get_circle();
          if (circle) {
-            long unsigned int j=i+1;
+            size_t j=i+1;
             while (j < patternList.size()) {
                if (patternList[j]->get_circle() == circle) patternList[j]->set_circle(nullptr);
                j++;
@@ -3086,7 +3086,7 @@ void PatternDatabase::print (PetscMPIInt rank)
       std::cout << "PatternDatabase: " << this << std::endl;
    }
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       patternList[i]->print(rank);
       i++;
@@ -3109,7 +3109,7 @@ void PatternDatabase::save (struct projectData *projData)
       out.open(ss.str().c_str(),std::ofstream::out);
       if (!out.is_open()) return;
 
-      long unsigned int i=0;
+      size_t i=0;
       while (i < patternList.size()) {
          patternList[i]->save(&out);
          i++;
@@ -3150,7 +3150,7 @@ void PatternDatabase::save_as_test (std::string testFilename, struct projectData
 
    if (rank == 0) out << "# PatternDatabase::save_as_test" << std::endl;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < unique_frequencies.size()) {
       int j=0;
       while (j < SportCount) {
@@ -3169,7 +3169,7 @@ void PatternDatabase::save_as_test (std::string testFilename, struct projectData
 
 PatternDatabase::~PatternDatabase ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i< patternList.size()) {
       if (patternList[i]) delete patternList[i];
       patternList[i]=nullptr;

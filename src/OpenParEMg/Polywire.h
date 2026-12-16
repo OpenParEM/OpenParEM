@@ -108,8 +108,8 @@ public:
     bool getReverseExtrusionDirection () {return reverseExtrusionDirection;}
 
     virtual void save (std::ofstream *, QString, int) = 0;
-    virtual bool load (std::vector<std::string> &inputData, long unsigned int,
-                      long unsigned int, std::string& name, ObjectCounts *objectCounts) = 0;
+    virtual bool load (std::vector<std::string> &inputData, size_t,
+                      size_t, std::string& name, ObjectCounts *objectCounts) = 0;
 
     virtual void print () = 0;
 
@@ -126,7 +126,7 @@ protected:
     bool hasArrows;                                 // draw arrows for paths
 
     bool drawEnable;                                // flag for enabling drawing objects
-    long unsigned int editIndex;                    // index into a completed shape outline for stretching
+    size_t editIndex;                    // index into a completed shape outline for stretching
     bool reverseExtrusionDirection;                 // to line up with the direction selected using the LengthInputForm
 };
 
@@ -162,8 +162,8 @@ public:
     void shift (gp_Pnt &pnt1, gp_Pnt &pnt2) override;
     QString getName (ObjectCounts *objectCounts) override;
     void save (std::ofstream *, QString, int) override;
-    bool load (std::vector<std::string> &inputData, long unsigned int,
-              long unsigned int, std::string& name, ObjectCounts *objectCounts) override;
+    bool load (std::vector<std::string> &inputData, size_t,
+              size_t, std::string& name, ObjectCounts *objectCounts) override;
     void print () override;
 };
 
@@ -208,8 +208,8 @@ public:
     void reverseOrder () override;
     QString getName (ObjectCounts *objectCounts) override;
     void save (std::ofstream *, QString, int) override;
-    bool load (std::vector<std::string> &inputData, long unsigned int,
-              long unsigned int, std::string& name, ObjectCounts *objectCounts) override;
+    bool load (std::vector<std::string> &inputData, size_t,
+              size_t, std::string& name, ObjectCounts *objectCounts) override;
     void print () override;
 private:
     bool checkIntersection;
@@ -273,8 +273,8 @@ public:
     Handle(AIS_Shape) get_AIS_Shape () override;
     QString getName (ObjectCounts *objectCounts) override;
     void save (std::ofstream *, QString, int) override;
-    bool load (std::vector<std::string> &inputData, long unsigned int,
-              long unsigned int, std::string& name, ObjectCounts *objectCounts) override;
+    bool load (std::vector<std::string> &inputData, size_t,
+              size_t, std::string& name, ObjectCounts *objectCounts) override;
     void print () override;
 private:
     gp_Vec u,v;
@@ -344,8 +344,8 @@ public:
     Handle(AIS_Shape) get_AIS_Shape () override;
     QString getName (ObjectCounts *objectCounts) override;
     void save (std::ofstream *, QString, int) override;
-    bool load (std::vector<std::string> &inputData, long unsigned int,
-              long unsigned int, std::string& name, ObjectCounts *objectCounts) override;
+    bool load (std::vector<std::string> &inputData, size_t,
+              size_t, std::string& name, ObjectCounts *objectCounts) override;
     void print () override;
 private:
     bool centerPointSet;

@@ -214,7 +214,7 @@ void printSummary(double frequency, ResultDatabase *resultDatabase, int iteratio
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"          mode     frequency           er,eff       alpha,dB/m  beta/1000,rad/m          beta/ko         Zo(real)         Zo(imag)\n");
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"         -------------------------------------------------------------------------------------------------------------------------\n");
 
-   long unsigned int mode=0;
+   size_t mode=0;
    while (mode < result->get_modeCount()) {
       prefix(); PetscPrintf(PETSC_COMM_WORLD,"      %5ld",mode+1);
       PetscPrintf(PETSC_COMM_WORLD,"%17.8g",frequency);

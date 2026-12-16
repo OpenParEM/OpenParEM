@@ -362,7 +362,7 @@ bool TestCaseDatabase::load (const char *filename)
 
 void TestCaseDatabase::evaluate (ResultDatabase *testResultDatabase, PatternDatabase *testPatternDatabase)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       testCaseList[i]->evaluate(testResultDatabase,testPatternDatabase);
       i++;
@@ -372,7 +372,7 @@ void TestCaseDatabase::evaluate (ResultDatabase *testResultDatabase, PatternData
 void TestCaseDatabase::print_as_testcase ()
 {
    cout << "# TestCaseDatabase::print_as_testcase" << endl;
-   unsigned long int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       testCaseList[i]->print_as_testcase();
       i++;
@@ -381,7 +381,7 @@ void TestCaseDatabase::print_as_testcase ()
 
 void TestCaseDatabase::printAllFormatted()
 {
-   unsigned long int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       testCaseList[i]->printAllFormatted();
       i++;
@@ -391,10 +391,10 @@ void TestCaseDatabase::printAllFormatted()
 void TestCaseDatabase::sort(bool sort)
 {
    bool found;
-   long unsigned int index_i, index_j;
+   size_t index_i, index_j;
 
    // set up
-   long unsigned int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       testCaseList[i]->set_index(i);
       i++;
@@ -406,7 +406,7 @@ void TestCaseDatabase::sort(bool sort)
       found=true;
       while (found) {
          found=false;
-         long unsigned int j=i+1;
+         size_t j=i+1;
          while (j < testCaseList.size()) {
             index_i=testCaseList[i]->get_index();
             index_j=testCaseList[j]->get_index();
@@ -428,7 +428,7 @@ void TestCaseDatabase::show_evaluation(ostream *out)
    *out << "testVariable,testFunction,[equal:expectedValue,]foundValue,";
    *out << "[equal:error,tolerance | lessthan:threshold | greaterthan:threshold" << endl;
 
-   unsigned long int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       testCaseList[testCaseList[i]->get_index()]->show_evaluation(out);
       i++;
@@ -437,7 +437,7 @@ void TestCaseDatabase::show_evaluation(ostream *out)
 
 bool TestCaseDatabase::all_evaluated()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       if (!testCaseList[i]->get_evaluated()) return false;
       i++;
@@ -447,7 +447,7 @@ bool TestCaseDatabase::all_evaluated()
 
 bool TestCaseDatabase::all_passed()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < testCaseList.size()) {
       if (!testCaseList[i]->get_passed()) return false;
       i++;

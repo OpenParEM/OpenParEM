@@ -415,7 +415,7 @@ void Temperature::print (std::string indent)
                                              loss.get_lineNumber(),indent.c_str(),indent.c_str(),loss.get_keyword().c_str(),loss.get_lineNumber());
    }
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < frequencyList.size()) {
       frequencyList[i]->print(indent);
       i++;
@@ -448,7 +448,7 @@ bool Temperature::findFrequencyBlocks(inputFile *inputs, bool checkLimits)
 
 bool Temperature::inFrequencyBlocks(int lineNumber)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < frequencyList.size()) {
       if (frequencyList[i]->inFrequencyBlock(lineNumber)) return true;
       i++;
@@ -464,7 +464,7 @@ bool Temperature::load(std::string *indent, inputFile *inputs, bool checkInputs)
 
    if (findFrequencyBlocks(inputs, checkInputs)) fail=true;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < frequencyList.size()) {
       if (frequencyList[i]->load(indent,inputs)) fail=true;
       i++;
@@ -611,7 +611,7 @@ bool Temperature::check(std::string indent)
    }
 
    // frequency block checks
-   long unsigned int i=0;
+   size_t i=0;
    while (i < frequencyList.size()) {
 
       // single block checks
@@ -619,7 +619,7 @@ bool Temperature::check(std::string indent)
 
       // cross-block checks
       Frequency *test=get_frequency(i);
-      long unsigned int j=i+1; 
+      size_t j=i+1; 
       while (i < frequencyList.size()-1 && j < frequencyList.size()) {
          Frequency *check=get_frequency(j);
 
@@ -675,7 +675,7 @@ std::complex<double> Temperature::get_eps(double frequency_, double tolerance, s
 
       // frequency list
       bool found=false;
-      long unsigned int i=0;
+      size_t i=0;
       while (i < frequencyList.size()) {
 
          // any
@@ -778,7 +778,7 @@ double Temperature::get_mu(double frequency_, double tolerance, std::string inde
 
       // frequency list
       bool found=false;
-      long unsigned int i=0;
+      size_t i=0;
       while (i < frequencyList.size()) {
 
          // any
@@ -855,7 +855,7 @@ double Temperature::get_Rs(double frequency_, double tolerance, std::string inde
 
       // frequency list
       bool found=false;
-      long unsigned int i=0;
+      size_t i=0;
       while (i < frequencyList.size()) {
 
          // any
@@ -1005,7 +1005,7 @@ void Temperature::set_copper ()
 
 Temperature::~Temperature()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < frequencyList.size()) {
       if (frequencyList[i]) {delete frequencyList[i]; frequencyList[i]=nullptr;}
       i++;
@@ -1026,7 +1026,7 @@ void Source::print(std::string indent)
 {
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"%d: %sSource\n",startLine,indent.c_str());
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < lineNumberList.size()) {
       prefix(); PetscPrintf(PETSC_COMM_WORLD,"%d: %s%s%s\n",lineNumberList[i],indent.c_str(),indent.c_str(),lineList[i].c_str());
       i++;
@@ -1121,7 +1121,7 @@ void Material::print(std::string indent)
        prefix(); PetscPrintf(PETSC_COMM_WORLD,"%d: %s%s\n",type.get_lineNumber(),indent.c_str(),type.get_value().c_str());
    }
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < temperatureList.size()) {
       temperatureList[i]->print(indent);
       i++;
@@ -1194,7 +1194,7 @@ bool Material::findSourceBlocks(inputFile *inputs)
 
 bool Material::inTemperatureBlocks(int lineNumber)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < temperatureList.size()) {
       if (temperatureList[i]->inTemperatureBlock(lineNumber)) return true;
       i++;
@@ -1204,7 +1204,7 @@ bool Material::inTemperatureBlocks(int lineNumber)
 
 bool Material::inSourceBlocks(int lineNumber)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < sourceList.size()) {
       if (sourceList[i]->inSourceBlock(lineNumber)) return true;
       i++;
@@ -1220,7 +1220,7 @@ bool Material::load(std::string *indent, inputFile *inputs, bool checkInputs, bo
    // Temperature blocks
    if (findTemperatureBlocks(inputs, checkInputs)) fail=true;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < temperatureList.size()) {
       if (temperatureList[i]->load(indent,inputs,checkInputs)) fail=true;
       i++;
@@ -1324,14 +1324,14 @@ bool Material::check(std::string indent)
    }
 
    // temperature block checks
-   long unsigned int i=0;
+   size_t i=0;
    while (i < temperatureList.size()) {
 
       // single block checks
       if (temperatureList[i]->check(indent)) fail=true;
 
       // cross-block checks
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (i < temperatureList.size()-1 && j < temperatureList.size()) {
          if (temperatureList[i]->get_temperature()->is_any()) {
             if (temperatureList[j]->get_temperature()->is_any()) {
@@ -1368,7 +1368,7 @@ bool Material::check(std::string indent)
 // Do not interpolate or extrapolate.
 Temperature* Material::get_temperature(double temperature_, double tolerance, std::string indent)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < temperatureList.size()) {
 
       // any
@@ -1425,7 +1425,7 @@ double Material::get_Rs(double temperature_, double frequency, double tolerance,
 
 Material::~Material ()
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < temperatureList.size()) {
        if (temperatureList[i]) {delete temperatureList[i]; temperatureList[i]=nullptr;}
       i++;
@@ -1588,7 +1588,7 @@ bool MaterialDatabase::load (const char *path, const char *filename, bool checkI
 
    if (findMaterialBlocks()) fail=true;
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < materialList.size()) {
       if (materialList[i]->load(&indent, &inputs, checkInputs,isLocal)) fail=true;
       i++;
@@ -1610,7 +1610,7 @@ Material* MaterialDatabase::get(std::string name)
     size_t pos=name.rfind("_OPEM_RESERVED_");
     std::string strippedName=name.substr(0,pos);
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < materialList.size()) {
       //if (materialList[i]->get_name()->get_value().compare(name) == 0) return materialList[i];
        if (materialList[i]->get_name()->get_value().compare(strippedName) == 0) return materialList[i];
@@ -1621,7 +1621,7 @@ Material* MaterialDatabase::get(std::string name)
 
 void MaterialDatabase::print(std::string indent)
 {
-   long unsigned int i=0;
+   size_t i=0;
    while (i < materialList.size()) {
       materialList[i]->print(indent);
       i++;
@@ -1637,14 +1637,14 @@ bool MaterialDatabase::check()
       fail=true;
    }
 
-   long unsigned int i=0;
+   size_t i=0;
    while (i < materialList.size()) {
 
       // single block checks
       if (materialList[i]->check(indent)) fail=true;
 
       // cross-block checks
-      long unsigned int j=i+1;
+      size_t j=i+1;
       while (i < materialList.size()-1 && j < materialList.size()) {
          if (materialList[i]->get_name()->get_value().compare(materialList[j]->get_name()->get_value()) == 0) {
             prefix(); PetscPrintf(PETSC_COMM_WORLD,"%sERROR1092: name at line %d duplicates the name at line %d.\n",
@@ -1703,10 +1703,10 @@ bool MaterialDatabase::merge(MaterialDatabase *db, std::string indent)
    }
 
    // add the new materials while checking for duplicates
-   long unsigned int i=0;
+   size_t i=0;
    while (i < db->materialList.size()) {
       bool found=false;
-      long unsigned int j=0;
+      size_t j=0;
       while (j < materialList.size()) {
          if (! materialList[j]->get_merged()) {
             if (db->materialList[i]->get_name()->get_value().compare(materialList[j]->get_name()->get_value()) == 0) {
@@ -1735,7 +1735,7 @@ bool MaterialDatabase::merge(MaterialDatabase *db, std::string indent)
 
 void MaterialDatabase::clear ()
 {
-    long unsigned int i=0;
+    size_t i=0;
     while (i < materialList.size()) {
         if (materialList[i]) {delete materialList[i]; materialList[i]=nullptr;}
         i++;
