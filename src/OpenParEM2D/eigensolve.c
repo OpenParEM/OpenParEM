@@ -343,7 +343,6 @@ int postProcess (struct projectData *projData, char *resultsDir, EPS *eps, doubl
    PetscScalar *gamma2s;
    Vec Efield,*Efields,Hfield;
    Mat Mt,Cz,Zt,Mz,Ct;
-
    int keep,nullEigenvalueCount;
 
    prefix(); PetscPrintf(PETSC_COMM_WORLD,"         post processing ...\n");
@@ -702,25 +701,25 @@ int eigensolve (struct projectData *projData, int use_initial_guess, double freq
    }
    if (fail) return 1;
 
-   if (MPI_Bcast(&TtHeight,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&TtWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&TtSparseWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&TtHeight,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&TtWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&TtSparseWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
 
-   if (MPI_Bcast(&GHeight,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&GWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&GSparseWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&GHeight,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&GWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&GSparseWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
 
-   if (MPI_Bcast(&GTHeight,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&GTWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&GTSparseWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&GTHeight,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&GTWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&GTSparseWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
 
-   if (MPI_Bcast(&TzHeight,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&TzWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&TzSparseWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&TzHeight,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&TzWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&TzSparseWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
 
-   if (MPI_Bcast(&SzHeight,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&SzWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&SzSparseWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&SzHeight,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&SzWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&SzSparseWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
 
    if (MPI_Barrier(PETSC_COMM_WORLD)) return 1;
 

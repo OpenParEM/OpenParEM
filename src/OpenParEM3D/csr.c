@@ -81,7 +81,7 @@ PetscErrorCode hypre_getSparseWidth (hypre_ParCSRMatrix *a, PetscInt *maxSparseW
       i++;
    }
 
-   ierr=MPI_Allreduce(&sparseWidth,maxSparseWidth,1,MPI_LONG,MPI_MAX,PETSC_COMM_WORLD);
+   ierr=MPI_Allreduce(&sparseWidth,maxSparseWidth,1,MPIU_INT,MPI_MAX,PETSC_COMM_WORLD);
 
    return ierr;
 }

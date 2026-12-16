@@ -1597,11 +1597,11 @@ bool Border::exists_test_boundary_only(struct EdgeAttribute test_attribute)
 void Border::sendToRank (PetscMPIInt rank)
 {
    MPI_Send(&(boundary.border_element),1,MPI_INT,rank,2,PETSC_COMM_WORLD);
-   MPI_Send(&(boundary.boundary),1,MPI_UNSIGNED_LONG,rank,3,PETSC_COMM_WORLD);
-   MPI_Send(&(boundary.path),1,MPI_UNSIGNED_LONG,rank,4,PETSC_COMM_WORLD);
-   MPI_Send(&(boundary.segment),1,MPI_UNSIGNED_LONG,rank,5,PETSC_COMM_WORLD);
-   MPI_Send(&local_attribute,1,MPI_UNSIGNED_LONG,rank,6,PETSC_COMM_WORLD);
-   MPI_Send(&global_attribute,1,MPI_UNSIGNED_LONG,rank,7,PETSC_COMM_WORLD);
+   MPI_Send(&(boundary.boundary),1,MPI_UINT64_T,rank,3,PETSC_COMM_WORLD);
+   MPI_Send(&(boundary.path),1,MPI_UINT64_T,rank,4,PETSC_COMM_WORLD);
+   MPI_Send(&(boundary.segment),1,MPI_UINT64_T,rank,5,PETSC_COMM_WORLD);
+   MPI_Send(&local_attribute,1,MPI_UINT64_T,rank,6,PETSC_COMM_WORLD);
+   MPI_Send(&global_attribute,1,MPI_UINT64_T,rank,7,PETSC_COMM_WORLD);
    MPI_Send(&local_rank,1,MPI_INT,rank,8,PETSC_COMM_WORLD);
    MPI_Send(&(boundary.x1),1,MPI_DOUBLE,rank,9,PETSC_COMM_WORLD);
    MPI_Send(&(boundary.y1),1,MPI_DOUBLE,rank,10,PETSC_COMM_WORLD);
@@ -1609,14 +1609,14 @@ void Border::sendToRank (PetscMPIInt rank)
    MPI_Send(&(boundary.y2),1,MPI_DOUBLE,rank,12,PETSC_COMM_WORLD);
 
    size_t mode_size=mode.size();
-   MPI_Send(&mode_size,1,MPI_UNSIGNED_LONG,rank,13,PETSC_COMM_WORLD);
+   MPI_Send(&mode_size,1,MPI_UINT64_T,rank,13,PETSC_COMM_WORLD);
 
    size_t i=0;
    while (i < mode_size) {
       MPI_Send(&(mode[i].border_element),1,MPI_INT,rank,14,PETSC_COMM_WORLD);
-      MPI_Send(&(mode[i].boundary),1,MPI_UNSIGNED_LONG,rank,15,PETSC_COMM_WORLD);
-      MPI_Send(&(mode[i].path),1,MPI_UNSIGNED_LONG,rank,16,PETSC_COMM_WORLD);
-      MPI_Send(&(mode[i].segment),1,MPI_UNSIGNED_LONG,rank,17,PETSC_COMM_WORLD);
+      MPI_Send(&(mode[i].boundary),1,MPI_UINT64_T,rank,15,PETSC_COMM_WORLD);
+      MPI_Send(&(mode[i].path),1,MPI_UINT64_T,rank,16,PETSC_COMM_WORLD);
+      MPI_Send(&(mode[i].segment),1,MPI_UINT64_T,rank,17,PETSC_COMM_WORLD);
       MPI_Send(&(mode[i].x1),1,MPI_DOUBLE,rank,18,PETSC_COMM_WORLD);
       MPI_Send(&(mode[i].y1),1,MPI_DOUBLE,rank,19,PETSC_COMM_WORLD);
       MPI_Send(&(mode[i].x2),1,MPI_DOUBLE,rank,20,PETSC_COMM_WORLD);
@@ -1628,11 +1628,11 @@ void Border::sendToRank (PetscMPIInt rank)
 void Border::receiveFromRank (PetscMPIInt rank)
 {
    MPI_Recv(&(boundary.border_element),1,MPI_INT,rank,2,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
-   MPI_Recv(&(boundary.boundary),1,MPI_UNSIGNED_LONG,rank,3,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
-   MPI_Recv(&(boundary.path),1,MPI_UNSIGNED_LONG,rank,4,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
-   MPI_Recv(&(boundary.segment),1,MPI_UNSIGNED_LONG,rank,5,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
-   MPI_Recv(&local_attribute,1,MPI_UNSIGNED_LONG,rank,6,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
-   MPI_Recv(&global_attribute,1,MPI_UNSIGNED_LONG,rank,7,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+   MPI_Recv(&(boundary.boundary),1,MPI_UINT64_T,rank,3,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+   MPI_Recv(&(boundary.path),1,MPI_UINT64_T,rank,4,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+   MPI_Recv(&(boundary.segment),1,MPI_UINT64_T,rank,5,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+   MPI_Recv(&local_attribute,1,MPI_UINT64_T,rank,6,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+   MPI_Recv(&global_attribute,1,MPI_UINT64_T,rank,7,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
    MPI_Recv(&local_rank,1,MPI_INT,rank,8,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
    MPI_Recv(&(boundary.x1),1,MPI_DOUBLE,rank,9,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
    MPI_Recv(&(boundary.y1),1,MPI_DOUBLE,rank,10,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
@@ -1640,15 +1640,15 @@ void Border::receiveFromRank (PetscMPIInt rank)
    MPI_Recv(&(boundary.y2),1,MPI_DOUBLE,rank,12,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
 
    size_t mode_size;
-   MPI_Recv(&mode_size,1,MPI_UNSIGNED_LONG,rank,13,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+   MPI_Recv(&mode_size,1,MPI_UINT64_T,rank,13,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
 
    size_t i=0;
    while (i < mode_size) {
       struct EdgeAttribute new_mode;
       MPI_Recv(&(new_mode.border_element),1,MPI_INT,rank,14,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
-      MPI_Recv(&(new_mode.boundary),1,MPI_UNSIGNED_LONG,rank,15,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
-      MPI_Recv(&(new_mode.path),1,MPI_UNSIGNED_LONG,rank,16,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
-      MPI_Recv(&(new_mode.segment),1,MPI_UNSIGNED_LONG,rank,17,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+      MPI_Recv(&(new_mode.boundary),1,MPI_UINT64_T,rank,15,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+      MPI_Recv(&(new_mode.path),1,MPI_UINT64_T,rank,16,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+      MPI_Recv(&(new_mode.segment),1,MPI_UINT64_T,rank,17,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
       MPI_Recv(&(new_mode.x1),1,MPI_DOUBLE,rank,18,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
       MPI_Recv(&(new_mode.y1),1,MPI_DOUBLE,rank,19,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
       MPI_Recv(&(new_mode.x2),1,MPI_DOUBLE,rank,20,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
@@ -1889,7 +1889,7 @@ void BorderDatabase::merge ()
       int i=1;
       while (i < size) {
          size_t border_size;
-         MPI_Recv(&border_size,1,MPI_UNSIGNED_LONG,i,1,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+         MPI_Recv(&border_size,1,MPI_UINT64_T,i,1,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
 
          size_t j=2;
          while (j < border_size) {
@@ -1902,7 +1902,7 @@ void BorderDatabase::merge ()
       }
    } else {
       size_t border_size=borderList.size();
-      MPI_Send(&border_size,1,MPI_UNSIGNED_LONG,0,1,PETSC_COMM_WORLD);
+      MPI_Send(&border_size,1,MPI_UINT64_T,0,1,PETSC_COMM_WORLD);
 
       size_t i=2;  // 0 already has the required first two entries (see the constructor)
       while (i < border_size) {
@@ -1927,7 +1927,7 @@ void BorderDatabase::merge ()
       size_t i=1;
       while (i < (size_t)size) {
          size_t border_size=borderList.size();
-         MPI_Send(&border_size,1,MPI_UNSIGNED_LONG,i,1,PETSC_COMM_WORLD);
+         MPI_Send(&border_size,1,MPI_UINT64_T,i,1,PETSC_COMM_WORLD);
 
          size_t j=0;
          while (j < borderList.size()) {
@@ -1952,7 +1952,7 @@ void BorderDatabase::merge ()
       // refill with data from 0
 
       size_t border_size;
-      MPI_Recv(&border_size,1,MPI_UNSIGNED_LONG,0,1,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+      MPI_Recv(&border_size,1,MPI_UINT64_T,0,1,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
 
       i=0;
       while (i < border_size) {

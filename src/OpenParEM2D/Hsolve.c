@@ -145,7 +145,6 @@ int Hsetup (struct projectData *projData, Mat *Mt, Mat *Cz, Mat *Zt, Mat *Mz, Ma
          prefix(); PetscPrintf (PETSC_COMM_WORLD,"ERROR2151: Failed to scan \"Mt_mat\".\n");
          fail=1;
       }
-
       if (loadDataFileStats("Cz_mat",resultsDir,projData->project_name,&CzHeight,&CzWidth,&CzSparseWidth) != 0) {
          prefix(); PetscPrintf (PETSC_COMM_WORLD,"ERROR2152: Failed to scan \"Cz_mat\".\n");
          fail=1;
@@ -165,7 +164,6 @@ int Hsetup (struct projectData *projData, Mat *Mt, Mat *Cz, Mat *Zt, Mat *Mz, Ma
          prefix(); PetscPrintf (PETSC_COMM_WORLD,"ERROR2155: Failed to scan \"Ct_mat\".\n");
          fail=1;
       }
-
       int i=1;
       while (i < size) {
          MPI_Send(&fail,1,MPI_INT,i,2,PETSC_COMM_WORLD);
@@ -176,25 +174,26 @@ int Hsetup (struct projectData *projData, Mat *Mt, Mat *Cz, Mat *Zt, Mat *Mz, Ma
    }
    if (fail) return 1;
 
-   if (MPI_Bcast(&MtHeight,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&MtWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&MtSparseWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&MtHeight,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&MtWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&MtSparseWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
 
-   if (MPI_Bcast(&CzHeight,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&CzWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&CzSparseWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&CzHeight,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&CzWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&CzSparseWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
 
-   if (MPI_Bcast(&ZtHeight,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&ZtWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&ZtSparseWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&ZtHeight,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&ZtWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&ZtSparseWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
 
-   if (MPI_Bcast(&MzHeight,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&MzWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&MzSparseWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&MzHeight,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&MzWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&MzSparseWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
 
-   if (MPI_Bcast(&CtHeight,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&CtWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
-   if (MPI_Bcast(&CtSparseWidth,1,MPI_LONG,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&CtHeight,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&CtWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+   if (MPI_Bcast(&CtSparseWidth,1,MPIU_INT,0,PETSC_COMM_WORLD)) return 1;
+
 
    if (MPI_Barrier(PETSC_COMM_WORLD)) return 1;
 
@@ -214,7 +213,6 @@ int Hsetup (struct projectData *projData, Mat *Mt, Mat *Cz, Mat *Zt, Mat *Mz, Ma
    if (MatSeqAIJSetPreallocation(*Mt,MtSparseWidth,NULL)) return 1;
    if (MatMPIAIJSetPreallocation(*Mt,MtSparseWidth,NULL,MtSparseWidth,NULL)) return 1;
    if (MatZeroEntries(*Mt)) return 1;
-
    ioffset=0; joffset=0; location=1; transpose=0; sign=0;
    iMt=loadDataFile ("Mt_mat",resultsDir,projData->project_name,Mt,ioffset,joffset,location,transpose,sign,rank);
    if (iMt) {prefix(); if (PetscPrintf (PETSC_COMM_WORLD,"ERROR2156: Failed to load \"Mt_mat\" data file.\n")) return 1;}
