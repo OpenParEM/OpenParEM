@@ -61,8 +61,32 @@ extern "C" void prefix ();
 extern "C" char* get_prefix_text ();
 extern "C" void set_prefix_text (char *);
 
+// for executable search
+
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+static int executable_exists(const char *exe_name) {
+    char full_path[MAX_PATH];
+    // Automatically appends ".exe" if missing and searches CWD + Windows PATH
+    DWORD len = SearchPathA(NULL, exe_name, ".exe", MAX_PATH, full_path, NULL);
+    return (len > 0 && len < MAX_PATH);
+}
+#else
+#include <stdlib.h>
+
+static int executable_exists(const char *exe_name) {
+    char cmd[512];
+    snprintf(cmd, sizeof(cmd), "command -v %s >/dev/null 2>&1", exe_name);
+    return (system(cmd) == 0);
+}
+#endif
+
+
 extern "C" void checkForAbort();
 extern "C" int checkForStop();
+
 
 // globals to work with the signal handler
 extern "C" char *lockfile;
@@ -151,16 +175,29 @@ bool print_mesh_quality_message (ParMesh *pmesh, struct projectData *projData)
 
 void isOpenParEM2Dreachable ()
 {
-   PetscMPIInt rank;
+   int fail=0;
+   PetscMPIInt rank,size;
    MPI_Comm_rank(PETSC_COMM_WORLD, &rank);
+   MPI_Comm_size(PETSC_COMM_WORLD, &size);
 
    if (rank == 0) {
-      if (system("which OpenParEM2D > /dev/null")) {
-         prefix(); PetscPrintf(PETSC_COMM_WORLD,"ERROR3008: OpenParEM2D not found.\n");
-         PetscFinalize();
-         exit(1);
+      if (!executable_exists("OpenParEM2D")) fail=1;
+
+      int i=1;
+      while (i < size) {
+         MPI_Send(&fail,1,MPI_INT,i,304,PETSC_COMM_WORLD);
+         i++;
       }
+   } else {
+      MPI_Recv(&fail,1,MPI_INT,0,304,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
    }
+
+   if (fail) {
+      prefix(); PetscPrintf(PETSC_COMM_WORLD, "ERROR3008: OpenParEM2D not found.\n");
+      PetscFinalize();
+      exit(1);
+   }
+
    MPI_Barrier(PETSC_COMM_WORLD);
 }
 

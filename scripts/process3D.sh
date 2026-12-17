@@ -3,30 +3,67 @@
 # first argument is the *.proj file name
 # third argument is the number of processors to use
 
+## find which MPI library is being used
+#HAS_OPENMPI=0
+#HAS_MPICH=0
+#which mpirun > /dev/null 2>&1
+#if [ $? -eq 0 ]; then
+#   output=$(mpirun --version 2>/dev/null)
+#
+#   echo "$output" | grep -qi "Open MPI"
+#   if [ $? -eq 0 ]; then
+#      HAS_OPENMPI=1
+#   fi
+#
+#   echo "$output" | grep -qi "OpenRTE"
+#   if [ $? -eq 0 ]; then
+#      HAS_OPENMPI=1
+#   fi
+#
+#   echo "$output" | grep -qi "MPICH"
+#   if [ $? -eq 0 ]; then
+#      HAS_MPICH=1
+#   fi
+#fi
+#echo "HAS_OPENMPI="$HAS_OPENMPI
+#echo "HAS_MPICH="$HAS_MPICH
+
 # find which MPI library is being used
 HAS_OPENMPI=0
 HAS_MPICH=0
-which mpirun > /dev/null 2>&1
-if [ $? -eq 0 ]; then
-   output=$(mpirun --version 2>/dev/null)
+HAS_MSMPI=0
 
-   echo "$output" | grep -qi "Open MPI"
-   if [ $? -eq 0 ]; then
+MPI_CMD=""
+if command -v mpirun > /dev/null 2>&1; then
+   MPI_CMD="mpirun"
+elif command -v mpiexec > /dev/null 2>&1; then
+   MPI_CMD="mpiexec"
+fi
+
+if [ -n "$MPI_CMD" ]; then
+   # Capture both stdout and stderr; MS-MPI uses single-dash flags or prints version in help output
+   output=$($MPI_CMD --version 2>&1)
+   if ! echo "$output" | grep -qiE "Open MPI|OpenRTE|MPICH|Microsoft MPI"; then
+      output=$($MPI_CMD -help 2>&1)
+   fi
+
+   if echo "$output" | grep -qiE "Open MPI|OpenRTE"; then
       HAS_OPENMPI=1
    fi
 
-   echo "$output" | grep -qi "OpenRTE"
-   if [ $? -eq 0 ]; then
-      HAS_OPENMPI=1
-   fi
-
-   echo "$output" | grep -qi "MPICH"
-   if [ $? -eq 0 ]; then
+   if echo "$output" | grep -qi "MPICH"; then
       HAS_MPICH=1
    fi
+
+   if echo "$output" | grep -qi "Microsoft MPI"; then
+      HAS_MSMPI=1
+   fi
 fi
-echo "HAS_OPENMPI="$HAS_OPENMPI
-echo "HAS_MPICH="$HAS_MPICH
+
+echo "HAS_OPENMPI=$HAS_OPENMPI"
+echo "HAS_MPICH=$HAS_MPICH"
+echo "HAS_MSMPI=$HAS_MSMPI"
+
 
 #--------------------------------------------------------------------------
 # input processing
@@ -85,6 +122,12 @@ if [ "$HAS_MPICH" = "1" ]; then
    echo "process3D.sh: mpirun -np "$numProc" OpenParEM3D "$projectFile
    mpirun -np $numProc OpenParEM3D $projectFile
 fi
+
+if [ "$HAS_MSMPI" = "1" ]; then
+   echo "process3D.sh: mpiexec -n "$numProc" OpenParEM3D "$projectFile
+   mpiexec -n $numProc OpenParEM3D $projectFile
+fi
+
 
 # check for files
 

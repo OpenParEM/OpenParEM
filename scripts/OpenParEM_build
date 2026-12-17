@@ -1,7 +1,12 @@
 #!/bin/sh
 
-WINDOWS=1
-
+# check for Windows; otherwise, Linux is assumed
+WINDOWS=0
+case "$(uname -s)" in
+   MINGW*|MSYS*|CYGWIN*)
+      WINDOWS=1
+      ;;
+esac
 
 # unset some variables that would interfere with this build
 unset PETSC_DIR
@@ -1005,9 +1010,14 @@ if [ "$WINDOWS" = "1" ]; then
    export PATH=$PATH:"/c/Program Files/Microsoft MPI/Bin"
 
    cd ..
+
    if [ ! -d "bin" ]; then
       mkdir bin
    fi 
+
+   if [ ! -d "lib" ]; then
+      mkdir lib 
+   fi
 
    cd bin
 
@@ -1055,9 +1065,24 @@ fi
 
 # override for WINDOWS
 if [ "$WINDOWS" = "1" ]; then
+
+   # build tools
+   with_tcl=0
+   with_tk=0
    with_meson=0
    with_flex=0
    with_cmake=0
+
+   # MPI libraries
+   with_hwloc=0
+   with_libevent=0
+   with_pmix=0
+   with_prrt=0
+   with_openmpi=0
+   with_mpich=0
+
+   # X11
+   with_freetype=0
 fi
 
 # show the setup
@@ -1296,43 +1321,45 @@ if [ ! -d "$DOWNLOAD_DIR" ]; then
    fi
 fi
 
-m4="m4-1.4.21.tar.gz"
-download_package_and_verify_sig "$m4" "https://ftp.gnu.org/gnu/m4/$m4" "sig" "$GNU_KEYRING" "" || exit 1
+if [ "$WINDOWS" != "1" ]; then
+   m4="m4-1.4.21.tar.gz"
+   download_package_and_verify_sig "$m4" "https://ftp.gnu.org/gnu/m4/$m4" "sig" "$GNU_KEYRING" "" || exit 1
 
-bison="bison-3.8.tar.gz"
-download_package_and_verify_sig "$bison" "https://ftp.gnu.org/gnu/bison/$bison" "sig" "$GNU_KEYRING" "" || exit 1
+   bison="bison-3.8.tar.gz"
+   download_package_and_verify_sig "$bison" "https://ftp.gnu.org/gnu/bison/$bison" "sig" "$GNU_KEYRING" "" || exit 1
 
-zlib="zlib-1.3.1.tar.gz"
-download_package_and_verify_sig "$zlib" "https://github.com/madler/zlib/releases/download/v1.3.1/$zlib" "asc" "$MADLER_KEYRING" "" || exit 1
+   zlib="zlib-1.3.1.tar.gz"
+   download_package_and_verify_sig "$zlib" "https://github.com/madler/zlib/releases/download/v1.3.1/$zlib" "asc" "$MADLER_KEYRING" "" || exit 1
 
-flex="flex-2.6.4.tar.gz"
-flex_sha256="e87aae032bf07c26f85ac0ed3250998c37621d95f8bd748b31f15b33c45ee995"
-download_package_and_verify_sha256 "$flex" "https://github.com/westes/flex/releases/download/v2.6.4/$flex" "$flex_sha256" || exit 1
+   flex="flex-2.6.4.tar.gz"
+   flex_sha256="e87aae032bf07c26f85ac0ed3250998c37621d95f8bd748b31f15b33c45ee995"
+   download_package_and_verify_sha256 "$flex" "https://github.com/westes/flex/releases/download/v2.6.4/$flex" "$flex_sha256" || exit 1
 
-hwloc="hwloc-2.13.0.tar.gz"
-hwloc_sha256="1514a5253f0a5c23bc006d3bdd30a6f6125c9a8dc9b5fa4984913d1fff45315d"
-download_package_and_verify_sha256 "$hwloc" "https://www.open-mpi.org/software/hwloc/v2.13/downloads/$hwloc" "$hwloc_sha256" || exit 1
+   hwloc="hwloc-2.13.0.tar.gz"
+   hwloc_sha256="1514a5253f0a5c23bc006d3bdd30a6f6125c9a8dc9b5fa4984913d1fff45315d"
+   download_package_and_verify_sha256 "$hwloc" "https://www.open-mpi.org/software/hwloc/v2.13/downloads/$hwloc" "$hwloc_sha256" || exit 1
 
-libevent="libevent-2.1.13-stable.tar.gz"
-libevent_sha256="f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c"
-download_package_and_verify_sha256 "$libevent" "https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/$libevent" "$libevent_sha256" || exit 1
+   libevent="libevent-2.1.13-stable.tar.gz"
+   libevent_sha256="f7e9383b8c0baa81b687e5b5eecc01beefaf1b19b64151d95ed61647fe7a315c"
+   download_package_and_verify_sha256 "$libevent" "https://github.com/libevent/libevent/releases/download/release-2.1.13-stable/$libevent" "$libevent_sha256" || exit 1
 
-pmix="pmix-5.0.11.tar.gz"
-pmix_sha="a46605489e6f24865bb61efaf02b6730bc9f5e00"
-download_package_and_verify_sha "$pmix" "https://github.com/openpmix/openpmix/releases/download/v5.0.11/$pmix" "$pmix_sha" || exit 1
+   pmix="pmix-5.0.11.tar.gz"
+   pmix_sha="a46605489e6f24865bb61efaf02b6730bc9f5e00"
+   download_package_and_verify_sha "$pmix" "https://github.com/openpmix/openpmix/releases/download/v5.0.11/$pmix" "$pmix_sha" || exit 1
 
-prrte="prrte-3.0.14.tar.gz"
-prrte_sha="b31c81822ded11d8fb7d339ccc40042f21ef29d7"
-download_package_and_verify_sha "$prrte" "https://github.com/openpmix/prrte/releases/download/v3.0.14/$prrte" "$prrte_sha" || exit 1
+   prrte="prrte-3.0.14.tar.gz"
+   prrte_sha="b31c81822ded11d8fb7d339ccc40042f21ef29d7"
+   download_package_and_verify_sha "$prrte" "https://github.com/openpmix/prrte/releases/download/v3.0.14/$prrte" "$prrte_sha" || exit 1
 
-openmpi="openmpi-4.1.8.tar.gz"
-openmpi_sha256="fb41086bbed9300baa2f3d7572491facfe5257412fa524ec5a396aa9101d5c62"
-download_package_and_verify_sha256 "$openmpi" "https://download.open-mpi.org/release/open-mpi/v4.1/$openmpi" "$openmpi_sha256" || exit 1
+   openmpi="openmpi-4.1.8.tar.gz"
+   openmpi_sha256="fb41086bbed9300baa2f3d7572491facfe5257412fa524ec5a396aa9101d5c62"
+   download_package_and_verify_sha256 "$openmpi" "https://download.open-mpi.org/release/open-mpi/v4.1/$openmpi" "$openmpi_sha256" || exit 1
 
-mpich="mpich-4.3.2.tar.gz"
-# self-generated sha256 from a 3-3-2026 download
-mpich_sha256="47d774587a7156a53752218c811c852e70ac44db9c502dc3f399b4cb817e3818"
-download_package_and_verify_sha256 "$mpich" "https://www.mpich.org/static/downloads/4.3.2/$mpich" "$mpich_sha256" || exit 1
+   mpich="mpich-4.3.2.tar.gz"
+   # self-generated sha256 from a 3-3-2026 download
+   mpich_sha256="47d774587a7156a53752218c811c852e70ac44db9c502dc3f399b4cb817e3818"
+   download_package_and_verify_sha256 "$mpich" "https://www.mpich.org/static/downloads/4.3.2/$mpich" "$mpich_sha256" || exit 1
+fi
 
 hypre_root="3.1.0.tar.gz"
 hypre="hypre-$hypre_root"
@@ -1343,9 +1370,11 @@ if [ -f "$hypre_root" ]; then
    mv ../$DOWNLOAD_DIR/$hypre_root ./$DOWNLOAD_DIR/$hypre
 fi
 
-cmake_version="4.4.3"
-cmake="cmake-4.4.3.tar.gz"
-download_cmake_and_verify "$cmake_version" "$cmake" "$DOWNLOAD_DIR" "$BKING_KEYRING" || exit 1
+if [ "$WINDOWS" != "1" ]; then
+   cmake_version="4.4.3"
+   cmake="cmake-4.4.3.tar.gz"
+   download_cmake_and_verify "$cmake_version" "$cmake" "$DOWNLOAD_DIR" "$BKING_KEYRING" || exit 1
+fi
 
 petsc="petsc-3.25.5.tar.gz"
 # self-generated from 9-13-2026 download
@@ -1361,64 +1390,67 @@ if [ -f "$mfem_root" ]; then
    mv ../$DOWNLOAD_DIR/$mfem_root ./$DOWNLOAD_DIR/$mfem
 fi
 
-libXau="libXau-1.0.12.tar.gz"
-download_package_and_verify_sig_spoof "$libXau" "https://xorg.freedesktop.org/archive/individual/lib/$libXau" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
+if [ "$WINDOWS" != "1" ]; then
 
-libXdmcp="libXdmcp-1.1.5.tar.gz"
-download_package_and_verify_sig_spoof "$libXdmcp" "https://xorg.freedesktop.org/archive/individual/lib/$libXdmcp" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
+   libXau="libXau-1.0.12.tar.gz"
+   download_package_and_verify_sig_spoof "$libXau" "https://xorg.freedesktop.org/archive/individual/lib/$libXau" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
 
-ninja_root="1.13.2.tar.gz"
-ninja="ninja-$ninja_root"
-# self-generated from 8-20-2026 download
-ninja_sha256="974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17"
-download_package_and_verify_sha256 "$ninja" "https://github.com/ninja-build/ninja/archive/refs/tags/v$ninja_root" "$ninja_sha256" || exit 1
-if [ -f "$ninja_root" ]; then
-   mv ../$DOWNLOAD_DIR/$ninja_root ./$DOWNLOAD_DIR/$ninja
-fi
+   libXdmcp="libXdmcp-1.1.5.tar.gz"
+   download_package_and_verify_sig_spoof "$libXdmcp" "https://xorg.freedesktop.org/archive/individual/lib/$libXdmcp" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
 
-meson="meson-1.12.0.tar.gz"
-meson_sha256="88afe0c20e52030218924ac37d0c81c59b4b5f3ae3752c8c6d7470c7d365886c"
-download_package_and_verify_sha256 "$meson" "https://github.com/mesonbuild/meson/releases/download/1.12.0/$meson" "$meson_sha256" || exit 1
+   ninja_root="1.13.2.tar.gz"
+   ninja="ninja-$ninja_root"
+   # self-generated from 8-20-2026 download
+   ninja_sha256="974d6b2f4eeefa25625d34da3cb36bdcebe7fbce40f4c16ac0835fd1c0cbae17"
+   download_package_and_verify_sha256 "$ninja" "https://github.com/ninja-build/ninja/archive/refs/tags/v$ninja_root" "$ninja_sha256" || exit 1
+   if [ -f "$ninja_root" ]; then
+      mv ../$DOWNLOAD_DIR/$ninja_root ./$DOWNLOAD_DIR/$ninja
+   fi
 
-freetype="freetype-2.14.3.tar.gz"
-download_package_and_verify_sig "$freetype" "https://sourceforge.net/projects/freetype/files/freetype2/2.14.3/$freetype" "sig" "$WLEMBERG_KEYRING" "/download" || exit 1
+   meson="meson-1.12.0.tar.gz"
+   meson_sha256="88afe0c20e52030218924ac37d0c81c59b4b5f3ae3752c8c6d7470c7d365886c"
+   download_package_and_verify_sha256 "$meson" "https://github.com/mesonbuild/meson/releases/download/1.12.0/$meson" "$meson_sha256" || exit 1
 
-tcl="tcl8.6.16-src.tar.gz"
-# self-generated from 8-19-2026 download
-tcl_sha256="91cb8fa61771c63c262efb553059b7c7ad6757afa5857af6265e4b0bdc2a14a5"
-download_package_and_verify_sha256 "$tcl" "http://prdownloads.sourceforge.net/tcl/$tcl" "$tcl_sha256" || exit 1
+   freetype="freetype-2.14.3.tar.gz"
+   download_package_and_verify_sig "$freetype" "https://sourceforge.net/projects/freetype/files/freetype2/2.14.3/$freetype" "sig" "$WLEMBERG_KEYRING" "/download" || exit 1
 
-xorgproto="xorgproto-2025.1.tar.gz"
-download_package_and_verify_sig_spoof "$xorgproto" "https://xorg.freedesktop.org/archive/individual/proto/$xorgproto" "sig" "$OFOURDAN_KEYRING" "" || exit 1
+   tcl="tcl8.6.16-src.tar.gz"
+   # self-generated from 8-19-2026 download
+   tcl_sha256="91cb8fa61771c63c262efb553059b7c7ad6757afa5857af6265e4b0bdc2a14a5"
+   download_package_and_verify_sha256 "$tcl" "http://prdownloads.sourceforge.net/tcl/$tcl" "$tcl_sha256" || exit 1
 
-xcb_proto="xcb-proto-1.17.0.tar.gz"
-download_package_and_verify_sig_spoof "$xcb_proto" "https://xorg.freedesktop.org/archive/individual/proto/$xcb_proto" "sig" "$MTURNER_KEYRING" "" || exit 1
+   xorgproto="xorgproto-2025.1.tar.gz"
+   download_package_and_verify_sig_spoof "$xorgproto" "https://xorg.freedesktop.org/archive/individual/proto/$xorgproto" "sig" "$OFOURDAN_KEYRING" "" || exit 1
 
-libxcb="libxcb-1.17.0.tar.gz"
-download_package_and_verify_sig_spoof "$libxcb" "https://xorg.freedesktop.org/archive/individual/lib/$libxcb" "sig" "$MTURNER_KEYRING" "" || exit 1
+   xcb_proto="xcb-proto-1.17.0.tar.gz"
+   download_package_and_verify_sig_spoof "$xcb_proto" "https://xorg.freedesktop.org/archive/individual/proto/$xcb_proto" "sig" "$MTURNER_KEYRING" "" || exit 1
 
-xtrans="xtrans-1.6.0.tar.gz"
-download_package_and_verify_sig_spoof "$xtrans" "https://xorg.freedesktop.org/archive/individual/lib/$xtrans" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
+   libxcb="libxcb-1.17.0.tar.gz"
+   download_package_and_verify_sig_spoof "$libxcb" "https://xorg.freedesktop.org/archive/individual/lib/$libxcb" "sig" "$MTURNER_KEYRING" "" || exit 1
+
+   xtrans="xtrans-1.6.0.tar.gz"
+   download_package_and_verify_sig_spoof "$xtrans" "https://xorg.freedesktop.org/archive/individual/lib/$xtrans" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
    
-libX11="libX11-1.8.tar.gz"
-download_package_and_verify_sig_spoof "$libX11" "https://xorg.freedesktop.org/archive/individual/lib/$libX11" "sig" "$AJACKSON_KEYRING" "" || exit 1
+   libX11="libX11-1.8.tar.gz"
+   download_package_and_verify_sig_spoof "$libX11" "https://xorg.freedesktop.org/archive/individual/lib/$libX11" "sig" "$AJACKSON_KEYRING" "" || exit 1
 
-tk="tk8.6.18-src.tar.gz"
-# self-generated from 9-13-2026 download
-tk_sha256="95cd528a80f5e4bdb557af9b14a7197d6860793a3894e25e7c9fad2ed05d4c3c"
-download_package_and_verify_sha256 "$tk" "http://prdownloads.sourceforge.net/tcl/$tk" "$tk_sha256" || exit 1
+   tk="tk8.6.18-src.tar.gz"
+   # self-generated from 9-13-2026 download
+   tk_sha256="95cd528a80f5e4bdb557af9b14a7197d6860793a3894e25e7c9fad2ed05d4c3c"
+   download_package_and_verify_sha256 "$tk" "http://prdownloads.sourceforge.net/tcl/$tk" "$tk_sha256" || exit 1
 
-fontconfig="fontconfig-2.16.0.tar.xz"
-fontconfig_sha256="6a33dc555cc9ba8b10caf7695878ef134eeb36d0af366041f639b1da9b6ed220"
-download_package_and_verify_sha256 "$fontconfig" "https://www.freedesktop.org/software/fontconfig/release/$fontconfig" "$fontconfig_sha256" || exit 1
+   fontconfig="fontconfig-2.16.0.tar.xz"
+   fontconfig_sha256="6a33dc555cc9ba8b10caf7695878ef134eeb36d0af366041f639b1da9b6ed220"
+   download_package_and_verify_sha256 "$fontconfig" "https://www.freedesktop.org/software/fontconfig/release/$fontconfig" "$fontconfig_sha256" || exit 1
 
-xext="libXext-1.3.7.tar.gz"
-download_package_and_verify_sig_spoof "$xext" "https://xorg.freedesktop.org/archive/individual/lib/$xext" "sig" "$ACOOPERSMITH2_KEYRING" "" || exit 1
+   xext="libXext-1.3.7.tar.gz"
+   download_package_and_verify_sig_spoof "$xext" "https://xorg.freedesktop.org/archive/individual/lib/$xext" "sig" "$ACOOPERSMITH2_KEYRING" "" || exit 1
 
-glvnd="libglvnd-1.7.0.tar.gz"
-# self-generated from 8-19-2026 download
-glvnd_sha256="073e7292788d4d3eeb45ea6c7bdcce9bfdb3b3eef8d7dbd47f2f30dce046ef98"
-download_package_and_verify_sha256 "$glvnd" "https://github.com/NVIDIA/libglvnd/archive/refs/tags/v1.7.0.tar.gz" "$glvnd_sha256" || exit 1
+   glvnd="libglvnd-1.7.0.tar.gz"
+   # self-generated from 8-19-2026 download
+   glvnd_sha256="073e7292788d4d3eeb45ea6c7bdcce9bfdb3b3eef8d7dbd47f2f30dce046ef98"
+   download_package_and_verify_sha256 "$glvnd" "https://github.com/NVIDIA/libglvnd/archive/refs/tags/v1.7.0.tar.gz" "$glvnd_sha256" || exit 1
+fi
 
 occt_root="7_9_3.tar.gz"
 occt="OCCT-$occt_root"
@@ -1434,66 +1466,74 @@ gmsh="gmsh-4.15.2-source.tgz"
 gmsh_sha256="be3f66f225d27ba9fa014f07e83169285da8a051b0e8ab7103d88066b39bdd3e"
 download_package_and_verify_sha256 "$gmsh" "https://gmsh.info/src/$gmsh" "$gmsh_sha256" || exit 1
 
-dbus1="dbus-1.16.2.tar.xz"
-download_package_and_verify_sig_spoof "$dbus1" "https://dbus.freedesktop.org/releases/dbus/$dbus1" "asc" "$SMCVITTIE_KEYRING" "" || exit 1
+if [ "$WINDOWS" != "1" ]; then
 
-icu4c="icu4c-78.3-sources.tgz"
-download_package_and_verify_sig "$icu4c" "https://github.com/unicode-org/icu/releases/download/release-78.3/$icu4c" "asc" "$ICUROBOT_KEYRING" "" || exit 1
-cd ../external_packages
-if [ -f icu.tar.gz ]; then
-   rm icu.tar.gz
+   dbus1="dbus-1.16.2.tar.xz"
+   download_package_and_verify_sig_spoof "$dbus1" "https://dbus.freedesktop.org/releases/dbus/$dbus1" "asc" "$SMCVITTIE_KEYRING" "" || exit 1
+
+   icu4c="icu4c-78.3-sources.tgz"
+   download_package_and_verify_sig "$icu4c" "https://github.com/unicode-org/icu/releases/download/release-78.3/$icu4c" "asc" "$ICUROBOT_KEYRING" "" || exit 1
+   cd ../external_packages
+   if [ -f icu.tar.gz ]; then
+      rm icu.tar.gz
+   fi
+   tar -xf icu4c-78.3-sources.tgz
+   tar -cf icu.tar icu
+   gzip -f icu.tar
+   rm -Rf icu
+   icu4c="icu.tar.gz"
+   cd ../scripts
+
+   xcb_util="xcb-util-0.4.1.tar.gz"
+   download_package_and_verify_sig_spoof "$xcb_util" "https://xcb.freedesktop.org/dist/$xcb_util" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
+
+   xcb_util_image=xcb-util-image-0.4.1.tar.gz
+   download_package_and_verify_sig_spoof "$xcb_util_image" "https://xcb.freedesktop.org/dist/$xcb_util_image" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
+
+   xcb_util_keysyms="xcb-util-keysyms-0.4.1.tar.gz"
+   download_package_and_verify_sig_spoof "$xcb_util_keysyms" "https://xcb.freedesktop.org/dist/$xcb_util_keysyms" "sig" "$ACOOPERSMITH3_KEYRING" "" || exit 1
+
+   xcb_util_renderutil="xcb-util-renderutil-0.3.10.tar.gz"
+   download_package_and_verify_sig_spoof "$xcb_util_renderutil" "https://xcb.freedesktop.org/dist/$xcb_util_renderutil" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
+
+   xcb_util_wm="xcb-util-wm-0.4.2.tar.gz"
+   download_package_and_verify_sig_spoof "$xcb_util_wm" "https://xcb.freedesktop.org/dist/$xcb_util_wm" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
+
+   xcb_util_cursor="xcb-util-cursor-0.1.6.tar.gz"
+   download_package_and_verify_sig_spoof "$xcb_util_cursor" "https://xcb.freedesktop.org/dist/$xcb_util_cursor" "sig" "$ACOOPERSMITH2_KEYRING" "" || exit 1
+
+   xcb_util_errors="xcb-util-errors-1.0.1.tar.gz"
+   download_package_and_verify_sig_spoof "$xcb_util_errors" "https://xcb.freedesktop.org/dist/$xcb_util_errors" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
+
+   libxml2="libxml2-v2.15.3.tar.gz"
+   # self-generated from 8-20-2026 download
+   libxml2_sha256="0da50c1415f4ec0364569d2119b1436ba837b31df44af28569d234272c23cf1f"
+   download_package_and_verify_sha256 "$libxml2" "https://gitlab.gnome.org/GNOME/libxml2/-/archive/v2.15.3/$libxml2" "$libxml2_sha256" || exit 1
+
+   xkbd_config="xkeyboard-config-2.48.tar.xz"
+   download_package_and_verify_sig_spoof "$xkbd_config" "https://xorg.freedesktop.org/archive/individual/data/xkeyboard-config/$xkbd_config" "sig" "$SUDALTSOV_KEYRING" "" || exit 1
+
+   xkbcommon="xkbcommon-1.13.2.tar.gz"
+   # self-generated from 8-20-2026 download
+   xkbcommon_sha256="acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528"
+   download_package_and_verify_sha256 "$xkbcommon" "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/$xkbcommon" "$xkbcommon_sha256" || exit 1
+   cd ../external_packages
+   tar -xf xkbcommon-1.13.2.tar.gz
+   tar -cf libxkbcommon-xkbcommon-1.13.2.tar libxkbcommon-xkbcommon-1.13.2
+   gzip -f libxkbcommon-xkbcommon-1.13.2.tar
+   rm -Rf libxkbcommon-xkbcommon-1.13.2
+   xkbcommon="libxkbcommon-xkbcommon-1.13.2.tar.gz"
+   cd ../scripts
+
 fi
-tar -xf icu4c-78.3-sources.tgz
-tar -cf icu.tar icu
-gzip -f icu.tar
-rm -Rf icu
-icu4c="icu.tar.gz"
-cd ../scripts
 
-xcb_util="xcb-util-0.4.1.tar.gz"
-download_package_and_verify_sig_spoof "$xcb_util" "https://xcb.freedesktop.org/dist/$xcb_util" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
+qtbase="qtbase-everywhere-src-6.11.2.tar.xz"
+qtbase_sha256="5b2e00eccaf5a4d8c14134ffa0ea8dfd0a35ae1ffc7f8d87fa4305a1ed23cf22"
+download_package_and_verify_sha256 "$qtbase" "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/$qtbase" "$qtbase_sha256" || exit 1
 
-xcb_util_image=xcb-util-image-0.4.1.tar.gz
-download_package_and_verify_sig_spoof "$xcb_util_image" "https://xcb.freedesktop.org/dist/$xcb_util_image" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
-
-xcb_util_keysyms="xcb-util-keysyms-0.4.1.tar.gz"
-download_package_and_verify_sig_spoof "$xcb_util_keysyms" "https://xcb.freedesktop.org/dist/$xcb_util_keysyms" "sig" "$ACOOPERSMITH3_KEYRING" "" || exit 1
-
-xcb_util_renderutil="xcb-util-renderutil-0.3.10.tar.gz"
-download_package_and_verify_sig_spoof "$xcb_util_renderutil" "https://xcb.freedesktop.org/dist/$xcb_util_renderutil" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
-
-xcb_util_wm="xcb-util-wm-0.4.2.tar.gz"
-download_package_and_verify_sig_spoof "$xcb_util_wm" "https://xcb.freedesktop.org/dist/$xcb_util_wm" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
-
-xcb_util_cursor="xcb-util-cursor-0.1.6.tar.gz"
-download_package_and_verify_sig_spoof "$xcb_util_cursor" "https://xcb.freedesktop.org/dist/$xcb_util_cursor" "sig" "$ACOOPERSMITH2_KEYRING" "" || exit 1
-
-xcb_util_errors="xcb-util-errors-1.0.1.tar.gz"
-download_package_and_verify_sig_spoof "$xcb_util_errors" "https://xcb.freedesktop.org/dist/$xcb_util_errors" "sig" "$ACOOPERSMITH_KEYRING" "" || exit 1
-
-libxml2="libxml2-v2.15.3.tar.gz"
-# self-generated from 8-20-2026 download
-libxml2_sha256="0da50c1415f4ec0364569d2119b1436ba837b31df44af28569d234272c23cf1f"
-download_package_and_verify_sha256 "$libxml2" "https://gitlab.gnome.org/GNOME/libxml2/-/archive/v2.15.3/$libxml2" "$libxml2_sha256" || exit 1
-
-xkbd_config="xkeyboard-config-2.48.tar.xz"
-download_package_and_verify_sig_spoof "$xkbd_config" "https://xorg.freedesktop.org/archive/individual/data/xkeyboard-config/$xkbd_config" "sig" "$SUDALTSOV_KEYRING" "" || exit 1
-
-xkbcommon="xkbcommon-1.13.2.tar.gz"
-# self-generated from 8-20-2026 download
-xkbcommon_sha256="acc4d5f7c3cbba5f9f8d08d8bdbeede84ecede46792f47929aa9321873385528"
-download_package_and_verify_sha256 "$xkbcommon" "https://github.com/xkbcommon/libxkbcommon/archive/refs/tags/$xkbcommon" "$xkbcommon_sha256" || exit 1
-cd ../external_packages
-tar -xf xkbcommon-1.13.2.tar.gz
-tar -cf libxkbcommon-xkbcommon-1.13.2.tar libxkbcommon-xkbcommon-1.13.2
-gzip -f libxkbcommon-xkbcommon-1.13.2.tar
-rm -Rf libxkbcommon-xkbcommon-1.13.2
-xkbcommon="libxkbcommon-xkbcommon-1.13.2.tar.gz"
-cd ../scripts
-
-qt="qt-everywhere-src-6.11.2.tar.xz"
-qt_sha256="6dcfbca271d76a6502741a2c0dc6fc98ef7dd0b7b4cfd0abcebb285a86a26f33"
-download_package_and_verify_sha256 "$qt" "https://download.qt.io/official_releases/qt/6.11/6.11.2/single/$qt" "$qt_sha256" || exit 1
+qtsvg="qtsvg-everywhere-src-6.11.2.tar.xz"
+qtsvg_sha256="d594337feca84c26fb67fe87b85e6a5c12fda404b611d905f9d138210c311876"
+download_package_and_verify_sha256 "$qtsvg" "https://download.qt.io/official_releases/qt/6.11/6.11.2/submodules/$qtsvg" "$qtsvg_sha256" || exit 1
 
 echo "#----------------------------------------------------"
 echo "# check for build items"
@@ -2848,109 +2888,113 @@ fi
 # occt
 if [ "$with_occt" = "1" ]; then
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: fontconfig"
-   echo "#------------------------------------------------------------------------------------"
+   if [ "$WINDOWS" != "1" ]; then
 
-   cd external_packages
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: fontconfig"
+      echo "#------------------------------------------------------------------------------------"
 
-   unpack_and_enter "$fontconfig"
-   package_name=fontconfig
+      cd external_packages
 
-   meson setup build \
-      --prefix="$install_path" \
-      --libdir="$install_path/lib" \
-      -Dtests=disabled \
-      -Ddoc=disabled
+      unpack_and_enter "$fontconfig"
+      package_name=fontconfig
 
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to setup build"
-      exit 1
-   fi
+      meson setup build \
+         --prefix="$install_path" \
+         --libdir="$install_path/lib" \
+         -Dtests=disabled \
+         -Ddoc=disabled
 
-   meson compile -C build
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to compile"
-      exit 1
-   fi
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to setup build"
+         exit 1
+      fi
 
-   meson install -C build
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to install"
-      exit 1
-   fi
+      meson compile -C build
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to compile"
+         exit 1
+      fi
 
-   cd ..
-   remove_base_directory
-   cd ..
+      meson install -C build
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to install"
+         exit 1
+      fi
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: xext"
-   echo "#------------------------------------------------------------------------------------"
+      cd ..
+      remove_base_directory
+      cd ..
 
-   cd external_packages
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: xext"
+      echo "#------------------------------------------------------------------------------------"
 
-   unpack_and_enter "$xext"
-   package_name=xext
+      cd external_packages
 
-   ./configure --prefix="$install_path" --libdir="$install_path/lib"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to configure"
-      exit 1
-   fi
+      unpack_and_enter "$xext"
+      package_name=xext
 
-   make -j "$jobs"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to make"
-      exit 1
-   fi
+      ./configure --prefix="$install_path" --libdir="$install_path/lib"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to configure"
+         exit 1
+      fi
 
-   make install
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to install"
-      exit 1
-   fi
+      make -j "$jobs"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to make"
+         exit 1
+      fi
+
+      make install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to install"
+         exit 1
+      fi
    
-   cd ..
-   remove_base_directory
-   cd ..
+      cd ..
+      remove_base_directory
+      cd ..
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: glvnd"
-   echo "#------------------------------------------------------------------------------------"
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: glvnd"
+      echo "#------------------------------------------------------------------------------------"
 
-   cd external_packages
+      cd external_packages
 
-   unpack_and_enter "$glvnd"
-   package_name=glvnd
+      unpack_and_enter "$glvnd"
+      package_name=glvnd
 
-   ./autogen.sh
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to autogen"
-      exit 1
+      ./autogen.sh
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to autogen"
+         exit 1
+      fi
+
+      CPPFLAGS="-I$install_path/include" ./configure --prefix="$install_path" --libdir="$install_path/lib"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to configure"
+         exit 1
+      fi
+
+      make -j "$jobs" 
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to make"
+         exit 1
+      fi
+
+      make install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to install"
+         exit 1
+      fi
+
+      cd ..
+      remove_base_directory
+      cd ..
+
    fi
-
-   CPPFLAGS="-I$install_path/include" ./configure --prefix="$install_path" --libdir="$install_path/lib"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to configure"
-      exit 1
-   fi
-
-   make -j "$jobs" 
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to make"
-      exit 1
-   fi
-
-   make install
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to install"
-      exit 1
-   fi
-
-   cd ..
-   remove_base_directory
-   cd ..
 
    echo "#------------------------------------------------------------------------------------"
    echo "# OpenParEM_build: occt"
@@ -2960,34 +3004,72 @@ if [ "$with_occt" = "1" ]; then
 
    unpack_and_enter "$occt"
 
-   cmake \
-   -D INSTALL_SAMPLES=ON \
-   -D CMAKE_LIBRARY_PATH="$install_path/lib" \
-   -D CMAKE_PREFIX_PATH="$install_path" \
-   -D CMAKE_SHARED_LINKER_FLAGS="-L$install_path/lib" \
-   -D 3RDPARTY_DIR:PATH="$install_path" \
-   -D 3RDPARTY_FREETYPE_DIR:PATH="$install_path" \
-   -D 3RDPARTY_TCL_DIR:PATH="$install_path" \
-   -D 3RDPARTY_TK_DIR:PATH="$install_path" \
-   -D 3RDPARTY_TK_LIBRARY_DIR:FILEPATH="$install_path/lib" \
-   -D INSTALL_DIR:PATH="$install_path" \
-   .
+   if [ "$WINDOWS" = "1" ]; then
+      cmake -G "Unix Makefiles" \
+        -S $PWD \
+        -B $PWD/build \
+        -D CMAKE_LIBRARY_PATH="$install_path/lib" \
+        -D CMAKE_PREFIX_PATH="$install_path" \
+        -D CMAKE_SHARED_LINKER_FLAGS="-L$install_path/lib" \
+        -D INSTALL_DIR:PATH="$install_path" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -D3RDPARTY_DIR=C:/msys64/ucrt64 \
+        -D3RDPARTY_TCL_INCLUDE_DIR=C:/msys64/ucrt64/include \
+        -D3RDPARTY_TCL_LIBRARY=C:/msys64/ucrt64/lib/libtcl86.dll.a \
+        -D3RDPARTY_TCL_DLL_DIR=C:/msys64/ucrt64/bin \
+        -D3RDPARTY_TK_INCLUDE_DIR=C:/msys64/ucrt64/include \
+        -D3RDPARTY_TK_LIBRARY=C:/msys64/ucrt64/lib/libtk86.dll.a \
+        -D3RDPARTY_TK_DLL_DIR=C:/msys64/ucrt64/bin \
+        -D3RDPARTY_FREETYPE_INCLUDE_DIR_ft2build=C:/msys64/ucrt64/include/freetype2 \
+        -D3RDPARTY_FREETYPE_INCLUDE_DIR_freetype2=C:/msys64/ucrt64/include/freetype2 \
+        -D3RDPARTY_FREETYPE_LIBRARY=C:/msys64/ucrt64/lib/libfreetype.dll.a \
+        -D3RDPARTY_FREETYPE_DLL_DIR=C:/msys64/ucrt64/bin
+   else 
+      cmake \
+      -D INSTALL_SAMPLES=ON \
+      -D CMAKE_LIBRARY_PATH="$install_path/lib" \
+      -D CMAKE_PREFIX_PATH="$install_path" \
+      -D CMAKE_SHARED_LINKER_FLAGS="-L$install_path/lib" \
+      -D 3RDPARTY_DIR:PATH="$install_path" \
+      -D 3RDPARTY_FREETYPE_DIR:PATH="$install_path" \
+      -D 3RDPARTY_TCL_DIR:PATH="$install_path" \
+      -D 3RDPARTY_TK_DIR:PATH="$install_path" \
+      -D 3RDPARTY_TK_LIBRARY_DIR:FILEPATH="$install_path/lib" \
+      -D INSTALL_DIR:PATH="$install_path" \
+      .
+   fi
 
    if [ $? -ne 0 ]; then
       echo "OpenParEM_ERROR: occt failed to configure"
       exit 1
    fi
 
-   make -j "$jobs"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: occt failed to make"
-      exit 1
-   fi
+   if [ "$WINDOWS" = "1" ]; then
 
-   make install
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: occt failed to install"
-      exit 1
+      make -C "$PWD/build" -j "$jobs"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: occt failed to make"
+         exit 1
+      fi
+
+      make -C "$PWD/build" install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: occt failed to install"
+         exit 1
+      fi
+
+   else
+      make -j "$jobs"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: occt failed to make"
+         exit 1
+      fi
+
+      make install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: occt failed to install"
+         exit 1
+      fi
    fi
 
    cd ..
@@ -3048,336 +3130,336 @@ fi
 # qt
 if [ "$with_qt" = "1" ]; then
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: xcb_util"
-   echo "#------------------------------------------------------------------------------------"
+   if [ "$WINDOWS" != "1" ]; then
 
-   cd external_packages
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: xcb_util"
+      echo "#------------------------------------------------------------------------------------"
 
-   unpack_and_enter $xcb_util
-   package_name=xcb_util
+      cd external_packages
 
-   ./configure --prefix="$install_path" --libdir="$install_path/lib"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to configure"
-      exit 1
-   fi
+      unpack_and_enter $xcb_util
+      package_name=xcb_util
 
-   make -j "$jobs"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to make"
-      exit 1
-   fi
+      ./configure --prefix="$install_path" --libdir="$install_path/lib"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to configure"
+         exit 1
+      fi
 
-   make install
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to install"
-      exit 1
-   fi
+      make -j "$jobs"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to make"
+         exit 1
+      fi
 
-   cd ..
-   remove_base_directory
-   cd ..
+      make install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to install"
+         exit 1
+      fi
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: xcb_util_image"
-   echo "#------------------------------------------------------------------------------------"
+      cd ..
+      remove_base_directory
+      cd ..
 
-   cd external_packages
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: xcb_util_image"
+      echo "#------------------------------------------------------------------------------------"
 
-   unpack_and_enter $xcb_util_image
-   package_name=xcb_util_image
+      cd external_packages
 
-   ./configure --prefix="$install_path" --libdir="$install_path/lib"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to configure"
-      exit 1
-   fi
+      unpack_and_enter $xcb_util_image
+      package_name=xcb_util_image
 
-   make -j "$jobs"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to make"
-      exit 1
-   fi
+      ./configure --prefix="$install_path" --libdir="$install_path/lib"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to configure"
+         exit 1
+      fi
 
-   make install
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to install"
-      exit 1
-   fi
+      make -j "$jobs"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to make"
+         exit 1
+      fi
 
-   cd ..
-   remove_base_directory
-   cd ..
+      make install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to install"
+         exit 1
+      fi
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: xcb_util_keysyms"
-   echo "#------------------------------------------------------------------------------------"
+      cd ..
+      remove_base_directory
+      cd ..
+
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: xcb_util_keysyms"
+      echo "#------------------------------------------------------------------------------------"
    
-   cd external_packages
+      cd external_packages
 
-   unpack_and_enter $xcb_util_keysyms
-   package_name=xcb_util_keysyms
+      unpack_and_enter $xcb_util_keysyms
+      package_name=xcb_util_keysyms
 
-   ./configure --prefix="$install_path" --libdir="$install_path/lib"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to configure"
-      exit 1
-   fi
+      ./configure --prefix="$install_path" --libdir="$install_path/lib"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to configure"
+         exit 1
+      fi
 
-   make -j "$jobs"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to make"
-      exit 1
-   fi
+      make -j "$jobs"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to make"
+         exit 1
+      fi
    
-   make install
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to install"
-      exit 1
-   fi
+      make install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to install"
+         exit 1
+      fi
 
-   cd ..
-   remove_base_directory
-   cd ..
+      cd ..
+      remove_base_directory
+      cd ..
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: xcb_util_renderutil"
-   echo "#------------------------------------------------------------------------------------"
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: xcb_util_renderutil"
+      echo "#------------------------------------------------------------------------------------"
 
-   cd external_packages
+      cd external_packages
 
-   unpack_and_enter $xcb_util_renderutil
-   package_name=xcb_util_renderutil
+      unpack_and_enter $xcb_util_renderutil
+      package_name=xcb_util_renderutil
 
-   ./configure --prefix="$install_path" --libdir="$install_path/lib"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to configure"
-      exit 1
-   fi
+      ./configure --prefix="$install_path" --libdir="$install_path/lib"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to configure"
+         exit 1
+      fi
 
-   make -j "$jobs"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to make"
-      exit 1
-   fi
+      make -j "$jobs"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to make"
+         exit 1
+      fi
 
-   make install
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to install"
-      exit 1
-   fi
+      make install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to install"
+         exit 1
+      fi
 
-   cd ..
-   remove_base_directory
-   cd ..
+      cd ..
+      remove_base_directory
+      cd ..
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: xcb_util_wm"
-   echo "#------------------------------------------------------------------------------------"
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: xcb_util_wm"
+      echo "#------------------------------------------------------------------------------------"
 
-   cd external_packages
+      cd external_packages
 
-   unpack_and_enter $xcb_util_wm
-   package_name=xcb_util_wm
+      unpack_and_enter $xcb_util_wm
+      package_name=xcb_util_wm
 
-   ./configure --prefix="$install_path" --libdir="$install_path/lib"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to configure"
-      exit 1
-   fi
+      ./configure --prefix="$install_path" --libdir="$install_path/lib"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to configure"
+         exit 1
+      fi
 
-   make -j "$jobs"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to make"
-      exit 1
-   fi
+      make -j "$jobs"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to make"
+         exit 1
+      fi
 
-   make install
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to install"
-      exit 1
-   fi
+      make install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to install"
+         exit 1
+      fi
 
-   cd ..
-   remove_base_directory
-   cd ..
+      cd ..
+      remove_base_directory
+      cd ..
 
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: xcb_util_cursor"
+      echo "#------------------------------------------------------------------------------------"
 
+      cd external_packages
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: xcb_util_cursor"
-   echo "#------------------------------------------------------------------------------------"
+      unpack_and_enter $xcb_util_cursor
+      package_name=xcb_util_cursor
 
-   cd external_packages
+      ./configure --prefix="$install_path" --libdir="$install_path/lib"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to configure"
+         exit 1
+      fi
 
-   unpack_and_enter $xcb_util_cursor
-   package_name=xcb_util_cursor
+      make -j "$jobs"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to make"
+         exit 1
+      fi
 
-   ./configure --prefix="$install_path" --libdir="$install_path/lib"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to configure"
-      exit 1
-   fi
+      make install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to install"
+         exit 1
+      fi
 
-   make -j "$jobs"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to make"
-      exit 1
-   fi
+      cd ..
+      remove_base_directory
+      cd ..
 
-   make install
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to install"
-      exit 1
-   fi
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: xcb_util_errors"
+      echo "#------------------------------------------------------------------------------------"
 
-   cd ..
-   remove_base_directory
-   cd ..
+      cd external_packages
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: xcb_util_errors"
-   echo "#------------------------------------------------------------------------------------"
+      unpack_and_enter $xcb_util_errors
+      package_name=xcb_util_errors
 
-   cd external_packages
+      ./configure --prefix="$install_path" --libdir="$install_path/lib"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to configure"
+         exit 1
+      fi
 
-   unpack_and_enter $xcb_util_errors
-   package_name=xcb_util_errors
+      make -j "$jobs"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to make"
+         exit 1
+      fi
 
-   ./configure --prefix="$install_path" --libdir="$install_path/lib"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to configure"
-      exit 1
-   fi
+      make install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: $package_name failed to install"
+         exit 1
+      fi
 
-   make -j "$jobs"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to make"
-      exit 1
-   fi
+      cd ..
+      remove_base_directory
+      cd ..
 
-   make install
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: $package_name failed to install"
-      exit 1
-   fi
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: libxml2"
+      echo "#------------------------------------------------------------------------------------"
 
-   cd ..
-   remove_base_directory
-   cd ..
+      cd external_packages
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: libxml2"
-   echo "#------------------------------------------------------------------------------------"
+      unpack_and_enter $libxml2
+      package_name=libxml2
 
-   cd external_packages
+      mkdir build
+      cd build
 
-   unpack_and_enter $libxml2
-   package_name=libxml2
-
-   mkdir build
-   cd build
-
-   cmake .. \
-    -DCMAKE_INSTALL_PREFIX="$install_path" \
-    -DCMAKE_INSTALL_LIBDIR=lib \
-    -DCMAKE_BUILD_TYPE=Release
+      cmake .. \
+       -DCMAKE_INSTALL_PREFIX="$install_path" \
+       -DCMAKE_INSTALL_LIBDIR=lib \
+       -DCMAKE_BUILD_TYPE=Release
    
-   cmake --build . -j "$jobs"
-   cmake --install .
+      cmake --build . -j "$jobs"
+      cmake --install .
     
-   cd ../..
-   remove_base_directory
-   cd ..
+      cd ../..
+      remove_base_directory
+      cd ..
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: xkeyboard_config"
-   echo "#------------------------------------------------------------------------------------"
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: xkeyboard_config"
+      echo "#------------------------------------------------------------------------------------"
 
-   cd external_packages
+      cd external_packages
 
-   unpack_and_enter $xkbd_config
+      unpack_and_enter $xkbd_config
 
-   if [ "$has_python3p11" = "1" ]; then
+      if [ "$has_python3p11" = "1" ]; then
 
-      python3.11 -m venv ~/venvs/xkeyboard-config
-      . "$HOME/venvs/xkeyboard-config/bin/activate"
+         python3.11 -m venv ~/venvs/xkeyboard-config
+         . "$HOME/venvs/xkeyboard-config/bin/activate"
 
-      python -m pip install --upgrade pip
-      python -m pip install meson
-   fi
+         python -m pip install --upgrade pip
+         python -m pip install meson
+      fi
 
-   meson setup build --prefix="$install_path" --libdir=lib
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: xkeyboard_config failed to setup build"
-      exit 1
-   fi
+      meson setup build --prefix="$install_path" --libdir=lib
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: xkeyboard_config failed to setup build"
+         exit 1
+      fi
 
-   # Skip building documention to support compiling on OpenSuse 16
-   sed -i 's/if xsltproc\.found()/if false/' meson.build
+      # Skip building documention to support compiling on OpenSuse 16
+      sed -i 's/if xsltproc\.found()/if false/' meson.build
 
-   meson compile -C build
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: xkeyboard_config failed to compile"
-      exit 1
-   fi
+      meson compile -C build
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: xkeyboard_config failed to compile"
+         exit 1
+      fi
 
-   cd build
-   meson install
-   cd ..
+      cd build
+      meson install
+      cd ..
 
-   if type deactivate >/dev/null 2>&1; then
-      deactivate
-   fi
+      if type deactivate >/dev/null 2>&1; then
+         deactivate
+      fi
 
-   cd ..
-   remove_base_directory
-   cd ..
+      cd ..
+      remove_base_directory
+      cd ..
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: xkbcommon"
-   echo "#------------------------------------------------------------------------------------"
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: xkbcommon"
+      echo "#------------------------------------------------------------------------------------"
 
-   cd external_packages
+      cd external_packages
 
-   unpack_and_enter $xkbcommon
+      unpack_and_enter $xkbcommon
 
-   meson setup build --prefix="$install_path" --libdir=lib -Denable-wayland=false -Denable-bash-completion=false
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: xkbcommon failed to setup build"
-      exit 1
-   fi
+      meson setup build --prefix="$install_path" --libdir=lib -Denable-wayland=false -Denable-bash-completion=false
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: xkbcommon failed to setup build"
+         exit 1
+      fi
 
-   meson compile -C build
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: xkbcommon failed to compile"
-      exit 1
-   fi
+      meson compile -C build
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: xkbcommon failed to compile"
+         exit 1
+      fi
 
-   cd build
-   meson install
-   cd ..
+      cd build
+      meson install
+      cd ..
 
-   cd ..
-   remove_base_directory
-   cd ..
+      cd ..
+      remove_base_directory
+      cd ..
 
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: dbus-1"
-   echo "#------------------------------------------------------------------------------------"
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: dbus-1"
+      echo "#------------------------------------------------------------------------------------"
 
-   cd external_packages
+      cd external_packages
 
-   unpack_and_enter $dbus1
+      unpack_and_enter $dbus1
 
-   meson setup build --prefix="$install_path" --libdir=lib
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: dbus-1 failed to setup build"
-      exit 1
-   fi
+      meson setup build --prefix="$install_path" --libdir=lib
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: dbus-1 failed to setup build"
+         exit 1
+      fi
 
-   # patch to avoid deprecated distutils - courtesy of ChatGPT
+      # patch to avoid deprecated distutils - courtesy of ChatGPT
 
 python3 - <<'PY'
 from pathlib import Path
@@ -3404,60 +3486,66 @@ for p in files:
     p.write_text(s)
 PY
 
-   meson compile -C build
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: dbus-1 failed to compile"
-      exit 1
+      meson compile -C build
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: dbus-1 failed to compile"
+         exit 1
+      fi
+
+      cd build
+      meson install
+      cd ..
+
+      cd ..
+      remove_base_directory
+      cd ..
+
+      echo "#------------------------------------------------------------------------------------"
+      echo "# OpenParEM_build: icu4c"
+      echo "#------------------------------------------------------------------------------------"
+
+      cd external_packages
+
+      unpack_and_enter $icu4c
+
+      cd source
+      chmod +x runConfigureICU configure install-sh
+
+      ./runConfigureICU Linux --prefix="$install_path" --libdir="$install_path/lib" --enable-rpath
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: icu4c failed to configure build"
+         exit 1
+      fi
+
+      make -j "$jobs"
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: icu4c failed to build"
+         exit 1
+      fi
+
+      make install
+      if [ $? -ne 0 ]; then
+         echo "OpenParEM_ERROR: icu4c failed to install"
+         exit 1
+      fi
+
+      cd ../..
+      remove_base_directory
+      cd ..
+
    fi
 
-   cd build
-   meson install
-   cd ..
-
-   cd ..
-   remove_base_directory
-   cd ..
-
+#xxx
    echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: icu4c"
+   echo "# OpenParEM_build: qtbase"
    echo "#------------------------------------------------------------------------------------"
 
+
+skip=0
+if [ "$skip" != "1" ]; then
    cd external_packages
 
-   unpack_and_enter $icu4c
-
-   cd source
-   chmod +x runConfigureICU configure install-sh
-
-   ./runConfigureICU Linux --prefix="$install_path" --libdir="$install_path/lib" --enable-rpath
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: icu4c failed to configure build"
-      exit 1
-   fi
-
-   make -j "$jobs"
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: icu4c failed to build"
-      exit 1
-   fi
-
-   make install
-   if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: icu4c failed to install"
-      exit 1
-   fi
-
-   cd ../..
-   remove_base_directory
-   cd ..
-
-   echo "#------------------------------------------------------------------------------------"
-   echo "# OpenParEM_build: qt"
-   echo "#------------------------------------------------------------------------------------"
-
-   cd external_packages
-
-   unpack_and_enter "$qt"
+   unpack_and_enter "$qtbase"
 
    mkdir build
    if [ $? -ne 0 ]; then
@@ -3467,28 +3555,73 @@ PY
 
    cd build
 
-   ../configure --prefix="$install_path" --libdir="$install_path/lib" \
-                --submodules qtbase,qtsvg 
+   ../configure --prefix="$install_path" --libdir="$install_path/lib" -DQT_GENERATE_SBOM=OFF
    if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: qt failed to configure"
+      echo "OpenParEM_ERROR: qtbase failed to configure"
       exit 1
    fi
 
    cmake --build . --parallel "$jobs"
    if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: qt failed to make"
+      echo "OpenParEM_ERROR: qtbase failed to make"
       exit 1
    fi
 
    cmake --install .
    if [ $? -ne 0 ]; then
-      echo "OpenParEM_ERROR: qt failed to install"
+      echo "OpenParEM_ERROR: qtbase failed to install"
+      exit 1
+   fi
+
+   cd ../..
+#   remove_base_directory
+   cd ..
+fi
+
+   echo "#------------------------------------------------------------------------------------"
+   echo "# OpenParEM_build: qtsvg"
+   echo "#------------------------------------------------------------------------------------"
+
+   cd external_packages
+
+   unpack_and_enter "$qtsvg"
+
+   mkdir build
+   if [ $? -ne 0 ]; then
+      echo "OpenParEM_ERROR: qt failed to create a build directory"
+      exit 1
+   fi
+
+   cd build
+
+   # assumes qt file has .xz extension
+   QTBASE_base=${qtbase%.tar.xz}
+
+   "../../$QTBASE_base/build/bin/qt-configure-module.bat" ..
+
+   cmake .. -DCMAKE_PREFIX_PATH="$install_path" -DCMAKE_INSTALL_PREFIX="$install_path" -DQT_GENERATE_SBOM=OFF
+   if [ $? -ne 0 ]; then
+      echo "OpenParEM_ERROR: qtsvg failed to configure"
+      exit 1
+   fi
+
+   cmake --build . --parallel "$jobs"
+   if [ $? -ne 0 ]; then
+      echo "OpenParEM_ERROR: qtsvg failed to build"
+      exit 1
+   fi
+
+   cmake --install .
+   if [ $? -ne 0 ]; then
+      echo "OpenParEM_ERROR: qtsvg failed to install"
       exit 1
    fi
 
    cd ../..
    remove_base_directory
    cd ..
+
+
 fi
 
 
@@ -3498,8 +3631,6 @@ if [ "$with_OpenParEM" = "1" ]; then
    echo "#------------------------------------------------------------------------------------"
    echo "# OpenParEM_build: OpenParEM"
    echo "#------------------------------------------------------------------------------------"
-
-#xxx
 
    cd src
 
