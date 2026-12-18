@@ -27,7 +27,6 @@
 #include <TopoDS_Edge.hxx>
 #include <TopoDS_Face.hxx>
 #include <TopoDS_Vertex.hxx>
-#include <GL/glx.h>
 #include "OcctQtTools.h"
 
 #include <QWidget>
@@ -58,6 +57,54 @@
 #include <Prs3d_Drawer.hxx>
 #include <Prs3d_PointAspect.hxx>
 #include <Graphic3d_AspectMarker3d.hxx>
+
+
+#if defined(_WIN32)
+  #ifndef NOMINMAX
+    #define NOMINMAX
+  #endif
+  #include <windows.h>
+#elif defined(__linux__)
+  #include <GL/glx.h>
+#endif
+
+static Aspect_RenderingContext currentNativeGlContext()
+{
+#if defined(_WIN32)
+    typedef void* (WINAPI *Fn)(void);
+    HMODULE gl=GetModuleHandleA("opengl32.dll");
+    if (gl==nullptr) return nullptr;
+    FARPROC p=GetProcAddress(gl,"wglGetCurrentContext");
+    if (p==nullptr) return nullptr;
+    return (Aspect_RenderingContext)reinterpret_cast<Fn>(reinterpret_cast<void*>(p))();
+#else
+    return (Aspect_RenderingContext)glXGetCurrentContext();
+#endif
+}
+
+// Windows: the HWND of the window behind Qt's current GL context. Linux: the window id.
+static Aspect_Drawable currentNativeSurface(QWidget *w)
+{
+#if defined(_WIN32)
+    typedef void* (WINAPI *GetDcFn)(void);
+    typedef void* (WINAPI *WindowFromDcFn)(void*);
+
+    HMODULE gl=GetModuleHandleA("opengl32.dll");
+    HMODULE u32=GetModuleHandleA("user32.dll");
+    if (gl==nullptr || u32==nullptr) return 0;
+
+    FARPROC pDc=GetProcAddress(gl,"wglGetCurrentDC");
+    FARPROC pWnd=GetProcAddress(u32,"WindowFromDC");
+    if (pDc==nullptr || pWnd==nullptr) return 0;
+
+    void *dc=reinterpret_cast<GetDcFn>(reinterpret_cast<void*>(pDc))();
+    if (dc==nullptr) return 0;
+    void *hwnd=reinterpret_cast<WindowFromDcFn>(reinterpret_cast<void*>(pWnd))(dc);
+    return (Aspect_Drawable)hwnd;
+#else
+    return (Aspect_Drawable)w->winId();
+#endif
+}
 
 CustomOpenGLWidget::CustomOpenGLWidget (QWidget* theParent) : QOpenGLWidget (theParent)
 {
@@ -129,16 +176,31 @@ CustomOpenGLWidget::CustomOpenGLWidget (QWidget* theParent) : QOpenGLWidget (the
     viewerContext->SetAutoActivateSelection(Standard_False);
 }
 
-void CustomOpenGLWidget::initializeGL ()
+//void CustomOpenGLWidget::initializeGL ()
+//{
+//    const QRect viewGeometry=rect();
+//    const Graphic3d_Vec2i viewSize(viewGeometry.right()-viewGeometry.left(),viewGeometry.bottom()-viewGeometry.top());
+//
+//    Handle(Aspect_NeutralWindow) aspectNeutralWindow=new Aspect_NeutralWindow();
+//    Aspect_Drawable nativeWindow=(Aspect_Drawable)winId();
+//    aspectNeutralWindow->SetNativeHandle(nativeWindow);
+//    aspectNeutralWindow->SetSize (viewSize.x(),viewSize.y());
+//    view->SetWindow (aspectNeutralWindow,(Aspect_RenderingContext) glXGetCurrentContext());
+//}
+
+void CustomOpenGLWidget::initializeGL()
 {
     const QRect viewGeometry=rect();
-    const Graphic3d_Vec2i viewSize(viewGeometry.right()-viewGeometry.left(),viewGeometry.bottom()-viewGeometry.top());
+    const Graphic3d_Vec2i viewSize(viewGeometry.width(),viewGeometry.height());
+
+    Aspect_Drawable nativeSurface=currentNativeSurface(this);
+    Aspect_RenderingContext nativeContext=currentNativeGlContext();
+    if (nativeSurface==0 || nativeContext==nullptr) return;   // don't create a half-initialized view
 
     Handle(Aspect_NeutralWindow) aspectNeutralWindow=new Aspect_NeutralWindow();
-    Aspect_Drawable nativeWindow=(Aspect_Drawable)winId();
-    aspectNeutralWindow->SetNativeHandle(nativeWindow);
-    aspectNeutralWindow->SetSize (viewSize.x(),viewSize.y());
-    view->SetWindow (aspectNeutralWindow,(Aspect_RenderingContext) glXGetCurrentContext());
+    aspectNeutralWindow->SetNativeHandle(nativeSurface);
+    aspectNeutralWindow->SetSize(viewSize.x(),viewSize.y());
+    view->SetWindow(aspectNeutralWindow,nativeContext);
 }
 
 // courtesy of Google AI
@@ -162,6 +224,7 @@ void CustomOpenGLWidget::resizeGL(int w, int h)
     }
 }
 
+/*
 // courtesy of Google AI
 void CustomOpenGLWidget::paintGL()
 {
@@ -182,6 +245,51 @@ void CustomOpenGLWidget::paintGL()
     // 3. Extract the active geometric state parameters
     Handle(Aspect_NeutralWindow) aspectNeutralWindow = Handle(Aspect_NeutralWindow)::DownCast(view->Window());
     
+    int oldX = 0, oldY = 0;
+    aspectNeutralWindow->Size(oldX, oldY);
+
+    int viewSizeNewX = defaultFrameBuffer->GetVPSizeX();
+    int viewSizeNewY = defaultFrameBuffer->GetVPSizeY();
+
+    // 4. Runtime resizing safety net: If dimensions ever drift, force an alignment
+    if (viewSizeNewX != oldX || viewSizeNewY != oldY) {
+        glViewport(0, 0, viewSizeNewX, viewSizeNewY);
+        aspectNeutralWindow->SetSize(viewSizeNewX, viewSizeNewY);
+        view->MustBeResized();
+    }
+
+    // 5. Update overlays and execute the final redraw
+    viewerContext->Display(viewCube, 0, 0, false);
+    view->Redraw();
+
+    // Process view events (pan, zoom, rotate interaction states) cleanly
+    FlushViewEvents(viewerContext, view, true);
+}
+*/
+
+void CustomOpenGLWidget::paintGL()
+{
+    // 1. Guard against rendering uninitialized states
+    if (view.IsNull() || view->Window().IsNull()) return;
+    if (graphicDriver.IsNull() || viewerContext.IsNull()) return;
+
+    // 2. Wrap and synchronize the active Qt Framebuffer Object context
+    const Handle(OpenGl_Context)& sharedContext = graphicDriver->GetSharedContext();
+    if (sharedContext.IsNull() || !sharedContext->IsValid()) return;   // context creation failed
+
+    Handle(OpenGl_FrameBuffer) defaultFrameBuffer = sharedContext->DefaultFrameBuffer();
+    if (defaultFrameBuffer.IsNull()) {
+        defaultFrameBuffer = new OpenGl_FrameBuffer();
+        sharedContext->SetDefaultFrameBuffer(defaultFrameBuffer);
+    }
+
+    // Bind the wrapper layer to match Qt's current physical canvas dimensions
+    defaultFrameBuffer->InitWrapper(sharedContext);
+
+    // 3. Extract the active geometric state parameters
+    Handle(Aspect_NeutralWindow) aspectNeutralWindow = Handle(Aspect_NeutralWindow)::DownCast(view->Window());
+    if (aspectNeutralWindow.IsNull()) return;
+
     int oldX = 0, oldY = 0;
     aspectNeutralWindow->Size(oldX, oldY);
 

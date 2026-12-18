@@ -28,7 +28,7 @@
 #include <AIS_InteractiveContext.hxx>
 #include <BRepBuilderAPI_Transform.hxx>
 #include "Polywire.h"
-#include "Process.h"
+#include "OPEM_process.h"
 #include "path.hpp"
 
 class DrawingItem;

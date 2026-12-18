@@ -22,7 +22,7 @@
 #define LENGTHINPUTFORM_H
 
 #include "CustomOpenGLWidget.h"
-#include "Process.h"
+#include "OPEM_process.h"
 #include "Relay.h"
 #include <QDialog>
 #include <TopoDS_Vertex.hxx>

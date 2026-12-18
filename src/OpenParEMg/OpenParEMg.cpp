@@ -24,6 +24,8 @@
 #include <QDebug>
 #include <QFile>
 #include <QIcon>
+#include <QPalette>
+#include <QSurfaceFormat>
 #include <QtGui/qguiapplication_platform.h>
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
@@ -64,20 +66,65 @@ int main(int argc, char *argv[])
     }
 
 
+//    qputenv("QT_QPA_PLATFORM","xcb");
+//    qputenv("QT_QPA_PLATFORMTHEME","generic");
+//
+//    QApplication a(argc, argv);
+//
+//    OpenParEMg w;
+//    w.setWindowIcon(QIcon(":/images/images/logo2.svg"));
+//    a.setDesktopFileName("OpenParEMg");
+//
+//    // use X11 functions to change the color from black to white
+//    WId id=w.winId();
+//    Display *display=qApp->nativeInterface<QNativeInterface::QX11Application>()->display();
+//    XSetWindowBackground(display,id,WhitePixel(display,DefaultScreen(display)));
+//    XFlush(display);
+
+
+#ifdef Q_OS_LINUX
+  #include <X11/Xlib.h>   // keep after Qt headers (Xlib #defines None, Bool, etc.)
+#endif
+
+#ifdef Q_OS_LINUX
     qputenv("QT_QPA_PLATFORM","xcb");
     qputenv("QT_QPA_PLATFORMTHEME","generic");
+#endif
+
+    // Must be set before QApplication is constructed.
+    // OCCT wants a depth and stencil buffer in the Qt-provided FBO.
+    QSurfaceFormat fmt;
+    fmt.setDepthBufferSize(24);
+    fmt.setStencilBufferSize(8);
+    fmt.setRenderableType(QSurfaceFormat::OpenGL);   // desktop GL, not GLES/ANGLE
+    QSurfaceFormat::setDefaultFormat(fmt);
+#ifdef Q_OS_WIN
+    QCoreApplication::setAttribute(Qt::AA_UseDesktopOpenGL);
+#endif
 
     QApplication a(argc, argv);
 
     OpenParEMg w;
     w.setWindowIcon(QIcon(":/images/images/logo2.svg"));
-    a.setDesktopFileName("OpenParEMg");
+    a.setDesktopFileName("OpenParEMg");   // harmless on Windows (no-op)
 
-    // use X11 functions to change the color from black to white
+#ifdef Q_OS_LINUX
+    // X11: change the window background from black to white
     WId id=w.winId();
     Display *display=qApp->nativeInterface<QNativeInterface::QX11Application>()->display();
     XSetWindowBackground(display,id,WhitePixel(display,DefaultScreen(display)));
     XFlush(display);
+#else
+    // Portable equivalent
+    QPalette pal=w.palette();
+    pal.setColor(QPalette::Window,Qt::white);
+    w.setPalette(pal);
+    w.setAutoFillBackground(true);
+#endif
+
+
+
+
 
     // valid input file
     if (commandLine.is_OpenParEM3D_project()) {

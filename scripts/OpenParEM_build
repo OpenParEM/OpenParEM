@@ -1067,6 +1067,9 @@ fi
 if [ "$WINDOWS" = "1" ]; then
 
    # build tools
+   with_m4=0
+   with_bison=0
+   with_zlib=0
    with_tcl=0
    with_tk=0
    with_meson=0
@@ -1077,7 +1080,7 @@ if [ "$WINDOWS" = "1" ]; then
    with_hwloc=0
    with_libevent=0
    with_pmix=0
-   with_prrt=0
+   with_prrte=0
    with_openmpi=0
    with_mpich=0
 
@@ -3077,6 +3080,7 @@ if [ "$with_occt" = "1" ]; then
    cd ..
 fi
 
+#xxx
 # gmsh
 if [ "$with_gmsh" = "1" ]; then
 
@@ -3097,7 +3101,8 @@ if [ "$with_gmsh" = "1" ]; then
    cd build
 
    # EIGEN is enabled; can substitute Blas/Lapack if EIGEN becomes a problem
-   cmake -D CMAKE_INSTALL_PREFIX="$install_path" -D CMAKE_INSTALL_LIBDIR=lib \
+   cmake -G "Unix Makefiles" \
+         -D CMAKE_INSTALL_PREFIX="$install_path" -D CMAKE_INSTALL_LIBDIR=lib \
          -D ENABLE_BUILD_SHARED=ON -D ENABLE_DOMHEX=OFF \
          -D ENABLE_EIGEN=ON -D ENABLE_FLTK=OFF -D ENABLE_GETDP=OFF -D ENABLE_GMM=OFF -D ENABLE_GMP=OFF \
          -D ENABLE_KBIPACK=OFF -D ENABLE_MED=OFF -D ENABLE_MMG=OFF -D ENABLE_MPEG_ENCODE=OFF \
@@ -3535,14 +3540,11 @@ PY
 
    fi
 
-#xxx
    echo "#------------------------------------------------------------------------------------"
    echo "# OpenParEM_build: qtbase"
    echo "#------------------------------------------------------------------------------------"
 
 
-skip=0
-if [ "$skip" != "1" ]; then
    cd external_packages
 
    unpack_and_enter "$qtbase"
@@ -3567,16 +3569,16 @@ if [ "$skip" != "1" ]; then
       exit 1
    fi
 
-   cmake --install .
+   cmake --install . --prefix "$install_path"
    if [ $? -ne 0 ]; then
       echo "OpenParEM_ERROR: qtbase failed to install"
       exit 1
    fi
 
    cd ../..
-#   remove_base_directory
+   # defer remove because files are needed for compiling qtsvg
+   #remove_base_directory
    cd ..
-fi
 
    echo "#------------------------------------------------------------------------------------"
    echo "# OpenParEM_build: qtsvg"
@@ -3618,9 +3620,9 @@ fi
    fi
 
    cd ../..
+   rm -Rf $QTBASE_base
    remove_base_directory
    cd ..
-
 
 fi
 
@@ -3707,18 +3709,13 @@ if [ "$with_OpenParEMg" = "1" ]; then
    APP_SOURCE="$SCRIPT_DIR/../src/OpenParEMg"
    APP_BUILD="$SCRIPT_DIR/../src/OpenParEMg/build"
 
-   MPI_IMPL="OpenMPI"
-   if [ "$with_mpich" = "1" ]; then
-      MPI_IMPL="MPICH"
-   fi
-
-   cmake -S "$APP_SOURCE" \
+   cmake -G "Unix Makefiles"  \
+         -S "$APP_SOURCE" \
          -B "$APP_BUILD" \
          -DCMAKE_BUILD_TYPE=Release \
          -DCMAKE_INSTALL_PREFIX="$install_path" \
          -DCMAKE_PREFIX_PATH="$install_path" \
          -DCMAKE_INSTALL_LIBDIR=lib \
-         -DMPI_IMPLEMENTATION="${MPI_IMPL}" \
          || exit 1
 
    cmake --build "$APP_BUILD" --verbose -j"$jobs" || exit 1
@@ -3726,6 +3723,71 @@ if [ "$with_OpenParEMg" = "1" ]; then
    cmake --install "$APP_BUILD" || exit 1
 
    cd ../..
+
+   if [ "$WINDOWS" = "1" ]; then
+      cp /ucrt64/bin/libmsmpifec.dll \
+         /ucrt64/bin/libgfortran-*.dll \
+         /ucrt64/bin/libquadmath-*.dll \
+         /ucrt64/bin/libgcc_s_seh-*.dll \
+         /ucrt64/bin/libstdc++-*.dll \
+         /ucrt64/bin/libwinpthread-*.dll \
+         bin
+      cp lib/gmsh.dll bin
+      cp plugins/*/*.dll bin
+      cp win64/gcc/bin/*.dll bin 
+   fi
+
+
+
+
+
+
+# Adjust these paths if your script uses variables for the install prefix
+INSTALL_PREFIX="$install_path"
+BIN_DIR="${INSTALL_PREFIX}/bin"
+LIB_DIR="${INSTALL_PREFIX}/lib"
+PLUGINS_DIR="${INSTALL_PREFIX}/plugins"
+
+echo "Bundling runtime DLLs into ${BIN_DIR}..."
+
+# 1. Copy any project/dependency DLLs that CMake installed into lib/ instead of bin/
+if [ -d "${LIB_DIR}" ]; then
+    for dll in "${LIB_DIR}"/*.dll; do
+        [ -f "$dll" ] && cp -u "$dll" "${BIN_DIR}/"
+    done
+fi
+
+# 2. Scan all executables, DLLs, and Qt plugins for UCRT64 runtime dependencies
+#    and copy them into bin/ so the app runs standalone in standard Windows cmd
+{
+    find "${BIN_DIR}" -maxdepth 1 \( -name "*.exe" -o -name "*.dll" \)
+    if [ -d "${PLUGINS_DIR}" ]; then
+        find "${PLUGINS_DIR}" -name "*.dll"
+    fi
+} | while IFS= read -r target; do
+    ldd "$target" 2>/dev/null
+done | awk '/\/ucrt64\/bin\// { print $3 }' | sort -u | while IFS= read -r dep_dll; do
+    if [ -f "$dep_dll" ]; then
+        cp -u "$dep_dll" "${BIN_DIR}/"
+    fi
+done
+
+
+cd bin
+mkdir -p platforms
+mv qwindows.dll platforms
+mv qminimal.dll platforms
+mv qoffscreen.dll platforms
+cd ..
+
+echo "DLL bundling complete."
+
+
+
+
+
+
+
 fi
 
 cd scripts

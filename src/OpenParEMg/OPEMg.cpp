@@ -22,7 +22,7 @@
 #include "AntennaForm.h"
 #include "CustomComboBox.h"
 #include "DrawingPreferences.h"
-#include "Process.h"
+#include "OPEM_process.h"
 #include "ui_OPEMg.h"
 
 #include <GC_MakeSegment.hxx>
@@ -103,6 +103,7 @@
 
 std::string trim(const std::string& str);
 bool extractText(const std::string& input, std::string& keyword, std::string& value);
+
 
 bool cstrFromQString (char **aCstr, QString& aQString)
 {
