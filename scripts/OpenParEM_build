@@ -3737,51 +3737,46 @@ if [ "$with_OpenParEMg" = "1" ]; then
       cp win64/gcc/bin/*.dll bin 
    fi
 
+   if [ "$WINDOWS" = "1" ]; then
 
+      INSTALL_PREFIX="$install_path"
+      BIN_DIR="${INSTALL_PREFIX}/bin"
+      LIB_DIR="${INSTALL_PREFIX}/lib"
+      PLUGINS_DIR="${INSTALL_PREFIX}/plugins"
 
+      echo "Bundling runtime DLLs into ${BIN_DIR}..."
 
+      # Copy any project/dependency DLLs that CMake installed into lib/ instead of bin/
+      if [ -d "${LIB_DIR}" ]; then
+          for dll in "${LIB_DIR}"/*.dll; do
+              [ -f "$dll" ] && cp -u "$dll" "${BIN_DIR}/"
+          done
+      fi
 
+      # 2. Scan all executables, DLLs, and Qt plugins for UCRT64 runtime dependencies
+      #    and copy them into bin/ so the app runs standalone in standard Windows cmd
+      {
+          find "${BIN_DIR}" -maxdepth 1 \( -name "*.exe" -o -name "*.dll" \)
+          if [ -d "${PLUGINS_DIR}" ]; then
+              find "${PLUGINS_DIR}" -name "*.dll"
+          fi
+      } | while IFS= read -r target; do
+            ldd "$target" 2>/dev/null
+         done | awk '/\/ucrt64\/bin\// { print $3 }' | sort -u | while IFS= read -r dep_dll; do
+         if [ -f "$dep_dll" ]; then
+            cp -u "$dep_dll" "${BIN_DIR}/"
+         fi
+      done
 
-# Adjust these paths if your script uses variables for the install prefix
-INSTALL_PREFIX="$install_path"
-BIN_DIR="${INSTALL_PREFIX}/bin"
-LIB_DIR="${INSTALL_PREFIX}/lib"
-PLUGINS_DIR="${INSTALL_PREFIX}/plugins"
+      cd bin
+      mkdir -p platforms
+      mv qwindows.dll platforms
+      mv qminimal.dll platforms
+      mv qoffscreen.dll platforms
+      cd ..
 
-echo "Bundling runtime DLLs into ${BIN_DIR}..."
-
-# 1. Copy any project/dependency DLLs that CMake installed into lib/ instead of bin/
-if [ -d "${LIB_DIR}" ]; then
-    for dll in "${LIB_DIR}"/*.dll; do
-        [ -f "$dll" ] && cp -u "$dll" "${BIN_DIR}/"
-    done
-fi
-
-# 2. Scan all executables, DLLs, and Qt plugins for UCRT64 runtime dependencies
-#    and copy them into bin/ so the app runs standalone in standard Windows cmd
-{
-    find "${BIN_DIR}" -maxdepth 1 \( -name "*.exe" -o -name "*.dll" \)
-    if [ -d "${PLUGINS_DIR}" ]; then
-        find "${PLUGINS_DIR}" -name "*.dll"
-    fi
-} | while IFS= read -r target; do
-    ldd "$target" 2>/dev/null
-done | awk '/\/ucrt64\/bin\// { print $3 }' | sort -u | while IFS= read -r dep_dll; do
-    if [ -f "$dep_dll" ]; then
-        cp -u "$dep_dll" "${BIN_DIR}/"
-    fi
-done
-
-
-cd bin
-mkdir -p platforms
-mv qwindows.dll platforms
-mv qminimal.dll platforms
-mv qoffscreen.dll platforms
-cd ..
-
-echo "DLL bundling complete."
-
+      echo "DLL bundling complete."
+   fi
 
 fi
 
