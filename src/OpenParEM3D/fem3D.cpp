@@ -1084,14 +1084,30 @@ void vecToHypreParVector (Vec *v, HypreParVector *Re_hpv, HypreParVector *Im_hpv
       if (pack) free(pack);
    }
 
+//xxx
+   // deprecated
    // transfer to the HypreParVectors
-   HYPRE_BigInt *hpv_offsets=Re_hpv->Partitioning();
+   //HYPRE_BigInt *hpv_offsets=Re_hpv->Partitioning();
 
-   i=hpv_offsets[0];
-   while (i < hpv_offsets[1]) {
-      Re_hpv->Elem(i-hpv_offsets[0])=Re_global_v.Elem(i);
-      Im_hpv->Elem(i-hpv_offsets[0])=Im_global_v.Elem(i);
-      i++;
+
+   //i=hpv_offsets[0];
+   //while (i < hpv_offsets[1]) {
+   //   Re_hpv->Elem(i-hpv_offsets[0])=Re_global_v.Elem(i);
+   //   Im_hpv->Elem(i-hpv_offsets[0])=Im_global_v.Elem(i);
+   //   i++;
+   //}
+
+   // update courtesy of Claude AI
+   // transfer to the HypreParVectors
+   hypre_ParVector *pv=(hypre_ParVector *)(*Re_hpv);
+   const HYPRE_BigInt first=hypre_ParVectorFirstIndex(pv);
+   const HYPRE_BigInt last=first+Re_hpv->Size();   // one past the end, same as hpv_offsets[1]
+
+   HYPRE_BigInt k=first;
+   while (k < last) {
+      Re_hpv->Elem(k-first)=Re_global_v.Elem(k);
+      Im_hpv->Elem(k-first)=Im_global_v.Elem(k);
+      k++;
    }
 
    PetscFree(ixvals);

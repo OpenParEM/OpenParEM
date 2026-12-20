@@ -321,6 +321,8 @@ void Fields::saveParaView(fem2D *fem, size_t index, bool isModal)
    delete pd;
 }
 
+//xxx
+/* deprecated due to hpv->Partitioning()
 void saveInitialGuess(HypreParVector *hpv, fem2D *fem, size_t mode, string name)
 {
    PetscMPIInt rank,size;
@@ -385,6 +387,70 @@ void saveInitialGuess(HypreParVector *hpv, fem2D *fem, size_t mode, string name)
       MPI_Send(hpv->GetData(),TXheader[2]-TXheader[1],MPI_DOUBLE,0,1,PETSC_COMM_WORLD);
    }
 }
+*/
+
+// updated version complements of Claude AI
+void saveInitialGuess(HypreParVector *hpv, fem2D *fem, size_t mode, string name)
+{
+   PetscMPIInt rank,size;
+   MPI_Comm_rank(PETSC_COMM_WORLD, &rank);
+   MPI_Comm_size(PETSC_COMM_WORLD, &size);
+
+   stringstream ss;
+   ss << "_" << mode+1;
+
+   ofstream out;
+
+   int TXheader[3];
+   int RXheader[3];
+
+   // this rank's range, replacing the deprecated Partitioning()
+   hypre_ParVector *pv=(hypre_ParVector *)(*hpv);
+   const HYPRE_BigInt first=hypre_ParVectorFirstIndex(pv);
+   const int localSize=hpv->Size();
+
+   TXheader[0]=rank;
+   TXheader[1]=(int)first;
+   TXheader[2]=(int)(first+localSize);
+
+   if (rank == 0) {
+
+      // rank 0 data
+      HYPRE_BigInt globalSize=hpv->GlobalSize();
+      double *data=(double *)malloc(globalSize*sizeof(double));
+
+      int i=0;
+      while (i < localSize) {
+         data[TXheader[1]+i]=hpv->Elem(i);
+         i++;
+      }
+
+      // other rank data
+      i=1;
+      while (i < size) {
+         MPI_Recv(RXheader,3,MPI_INT,i,0,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+         MPI_Recv(data+RXheader[1],RXheader[2]-RXheader[1],MPI_DOUBLE,i,1,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+         i++;
+      }
+
+      // save
+      out.open((fem->get_temporaryDirectory()+"/initial_guess_"+name+ss.str()+".dat").c_str(),ofstream::out);
+      if (out.is_open()) {
+         int j=0;
+         while (j < globalSize) {
+            out << setprecision(15) << data[j] << endl;
+            j++;
+         }
+         out.close();
+      }
+
+      if (data) free(data);
+   } else {
+      MPI_Send(TXheader,3,MPI_INT,0,0,PETSC_COMM_WORLD);
+      MPI_Send(hpv->GetData(),localSize,MPI_DOUBLE,0,1,PETSC_COMM_WORLD);
+   }
+}
+
 
 // write as initial guess for the next iteration
 void Fields::writeInitialGuess (fem2D *fem, size_t mode)
@@ -1073,6 +1139,8 @@ void Fields::weightAndAddEH (Fields *a, complex<double> weight)
    weight_and_add_grid(grid_Hz_re,grid_Hz_im,a->grid_Hz_re,a->grid_Hz_im,weight);
 }
 
+//xxx
+/* deprecated due to the *partition=a->Partitioning()
 Vector* getGlobalVector (HypreParVector *a)
 {
    int rank,size;
@@ -1156,6 +1224,93 @@ Vector* getGlobalVector (HypreParVector *a)
       }
       if (pack) free(pack);
    } 
+
+   return b;
+}
+*/
+
+// update courtesy of Claude AI
+Vector* getGlobalVector (HypreParVector *a)
+{
+   int rank,size;
+   MPI_Comm_rank(PETSC_COMM_WORLD, &rank);
+   MPI_Comm_size(PETSC_COMM_WORLD, &size);
+
+   if (a == nullptr) return nullptr;
+
+   Vector *b=new Vector(a->GlobalSize());
+   if (b == nullptr) return nullptr;
+
+   // this rank's range, replacing the deprecated Partitioning()
+   hypre_ParVector *pv=(hypre_ParVector *)(*a);
+   const int low=(int)hypre_ParVectorFirstIndex(pv);
+   const int high=low+a->Size();
+
+   // collect at zero
+
+   if (rank == 0) {
+      int i=low;
+      while (i < high) {
+         b->Elem(i)=a->Elem(i-low);
+         i++;
+      }
+
+      i=1;
+      while (i < size) {
+         int rlow,rhigh;
+         MPI_Recv(&rlow,1,MPI_INT,i,100,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+         MPI_Recv(&rhigh,1,MPI_INT,i,101,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+
+         double *pack=(double *)malloc((rhigh-rlow)*sizeof(double));
+         MPI_Recv(pack,rhigh-rlow,MPI_DOUBLE,i,102,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+         int j=rlow;
+         while (j < rhigh) {
+            b->Elem(j)=pack[j-rlow];
+            j++;
+         }
+         if (pack) free(pack);
+
+         i++;
+      }
+   } else {
+      MPI_Send(&low,1,MPI_INT,0,100,PETSC_COMM_WORLD);
+      MPI_Send(&high,1,MPI_INT,0,101,PETSC_COMM_WORLD);
+
+      double *pack=(double *)malloc((high-low)*sizeof(double));
+      int j=0;
+      while (j < high-low) {
+         pack[j]=a->Elem(j);
+         j++;
+      }
+      MPI_Send(pack,high-low,MPI_DOUBLE,0,102,PETSC_COMM_WORLD);
+      if (pack) free(pack);
+   }
+
+   // distribute
+
+   if (rank == 0) {
+      int i=1;
+      while (i < size) {
+         double *pack=(double *)malloc(b->Size()*sizeof(double));
+         int j=0;
+         while (j < b->Size()) {
+            pack[j]=b->Elem(j);
+            j++;
+         }
+         MPI_Send(pack,b->Size(),MPI_DOUBLE,i,103,PETSC_COMM_WORLD);
+         if (pack) free(pack);
+         i++;
+      }
+   } else {
+      double *pack=(double *)malloc(b->Size()*sizeof(double));
+      MPI_Recv(pack,b->Size(),MPI_DOUBLE,0,103,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
+      int i=0;
+      while (i < b->Size()) {
+         b->Elem(i)=pack[i];
+         i++;
+      }
+      if (pack) free(pack);
+   }
 
    return b;
 }

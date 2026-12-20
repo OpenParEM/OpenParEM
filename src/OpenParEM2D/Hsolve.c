@@ -291,8 +291,8 @@ void convergence (struct projectData *projData, KSPConvergedReason reason)
       else {prefix(); PetscPrintf(PETSC_COMM_WORLD,"                  Converged: ");}
 
       if (reason == KSP_CONVERGED_ITERATING) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"CONVERGED_ITERATING");}
-      if (reason == KSP_CONVERGED_RTOL_NORMAL) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"RTOL_NORMAL");}
-      if (reason == KSP_CONVERGED_ATOL_NORMAL) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"ATOL_NORMAL");}
+      if (reason == KSP_CONVERGED_RTOL_NORMAL_EQUATIONS) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"RTOL_NORMAL");}
+      if (reason == KSP_CONVERGED_ATOL_NORMAL_EQUATIONS) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"ATOL_NORMAL");}
       if (reason == KSP_CONVERGED_RTOL) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"RTOL");}
       if (reason == KSP_CONVERGED_ATOL) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"ATOL");}
       if (reason == KSP_CONVERGED_ITS) {prefix(); PetscPrintf(PETSC_COMM_WORLD,"ITS");}
