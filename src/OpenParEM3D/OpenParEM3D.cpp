@@ -61,29 +61,6 @@ extern "C" void prefix ();
 extern "C" char* get_prefix_text ();
 extern "C" void set_prefix_text (char *);
 
-// for executable search
-
-#ifdef _WIN32
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
-
-static int executable_exists(const char *exe_name) {
-    char full_path[MAX_PATH];
-    // Automatically appends ".exe" if missing and searches CWD + Windows PATH
-    DWORD len = SearchPathA(NULL, exe_name, ".exe", MAX_PATH, full_path, NULL);
-    return (len > 0 && len < MAX_PATH);
-}
-#else
-#include <stdlib.h>
-
-static int executable_exists(const char *exe_name) {
-    char cmd[512];
-    snprintf(cmd, sizeof(cmd), "command -v %s >/dev/null 2>&1", exe_name);
-    return (system(cmd) == 0);
-}
-#endif
-
-
 extern "C" void checkForAbort();
 extern "C" int checkForStop();
 

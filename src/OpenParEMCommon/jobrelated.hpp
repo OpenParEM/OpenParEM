@@ -43,6 +43,7 @@ extern "C" void remove_lock_file (const char *);
 void delete_file (const char *, string, string);
 bool exists_file (const char *, string, string);
 double elapsed_time (chrono::steady_clock::time_point, chrono::steady_clock::time_point);
+int executable_exists (const char *);
 
 #endif
 

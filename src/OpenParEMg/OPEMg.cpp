@@ -6846,6 +6846,11 @@ void eh3D (MPI_Comm *comm, int *err, ...)
 
 void OpenParEMg::on_actionRun_triggered ()
 {
+    int fail;
+    PetscMPIInt rank,size;
+    MPI_Comm_rank(PETSC_COMM_WORLD, &rank);
+    MPI_Comm_size(PETSC_COMM_WORLD, &size);
+
     // check for an existing lock file
 
     QString currentPath;
@@ -6875,28 +6880,49 @@ void OpenParEMg::on_actionRun_triggered ()
 
     // OpenParEM2D
 
-    if (system("OpenParEM2D -h > /dev/null")) {
-        QMessageBox mb;
-        mb.critical(nullptr, "Error","Cannot execute OpenParEM2D.");
-        mb.setFixedSize(500, 200);
-        return;
+    fail=0;
+    if (rank == 0) {
+       if (!executable_exists("OpenParEM2D")) fail=1;
+
+       int i=1;
+       while (i < size) {
+          MPI_Send(&fail,1,MPI_INT,i,304,PETSC_COMM_WORLD);
+          i++;
+       }
+    } else {
+       MPI_Recv(&fail,1,MPI_INT,0,304,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
     }
+
+    if (fail) {
+       prefix(); PetscPrintf(PETSC_COMM_WORLD, "Error","Cannot execute OpenParEM2D.\n");
+       PetscFinalize();
+       exit(1);
+    }
+
+    MPI_Barrier(PETSC_COMM_WORLD);
 
     // OpenParEM3D
 
-    if (system("which OpenParEM3D > /dev/null")) {
-        QMessageBox mb;
-        mb.critical(nullptr, "Error","Cannot find OpenParEM3D.");
-        mb.setFixedSize(500, 200);
-        return;
+    fail=0;
+    if (rank == 0) {
+       if (!executable_exists("OpenParEM3D")) fail=1;
+
+       int i=1;
+       while (i < size) {
+          MPI_Send(&fail,1,MPI_INT,i,305,PETSC_COMM_WORLD);
+          i++;
+       }
+    } else {
+       MPI_Recv(&fail,1,MPI_INT,0,305,PETSC_COMM_WORLD,MPI_STATUS_IGNORE);
     }
 
-    if (system("OpenParEM3D -h > /dev/null")) {
-        QMessageBox mb;
-        mb.critical(nullptr, "Error","Cannot execute OpenParEM3D.");
-        mb.setFixedSize(500, 200);
-        return;
+    if (fail) {
+       prefix(); PetscPrintf(PETSC_COMM_WORLD, "Error","Cannot execute OpenParEM3D.\n");
+       PetscFinalize();
+       exit(1);
     }
+
+    MPI_Barrier(PETSC_COMM_WORLD);
 
     // run OpenParEM3D
 
@@ -6959,20 +6985,29 @@ void OpenParEMg::on_actionRun_triggered ()
 
     MPI_Errhandler errorHandler;
     MPI_Comm_create_errhandler(eh3D,&errorHandler);
-    MPI_Comm_set_errhandler(PETSC_COMM_WORLD,errorHandler);
+    //MPI_Comm_set_errhandler(PETSC_COMM_WORLD,errorHandler);
+    MPI_Comm_set_errhandler(PETSC_COMM_WORLD,MPI_ERRORS_RETURN);
 
     if (MPI_PORT_COMM) MPI_Comm_free(MPI_PORT_COMM);
     MPI_PORT_COMM=new MPI_Comm();
 
-    MPI_Comm_spawn ("OpenParEM3D",argv,projData.gui_slot_count,info,0,PETSC_COMM_WORLD,MPI_PORT_COMM,error_codes);
+    int rc=MPI_Comm_spawn ("OpenParEM3D",argv,projData.gui_slot_count,info,0,PETSC_COMM_WORLD,MPI_PORT_COMM,error_codes);
+    if (rc != MPI_SUCCESS) {
+        char msg[MPI_MAX_ERROR_STRING]; int len;
+        MPI_Error_string(rc,msg,&len);
+        std::cout << "spawn rc=" << rc << ": " << msg << std::endl;
+        fail=1;
+    }
 
     // check that all processes spawned
-    bool fail=false;
+    fail=0;
     int i=0;
     while (i < projData.gui_slot_count) {
-        if (error_codes[i] == MPI_ERR_SPAWN) {
-            fail=true;
-            break;
+        if (error_codes[i] != MPI_SUCCESS) {
+           char msg[MPI_MAX_ERROR_STRING]; int len;
+           MPI_Error_string(error_codes[i],msg,&len);
+           std::cout << "child " << i << ": " << msg << std::endl;
+           fail=1;
         }
         i++;
     }
@@ -7024,7 +7059,7 @@ void OpenParEMg::on_actionStop_triggered ()
 void OpenParEMg::checkFinish ()
 {
     // test for the signal that OpenParEM3D is finished
-    int finished;
+    int finished=0;
     MPI_Test(request,&finished,MPI_STATUS_IGNORE);
 
     if (finished) {
