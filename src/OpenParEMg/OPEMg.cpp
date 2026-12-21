@@ -6894,7 +6894,7 @@ void OpenParEMg::on_actionRun_triggered ()
     }
 
     if (fail) {
-       prefix(); PetscPrintf(PETSC_COMM_WORLD, "Error","Cannot execute OpenParEM2D.\n");
+       prefix(); PetscPrintf(PETSC_COMM_WORLD, "ERROR: Cannot execute OpenParEM2D.\n");
        PetscFinalize();
        exit(1);
     }
@@ -6917,7 +6917,7 @@ void OpenParEMg::on_actionRun_triggered ()
     }
 
     if (fail) {
-       prefix(); PetscPrintf(PETSC_COMM_WORLD, "Error","Cannot execute OpenParEM3D.\n");
+       prefix(); PetscPrintf(PETSC_COMM_WORLD, "ERROR: Cannot execute OpenParEM3D.\n");
        PetscFinalize();
        exit(1);
     }
