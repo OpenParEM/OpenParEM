@@ -82,12 +82,12 @@ find_package(MPI REQUIRED COMPONENTS C CXX Fortran)
 
 include_directories(
     ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_INSTALL_PREFIX}/include/QtOpenGLWidgets
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../include/QtOpenGLWidgets
     ${CMAKE_CURRENT_SOURCE_DIR}/../../src/OpenParEM3D
-    ${CMAKE_INSTALL_PREFIX}/include
-    ${CMAKE_INSTALL_PREFIX}/lib
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../include
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../lib
     ${CMAKE_CURRENT_SOURCE_DIR}/../../src/OpenParEMCommon
-    ${CMAKE_INSTALL_PREFIX}/include/opencascade
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../include/opencascade
     /usr/lib/gcc/x86_64-linux-gnu/9/include
     /usr/include/GL
 )
@@ -177,6 +177,7 @@ qt_add_executable(OpenParEMg
     MeasureDistanceForm.h MeasureDistanceForm.cpp MeasureDistanceForm.ui
     Macro.h Macro.cpp
     Configuration.h Configuration.cpp
+    icons.qrc
 )
 
 
@@ -215,7 +216,7 @@ set(CUSTOM_SOLVER_LIBS
 # 1. Try standard import/static libraries first (.dll.a, .lib, .a, .so)
 find_library(GMSH_LIBRARY
     NAMES gmsh libgmsh
-    PATHS "${CMAKE_INSTALL_PREFIX}/lib" "${CMAKE_INSTALL_PREFIX}/bin"
+    PATHS "${CMAKE_CURRENT_SOURCE_DIR}/../../lib" "${CMAKE_CURRENT_SOURCE_DIR}/../../bin"
     NO_DEFAULT_PATH
 )
 
@@ -223,7 +224,7 @@ find_library(GMSH_LIBRARY
 if(NOT GMSH_LIBRARY AND WIN32)
     find_file(GMSH_LIBRARY
         NAMES gmsh.dll libgmsh.dll
-        PATHS "${CMAKE_INSTALL_PREFIX}/bin" "${CMAKE_INSTALL_PREFIX}/lib"
+        PATHS "${CMAKE_CURRENT_SOURCE_DIR}/../../bin" "${CMAKE_CURRENT_SOURCE_DIR}/../../lib"
         NO_DEFAULT_PATH
     )
 endif()
@@ -245,11 +246,11 @@ endif()
 set(ACTIVE_SOLVER_LIBS "")
 
 foreach(LIB_NAME IN LISTS CUSTOM_SOLVER_LIBS)
-    set(LIB_PATH "${CMAKE_INSTALL_PREFIX}/lib/lib${LIB_NAME}${LIB_EXT}")
+    set(LIB_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/lib${LIB_NAME}${LIB_EXT}")
     
     # Fallback: if .so isn't found on Linux, check if a .a static version exists
     if(NOT EXISTS "${LIB_PATH}" AND EXISTS "${CMAKE_INSTALL_PREFIX}/lib/lib${LIB_NAME}.a")
-        set(LIB_PATH "${CMAKE_INSTALL_PREFIX}/lib/lib${LIB_NAME}.a")
+        set(LIB_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../../lib/lib${LIB_NAME}.a")
     endif()
 
     if(EXISTS "${LIB_PATH}")
@@ -375,7 +376,7 @@ endif()
 
 include(GNUInstallDirs)
 
-qt_add_resources(app_resources logo.qrc)
+qt_add_resources(app_resources logo.qrc icons.qrc)
 target_sources(OpenParEMg PRIVATE ${app_resources})
 
 

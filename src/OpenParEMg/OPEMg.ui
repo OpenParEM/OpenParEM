@@ -184,7 +184,7 @@
      <x>0</x>
      <y>0</y>
      <width>1401</width>
-     <height>22</height>
+     <height>23</height>
     </rect>
    </property>
    <widget class="QMenu" name="menuFile">
@@ -338,17 +338,11 @@
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
   <action name="actionOpen">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::DocumentOpen"/>
-   </property>
    <property name="text">
     <string>Open ...</string>
    </property>
   </action>
   <action name="actionNew">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::DocumentNew"/>
-   </property>
    <property name="text">
     <string>New</string>
    </property>
@@ -364,17 +358,11 @@
    </property>
   </action>
   <action name="actionAbout">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::HelpAbout"/>
-   </property>
    <property name="text">
     <string>About ...</string>
    </property>
   </action>
   <action name="actionLicense">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::HelpFaq"/>
-   </property>
    <property name="text">
     <string>License ...</string>
    </property>
@@ -385,9 +373,6 @@
    </property>
   </action>
   <action name="actionSaveAs">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::DocumentSaveAs"/>
-   </property>
    <property name="text">
     <string>Save As ...</string>
    </property>
@@ -408,9 +393,6 @@
    </property>
   </action>
   <action name="actionExit">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::ApplicationExit"/>
-   </property>
    <property name="text">
     <string>Exit</string>
    </property>
@@ -421,9 +403,6 @@
    </property>
   </action>
   <action name="actionFitSelected">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::AddressBookNew"/>
-   </property>
    <property name="text">
     <string>Fit Selected</string>
    </property>
@@ -482,9 +461,6 @@
    </property>
   </action>
   <action name="actionMeshGenerate">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::MediaPlaybackStart"/>
-   </property>
    <property name="text">
     <string>Generate</string>
    </property>
@@ -493,17 +469,11 @@
    </property>
   </action>
   <action name="actionMeshSave">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::DocumentSave"/>
-   </property>
    <property name="text">
     <string>Save</string>
    </property>
   </action>
   <action name="actionMeshDelete">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::EditDelete"/>
-   </property>
    <property name="text">
     <string>Delete</string>
    </property>
@@ -522,9 +492,6 @@
    </property>
   </action>
   <action name="actionRun">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::MediaPlaybackStart"/>
-   </property>
    <property name="text">
     <string>Run</string>
    </property>
@@ -533,9 +500,6 @@
    </property>
   </action>
   <action name="actionStop">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::MediaPlaybackStop"/>
-   </property>
    <property name="text">
     <string>Stop</string>
    </property>
@@ -544,9 +508,6 @@
    </property>
   </action>
   <action name="actionAbort">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::ProcessStop"/>
-   </property>
    <property name="text">
     <string>Abort</string>
    </property>
@@ -596,25 +557,16 @@
    </property>
   </action>
   <action name="actionMeshSaveAs">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::DocumentSaveAs"/>
-   </property>
    <property name="text">
     <string>Save As ...</string>
    </property>
   </action>
   <action name="actionSave">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::DocumentSave"/>
-   </property>
    <property name="text">
     <string>Save</string>
    </property>
   </action>
   <action name="actionAbortAndExit">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::ProcessStop"/>
-   </property>
    <property name="text">
     <string>Abort and Exit</string>
    </property>
@@ -703,9 +655,6 @@
    </property>
   </action>
   <action name="actionUndo">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::EditUndo"/>
-   </property>
    <property name="text">
     <string>Undo</string>
    </property>
@@ -714,9 +663,6 @@
    </property>
   </action>
   <action name="actionRedo">
-   <property name="icon">
-    <iconset theme="QIcon::ThemeIcon::EditRedo"/>
-   </property>
    <property name="text">
     <string>Redo</string>
    </property>

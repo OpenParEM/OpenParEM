@@ -1,0 +1,198 @@
+<RCC>
+    <qresource prefix="/icons">
+
+        <file alias="Humanity/index.theme">icons/Humanity/index.theme</file>
+
+        <file alias="Humanity/actions/128/document-new.svg">icons/Humanity/actions/128/document-new.svg</file>
+        <file alias="Humanity/actions/16/document-new.svg">icons/Humanity/actions/16/document-new.svg</file>
+        <file alias="Humanity/actions@2/128/document-new.svg">icons/Humanity/actions@2/128/document-new.svg</file>
+        <file alias="Humanity/actions@2/16/document-new.svg">icons/Humanity/actions@2/16/document-new.svg</file>
+        <file alias="Humanity/actions@2/22/document-new.svg">icons/Humanity/actions@2/22/document-new.svg</file>
+        <file alias="Humanity/actions@2/24/document-new.svg">icons/Humanity/actions@2/24/document-new.svg</file>
+        <file alias="Humanity/actions/22/document-new.svg">icons/Humanity/actions/22/document-new.svg</file>
+        <file alias="Humanity/actions@2/32/document-new.svg">icons/Humanity/actions@2/32/document-new.svg</file>
+        <file alias="Humanity/actions@2/48/document-new.svg">icons/Humanity/actions@2/48/document-new.svg</file>
+        <file alias="Humanity/actions/24/document-new.svg">icons/Humanity/actions/24/document-new.svg</file>
+        <file alias="Humanity/actions@2/64/document-new.svg">icons/Humanity/actions@2/64/document-new.svg</file>
+        <file alias="Humanity/actions/32/document-new.svg">icons/Humanity/actions/32/document-new.svg</file>
+        <file alias="Humanity/actions/48/document-new.svg">icons/Humanity/actions/48/document-new.svg</file>
+        <file alias="Humanity/actions/64/document-new.svg">icons/Humanity/actions/64/document-new.svg</file>
+
+        <file alias="Humanity/actions/16/document-open.svg">icons/Humanity/actions/16/document-open.svg</file>
+        <file alias="Humanity/actions@2/16/document-open.svg">icons/Humanity/actions@2/16/document-open.svg</file>
+        <file alias="Humanity/actions@2/24/document-open.svg">icons/Humanity/actions@2/24/document-open.svg</file>
+        <file alias="Humanity/actions@2/48/document-open.svg">icons/Humanity/actions@2/48/document-open.svg</file>
+        <file alias="Humanity/actions/24/document-open.svg">icons/Humanity/actions/24/document-open.svg</file>
+        <file alias="Humanity/actions/48/document-open.svg">icons/Humanity/actions/48/document-open.svg</file>
+
+        <file alias="Humanity/actions/16/document-save.svg">icons/Humanity/actions/16/document-save.svg</file>
+        <file alias="Humanity/actions@2/16/document-save.svg">icons/Humanity/actions@2/16/document-save.svg</file>
+        <file alias="Humanity/actions@2/22/document-save.svg">icons/Humanity/actions@2/22/document-save.svg</file>
+        <file alias="Humanity/actions@2/24/document-save.svg">icons/Humanity/actions@2/24/document-save.svg</file>
+        <file alias="Humanity/actions/22/document-save.svg">icons/Humanity/actions/22/document-save.svg</file>
+        <file alias="Humanity/actions@2/48/document-save.svg">icons/Humanity/actions@2/48/document-save.svg</file>
+        <file alias="Humanity/actions/24/document-save.svg">icons/Humanity/actions/24/document-save.svg</file>
+        <file alias="Humanity/actions/48/document-save.svg">icons/Humanity/actions/48/document-save.svg</file>
+
+        <file alias="Humanity/actions/16/document-save-as.svg">icons/Humanity/actions/16/document-save-as.svg</file>
+        <file alias="Humanity/actions@2/16/document-save-as.svg">icons/Humanity/actions@2/16/document-save-as.svg</file>
+        <file alias="Humanity/actions@2/22/document-save-as.svg">icons/Humanity/actions@2/22/document-save-as.svg</file>
+        <file alias="Humanity/actions@2/24/document-save-as.svg">icons/Humanity/actions@2/24/document-save-as.svg</file>
+        <file alias="Humanity/actions/22/document-save-as.svg">icons/Humanity/actions/22/document-save-as.svg</file>
+        <file alias="Humanity/actions@2/48/document-save-as.svg">icons/Humanity/actions@2/48/document-save-as.svg</file>
+        <file alias="Humanity/actions/24/document-save-as.svg">icons/Humanity/actions/24/document-save-as.svg</file>
+        <file alias="Humanity/actions/48/document-save-as.svg">icons/Humanity/actions/48/document-save-as.svg</file>
+
+        <file alias="Humanity/actions/128/edit-delete.svg">icons/Humanity/actions/128/edit-delete.svg</file>
+        <file alias="Humanity/actions/16/edit-delete.svg">icons/Humanity/actions/16/edit-delete.svg</file>
+        <file alias="Humanity/actions@2/128/edit-delete.svg">icons/Humanity/actions@2/128/edit-delete.svg</file>
+        <file alias="Humanity/actions@2/16/edit-delete.svg">icons/Humanity/actions@2/16/edit-delete.svg</file>
+        <file alias="Humanity/actions@2/22/edit-delete.svg">icons/Humanity/actions@2/22/edit-delete.svg</file>
+        <file alias="Humanity/actions@2/24/edit-delete.svg">icons/Humanity/actions@2/24/edit-delete.svg</file>
+        <file alias="Humanity/actions/22/edit-delete.svg">icons/Humanity/actions/22/edit-delete.svg</file>
+        <file alias="Humanity/actions@2/32/edit-delete.svg">icons/Humanity/actions@2/32/edit-delete.svg</file>
+        <file alias="Humanity/actions@2/48/edit-delete.svg">icons/Humanity/actions@2/48/edit-delete.svg</file>
+        <file alias="Humanity/actions/24/edit-delete.svg">icons/Humanity/actions/24/edit-delete.svg</file>
+        <file alias="Humanity/actions@2/64/edit-delete.svg">icons/Humanity/actions@2/64/edit-delete.svg</file>
+        <file alias="Humanity/actions/32/edit-delete.svg">icons/Humanity/actions/32/edit-delete.svg</file>
+        <file alias="Humanity/actions/48/edit-delete.svg">icons/Humanity/actions/48/edit-delete.svg</file>
+        <file alias="Humanity/actions/64/edit-delete.svg">icons/Humanity/actions/64/edit-delete.svg</file>
+
+        <file alias="Humanity/actions@2/22/document-import.svg">icons/Humanity/actions@2/22/document-import.svg</file>
+        <file alias="Humanity/actions@2/24/document-import.svg">icons/Humanity/actions@2/24/document-import.svg</file>
+        <file alias="Humanity/actions/22/document-import.svg">icons/Humanity/actions/22/document-import.svg</file>
+        <file alias="Humanity/actions@2/48/document-import.svg">icons/Humanity/actions@2/48/document-import.svg</file>
+        <file alias="Humanity/actions/24/document-import.svg">icons/Humanity/actions/24/document-import.svg</file>
+        <file alias="Humanity/actions/48/document-import.svg">icons/Humanity/actions/48/document-import.svg</file>
+
+        <file alias="Humanity/actions@2/22/document-export.svg">icons/Humanity/actions@2/22/document-export.svg</file>
+        <file alias="Humanity/actions@2/24/document-export.svg">icons/Humanity/actions@2/24/document-export.svg</file>
+        <file alias="Humanity/actions/22/document-export.svg">icons/Humanity/actions/22/document-export.svg</file>
+        <file alias="Humanity/actions@2/48/document-export.svg">icons/Humanity/actions@2/48/document-export.svg</file>
+        <file alias="Humanity/actions/24/document-export.svg">icons/Humanity/actions/24/document-export.svg</file>
+        <file alias="Humanity/actions/48/document-export.svg">icons/Humanity/actions/48/document-export.svg</file>
+
+        <file alias="Humanity/actions/16/window-close.svg">icons/Humanity/actions/16/window-close.svg</file>
+        <file alias="Humanity/actions@2/16/window-close.svg">icons/Humanity/actions@2/16/window-close.svg</file>
+        <file alias="Humanity/actions@2/22/window-close.svg">icons/Humanity/actions@2/22/window-close.svg</file>
+        <file alias="Humanity/actions@2/24/window-close.svg">icons/Humanity/actions@2/24/window-close.svg</file>
+        <file alias="Humanity/actions/22/window-close.svg">icons/Humanity/actions/22/window-close.svg</file>
+        <file alias="Humanity/actions@2/48/window-close.svg">icons/Humanity/actions@2/48/window-close.svg</file>
+        <file alias="Humanity/actions/24/window-close.svg">icons/Humanity/actions/24/window-close.svg</file>
+        <file alias="Humanity/actions/48/window-close.svg">icons/Humanity/actions/48/window-close.svg</file>
+
+        <file alias="Humanity/actions/16/exit.svg">icons/Humanity/actions/16/exit.svg</file>
+        <file alias="Humanity/actions@2/16/exit.svg">icons/Humanity/actions@2/16/exit.svg</file>
+        <file alias="Humanity/actions@2/22/exit.svg">icons/Humanity/actions@2/22/exit.svg</file>
+        <file alias="Humanity/actions@2/24/exit.svg">icons/Humanity/actions@2/24/exit.svg</file>
+        <file alias="Humanity/actions/22/exit.svg">icons/Humanity/actions/22/exit.svg</file>
+        <file alias="Humanity/actions@2/32/exit.svg">icons/Humanity/actions@2/32/exit.svg</file>
+        <file alias="Humanity/actions@2/48/exit.svg">icons/Humanity/actions@2/48/exit.svg</file>
+        <file alias="Humanity/actions/24/exit.svg">icons/Humanity/actions/24/exit.svg</file>
+        <file alias="Humanity/actions/32/exit.svg">icons/Humanity/actions/32/exit.svg</file>
+        <file alias="Humanity/actions/48/exit.svg">icons/Humanity/actions/48/exit.svg</file>
+
+        <file alias="Humanity/actions/16/media-playback-start.svg">icons/Humanity/actions/16/media-playback-start.svg</file>
+        <file alias="Humanity/actions@2/16/media-playback-start.svg">icons/Humanity/actions@2/16/media-playback-start.svg</file>
+        <file alias="Humanity/actions@2/22/media-playback-start.svg">icons/Humanity/actions@2/22/media-playback-start.svg</file>
+        <file alias="Humanity/actions@2/24/media-playback-start.svg">icons/Humanity/actions@2/24/media-playback-start.svg</file>
+        <file alias="Humanity/actions/22/media-playback-start.svg">icons/Humanity/actions/22/media-playback-start.svg</file>
+        <file alias="Humanity/actions@2/48/media-playback-start.svg">icons/Humanity/actions@2/48/media-playback-start.svg</file>
+        <file alias="Humanity/actions/24/media-playback-start.svg">icons/Humanity/actions/24/media-playback-start.svg</file>
+        <file alias="Humanity/actions/48/media-playback-start.svg">icons/Humanity/actions/48/media-playback-start.svg</file>
+
+        <file alias="Humanity/actions/128/media-playback-stop.svg">icons/Humanity/actions/128/media-playback-stop.svg</file>
+        <file alias="Humanity/actions/16/media-playback-stop.svg">icons/Humanity/actions/16/media-playback-stop.svg</file>
+        <file alias="Humanity/actions@2/128/media-playback-stop.svg">icons/Humanity/actions@2/128/media-playback-stop.svg</file>
+        <file alias="Humanity/actions@2/16/media-playback-stop.svg">icons/Humanity/actions@2/16/media-playback-stop.svg</file>
+        <file alias="Humanity/actions@2/22/media-playback-stop.svg">icons/Humanity/actions@2/22/media-playback-stop.svg</file>
+        <file alias="Humanity/actions@2/24/media-playback-stop.svg">icons/Humanity/actions@2/24/media-playback-stop.svg</file>
+        <file alias="Humanity/actions/22/media-playback-stop.svg">icons/Humanity/actions/22/media-playback-stop.svg</file>
+        <file alias="Humanity/actions@2/32/media-playback-stop.svg">icons/Humanity/actions@2/32/media-playback-stop.svg</file>
+        <file alias="Humanity/actions@2/48/media-playback-stop.svg">icons/Humanity/actions@2/48/media-playback-stop.svg</file>
+        <file alias="Humanity/actions/24/media-playback-stop.svg">icons/Humanity/actions/24/media-playback-stop.svg</file>
+        <file alias="Humanity/actions@2/64/media-playback-stop.svg">icons/Humanity/actions@2/64/media-playback-stop.svg</file>
+        <file alias="Humanity/actions/32/media-playback-stop.svg">icons/Humanity/actions/32/media-playback-stop.svg</file>
+        <file alias="Humanity/actions/48/media-playback-stop.svg">icons/Humanity/actions/48/media-playback-stop.svg</file>
+        <file alias="Humanity/actions/64/media-playback-stop.svg">icons/Humanity/actions/64/media-playback-stop.svg</file>
+
+        <file alias="Humanity/actions/128/gtk-cancel.svg">icons/Humanity/actions/128/gtk-cancel.svg</file>
+        <file alias="Humanity/actions/16/gtk-cancel.svg">icons/Humanity/actions/16/gtk-cancel.svg</file>
+        <file alias="Humanity/actions@2/128/gtk-cancel.svg">icons/Humanity/actions@2/128/gtk-cancel.svg</file>
+        <file alias="Humanity/actions@2/16/gtk-cancel.svg">icons/Humanity/actions@2/16/gtk-cancel.svg</file>
+        <file alias="Humanity/actions@2/22/gtk-cancel.svg">icons/Humanity/actions@2/22/gtk-cancel.svg</file>
+        <file alias="Humanity/actions@2/24/gtk-cancel.svg">icons/Humanity/actions@2/24/gtk-cancel.svg</file>
+        <file alias="Humanity/actions/22/gtk-cancel.svg">icons/Humanity/actions/22/gtk-cancel.svg</file>
+        <file alias="Humanity/actions@2/32/gtk-cancel.svg">icons/Humanity/actions@2/32/gtk-cancel.svg</file>
+        <file alias="Humanity/actions@2/48/gtk-cancel.svg">icons/Humanity/actions@2/48/gtk-cancel.svg</file>
+        <file alias="Humanity/actions/24/gtk-cancel.svg">icons/Humanity/actions/24/gtk-cancel.svg</file>
+        <file alias="Humanity/actions@2/64/gtk-cancel.svg">icons/Humanity/actions@2/64/gtk-cancel.svg</file>
+        <file alias="Humanity/actions/32/gtk-cancel.svg">icons/Humanity/actions/32/gtk-cancel.svg</file>
+        <file alias="Humanity/actions/48/gtk-cancel.svg">icons/Humanity/actions/48/gtk-cancel.svg</file>
+        <file alias="Humanity/actions/64/gtk-cancel.svg">icons/Humanity/actions/64/gtk-cancel.svg</file>
+
+        <file alias="Humanity/mimes/16/ascii.svg">icons/Humanity/mimes/16/ascii.svg</file>
+        <file alias="Humanity/mimes@2/16/ascii.svg">icons/Humanity/mimes@2/16/ascii.svg</file>
+        <file alias="Humanity/mimes@2/22/ascii.svg">icons/Humanity/mimes@2/22/ascii.svg</file>
+        <file alias="Humanity/mimes@2/24/ascii.svg">icons/Humanity/mimes@2/24/ascii.svg</file>
+        <file alias="Humanity/mimes/22/ascii.svg">icons/Humanity/mimes/22/ascii.svg</file>
+        <file alias="Humanity/mimes@2/32/ascii.svg">icons/Humanity/mimes@2/32/ascii.svg</file>
+        <file alias="Humanity/mimes@2/48/ascii.svg">icons/Humanity/mimes@2/48/ascii.svg</file>
+        <file alias="Humanity/mimes/24/ascii.svg">icons/Humanity/mimes/24/ascii.svg</file>
+        <file alias="Humanity/mimes/32/ascii.svg">icons/Humanity/mimes/32/ascii.svg</file>
+        <file alias="Humanity/mimes/48/ascii.svg">icons/Humanity/mimes/48/ascii.svg</file>
+
+
+        <file alias="Yaru/index.theme">icons/Yaru/index.theme</file>
+
+        <file alias="Yaru/16x16@2x/actions/gtk-undo-ltr.png">icons/Yaru/16x16@2x/actions/gtk-undo-ltr.png</file>
+        <file alias="Yaru/16x16/actions/gtk-undo-ltr.png">icons/Yaru/16x16/actions/gtk-undo-ltr.png</file>
+        <file alias="Yaru/22x22/actions/gtk-undo-ltr.png">icons/Yaru/22x22/actions/gtk-undo-ltr.png</file>
+        <file alias="Yaru/24x24@2x/actions/gtk-undo-ltr.png">icons/Yaru/24x24@2x/actions/gtk-undo-ltr.png</file>
+        <file alias="Yaru/24x24/actions/gtk-undo-ltr.png">icons/Yaru/24x24/actions/gtk-undo-ltr.png</file>
+        <file alias="Yaru/256x256@2x/actions/gtk-undo-ltr.png">icons/Yaru/256x256@2x/actions/gtk-undo-ltr.png</file>
+        <file alias="Yaru/256x256/actions/gtk-undo-ltr.png">icons/Yaru/256x256/actions/gtk-undo-ltr.png</file>
+        <file alias="Yaru/32x32@2x/actions/gtk-undo-ltr.png">icons/Yaru/32x32@2x/actions/gtk-undo-ltr.png</file>
+        <file alias="Yaru/32x32/actions/gtk-undo-ltr.png">icons/Yaru/32x32/actions/gtk-undo-ltr.png</file>
+        <file alias="Yaru/48x48@2x/actions/gtk-undo-ltr.png">icons/Yaru/48x48@2x/actions/gtk-undo-ltr.png</file>
+        <file alias="Yaru/48x48/actions/gtk-undo-ltr.png">icons/Yaru/48x48/actions/gtk-undo-ltr.png</file>
+
+        <file alias="Yaru/16x16@2x/actions/gtk-redo-ltr.png">icons/Yaru/16x16@2x/actions/gtk-redo-ltr.png</file>
+        <file alias="Yaru/16x16/actions/gtk-redo-ltr.png">icons/Yaru/16x16/actions/gtk-redo-ltr.png</file>
+        <file alias="Yaru/22x22/actions/gtk-redo-ltr.png">icons/Yaru/22x22/actions/gtk-redo-ltr.png</file>
+        <file alias="Yaru/24x24@2x/actions/gtk-redo-ltr.png">icons/Yaru/24x24@2x/actions/gtk-redo-ltr.png</file>
+        <file alias="Yaru/24x24/actions/gtk-redo-ltr.png">icons/Yaru/24x24/actions/gtk-redo-ltr.png</file>
+        <file alias="Yaru/256x256@2x/actions/gtk-redo-ltr.png">icons/Yaru/256x256@2x/actions/gtk-redo-ltr.png</file>
+        <file alias="Yaru/256x256/actions/gtk-redo-ltr.png">icons/Yaru/256x256/actions/gtk-redo-ltr.png</file>
+        <file alias="Yaru/32x32@2x/actions/gtk-redo-ltr.png">icons/Yaru/32x32@2x/actions/gtk-redo-ltr.png</file>
+        <file alias="Yaru/32x32/actions/gtk-redo-ltr.png">icons/Yaru/32x32/actions/gtk-redo-ltr.png</file>
+        <file alias="Yaru/48x48@2x/actions/gtk-redo-ltr.png">icons/Yaru/48x48@2x/actions/gtk-redo-ltr.png</file>
+        <file alias="Yaru/48x48/actions/gtk-redo-ltr.png">icons/Yaru/48x48/actions/gtk-redo-ltr.png</file>
+
+        <file alias="Yaru/24x24/legacy/draw-line.svg">icons/Yaru/24x24/legacy/draw-line.svg</file>
+        <file alias="Yaru/24x24/legacy/draw-path.svg">icons/Yaru/24x24/legacy/draw-path.svg</file>
+        <file alias="Yaru/24x24/legacy/draw-ellipse.svg">icons/Yaru/24x24/legacy/draw-ellipse.svg</file>
+        <file alias="Yaru/24x24/legacy/draw-rectangle.svg">icons/Yaru/24x24/legacy/draw-rectangle.svg</file>
+        <file alias="Yaru/24x24/legacy/tool-measure.svg">icons/Yaru/24x24/legacy/tool-measure.svg</file>
+
+        <file alias="Yaru/16x16@2x/actions/help-about.png">icons/Yaru/16x16@2x/actions/help-about.png</file>
+        <file alias="Yaru/16x16/actions/help-about.png">icons/Yaru/16x16/actions/help-about.png</file>
+        <file alias="Yaru/22x22@2x/actions/help-about.png">icons/Yaru/22x22@2x/actions/help-about.png</file>
+        <file alias="Yaru/22x22/actions/help-about.png">icons/Yaru/22x22/actions/help-about.png</file>
+        <file alias="Yaru/24x24@2x/actions/help-about.png">icons/Yaru/24x24@2x/actions/help-about.png</file>
+        <file alias="Yaru/24x24/actions/help-about.png">icons/Yaru/24x24/actions/help-about.png</file>
+        <file alias="Yaru/256x256@2x/actions/help-about.png">icons/Yaru/256x256@2x/actions/help-about.png</file>
+        <file alias="Yaru/256x256/actions/help-about.png">icons/Yaru/256x256/actions/help-about.png</file>
+        <file alias="Yaru/32x32@2x/actions/help-about.png">icons/Yaru/32x32@2x/actions/help-about.png</file>
+        <file alias="Yaru/32x32/actions/help-about.png">icons/Yaru/32x32/actions/help-about.png</file>
+        <file alias="Yaru/48x48@2x/actions/help-about.png">icons/Yaru/48x48@2x/actions/help-about.png</file>
+        <file alias="Yaru/48x48/actions/help-about.png">icons/Yaru/48x48/actions/help-about.png</file>
+
+
+        <file alias="HighContrast/index.theme">icons/HighContrast/index.theme</file>
+
+        <file alias="HighContrast/scalable/actions/edit-undo.svg">icons/HighContrast/scalable/actions/edit-undo.svg</file>
+        <file alias="HighContrast/scalable/actions/edit-redo.svg">icons/HighContrast/scalable/actions/edit-redo.svg</file>
+
+    </qresource>
+</RCC>

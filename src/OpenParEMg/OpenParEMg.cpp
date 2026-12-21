@@ -89,6 +89,8 @@ int main(int argc, char *argv[])
 #ifdef Q_OS_LINUX
     qputenv("QT_QPA_PLATFORM","xcb");
     qputenv("QT_QPA_PLATFORMTHEME","generic");
+    //qputenv("GTK_USE_PORTAL", "0");
+
 #endif
 
     // Must be set before QApplication is constructed.
@@ -107,6 +109,21 @@ int main(int argc, char *argv[])
     OpenParEMg w;
     w.setWindowIcon(QIcon(":/images/images/logo2.svg"));
     a.setDesktopFileName("OpenParEMg");   // harmless on Windows (no-op)
+
+
+
+    // QIcon::setThemeSearchPaths(
+    //     QStringList() << "/usr/share/icons"
+    //                   << QDir::homePath() + "/.local/share/icons"
+    //     );
+
+    // QIcon::setThemeName("Yaru");
+
+    QIcon::setThemeSearchPaths(QStringList() << ":/icons");
+    QIcon::setThemeName("Humanity");
+
+
+
 
 #ifdef Q_OS_LINUX
     // X11: change the window background from black to white

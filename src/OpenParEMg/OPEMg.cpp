@@ -202,7 +202,55 @@ OpenParEMg::OpenParEMg (QWidget *parent)
         ui->drawingWindow->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
     }
 
+    // menu icons
+
+    // File
+    ui->actionNew->setIcon(QIcon::fromTheme("document-new"));
+    ui->actionOpen->setIcon(QIcon::fromTheme("document-open"));
+    ui->actionSave->setIcon(QIcon::fromTheme("document-save"));
+    ui->actionSaveAs->setIcon(QIcon::fromTheme("document-save-as"));
+    ui->actionImportBrep->setIcon(QIcon::fromTheme("document-import"));
+    ui->actionImportStep->setIcon(QIcon::fromTheme("document-import"));
+    ui->actionExportBrep->setIcon(QIcon::fromTheme("document-export"));
+    ui->actionExportStep->setIcon(QIcon::fromTheme("document-export"));
+    ui->actionClose->setIcon(QIcon::fromTheme("window-close"));
+    ui->actionExit->setIcon(QIcon::fromTheme("exit"));
+
+    // Edit
+    ui->actionUndo->setIcon(QIcon::fromTheme("gtk-undo-ltr"));
+    ui->actionRedo->setIcon(QIcon::fromTheme("gtk-redo-ltr"));
+    ui->actionDrawLine->setIcon(QIcon::fromTheme("draw-line"));
+    ui->actionDrawPolyline->setIcon(QIcon::fromTheme("draw-path"));
+    ui->actionDrawPolycircle->setIcon(QIcon::fromTheme("draw-ellipse"));
+    ui->actionDrawRectangle->setIcon(QIcon::fromTheme("draw-rectangle"));
+
+    // Mesh
+    ui->actionMeshLoad->setIcon(QIcon::fromTheme("document-open"));
+    ui->actionMeshGenerate->setIcon(QIcon::fromTheme("media-playback-start"));
+    ui->actionMeshSave->setIcon(QIcon::fromTheme("document-save"));
+    ui->actionMeshSaveAs->setIcon(QIcon::fromTheme("document-save-as"));
+    ui->actionMeshDelete->setIcon(QIcon::fromTheme("edit-delete"));
+
+
+    // Run
+    ui->actionRun->setIcon(QIcon::fromTheme("media-playback-start"));
+    ui->actionStop->setIcon(QIcon::fromTheme("media-playback-stop"));
+    ui->actionAbort->setIcon(QIcon::fromTheme("gtk-cancel"));
+    ui->actionAbortAndExit->setIcon(QIcon::fromTheme("exit"));
+
+
+    // Tools
+    ui->actionMeasure->setIcon(QIcon::fromTheme("tool-measure"));
+    ui->actionMacroLoad->setIcon(QIcon::fromTheme("document-import"));
+    ui->actionMacroRun->setIcon(QIcon::fromTheme("media-playback-start"));
+    ui->actionMacroStop->setIcon(QIcon::fromTheme("media-playback-stop"));
+    ui->actionMacroClose->setIcon(QIcon::fromTheme("window-close"));
+
+    // Help
+
     // set the starting window size
+    ui->actionAbout->setIcon(QIcon::fromTheme("help-about"));
+    ui->actionLicense->setIcon(QIcon::fromTheme("ascii"));
 
     QScreen *screen=QGuiApplication::primaryScreen();
     QSize maxAvailableSize=screen->availableSize();
