@@ -19,10 +19,6 @@
   <property name="windowTitle">
    <string>OpenParEMg</string>
   </property>
-  <property name="windowIcon">
-   <iconset resource="logo.qrc">
-    <normaloff>:/images/images/logo2.svg</normaloff>:/images/images/logo2.svg</iconset>
-  </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QHBoxLayout" name="horizontalLayout">
     <item>
