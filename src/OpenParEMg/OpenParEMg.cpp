@@ -104,10 +104,23 @@ int main(int argc, char *argv[])
     QCoreApplication::setAttribute(Qt::AA_UseDesktopOpenGL);
 #endif
 
+//xxx
+qputenv("QT_QPA_PLATFORM", "windows:fontengine=freetype");
+
     QApplication a(argc, argv);
+//xxx
+QApplication::setStyle("Fusion");
+
+//xxx
+//a.setWindowIcon(QIcon(":/logo2.png"));
+const QString path = ":/images/images/logo2.ico";
+QIcon icon(path);
+std::cout << "exists: " << QFile::exists(path)
+          << "  sizes: " << icon.availableSizes().size() << std::endl;
+std::cout.flush();
+a.setWindowIcon(icon);
 
     OpenParEMg w;
-    w.setWindowIcon(QIcon(":/images/images/logo2.svg"));
     a.setDesktopFileName("OpenParEMg");   // harmless on Windows (no-op)
 
 

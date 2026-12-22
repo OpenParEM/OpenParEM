@@ -210,7 +210,10 @@ set(CUSTOM_SOLVER_LIBS
     flapack fblas
 )
 
-
+if(WIN32)
+    enable_language(RC)
+    target_sources(OpenParEMg PRIVATE images/logo2.rc)
+endif()
 
 
 # 1. Try standard import/static libraries first (.dll.a, .lib, .a, .so)

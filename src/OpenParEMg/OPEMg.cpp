@@ -305,8 +305,11 @@ OpenParEMg::OpenParEMg (QWidget *parent)
     styleText="QWidget { font-size: " + QString::number(configuration.getDefaultFontSize()) + "pt; }";
     setStyleSheet(styleText);
 
-    QFont monoFont=QFontDatabase::systemFont(QFontDatabase::FixedFont);
-    monoFont.setPointSizeF(configuration.getLogFontSize());
+//    QFont monoFont=QFontDatabase::systemFont(QFontDatabase::FixedFont);
+//    monoFont.setPointSizeF(configuration.getLogFontSize());
+QFont monoFont("Consolas");
+monoFont.setStyleHint(QFont::Monospace);  // fallback if unavailable
+monoFont.setPointSizeF(configuration.getLogFontSize());
 
     ui->logText->setFont(monoFont);
     ui->logText->document()->setDefaultFont(monoFont);
