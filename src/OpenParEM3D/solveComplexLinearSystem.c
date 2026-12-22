@@ -101,7 +101,7 @@ void checkForAbort ()
             MPI_Request_free(&stopRequest);
          }
 
-         //MPI_Comm_disconnect(&parent);
+         MPI_Comm_disconnect(&parent);
 
          prefix(); PetscPrintf(PETSC_COMM_WORLD,"Job aborted.\n");
 

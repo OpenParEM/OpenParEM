@@ -655,7 +655,8 @@ OpenParEMg::~OpenParEMg ()
     if (relay) {delete relay; relay=nullptr;}
     if (timer) delete timer;
     if (macro) delete macro;
-    if (MPI_PORT_COMM) MPI_Comm_free(MPI_PORT_COMM);
+    //if (MPI_PORT_COMM) MPI_Comm_free(MPI_PORT_COMM);
+    if (MPI_PORT_COMM) MPI_Comm_disconnect(MPI_PORT_COMM);
     if (request) MPI_Request_free(request);
     gmsh::finalize();
     PetscFinalize();
@@ -7195,6 +7196,10 @@ void OpenParEMg::on_actionAbortAndExit_triggered ()
         remove(lockfile.c_str());
     }
 
+    if (MPI_PORT_COMM) {
+       MPI_Abort(*MPI_PORT_COMM,0);
+    }
+  
     QApplication::quit();
 }
 
