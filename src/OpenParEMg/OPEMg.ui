@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1401</width>
-    <height>904</height>
+    <height>909</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -20,8 +20,8 @@
    <string>OpenParEMg</string>
   </property>
   <property name="windowIcon">
-   <iconset>
-    <normaloff>:/images/images/logo.png</normaloff>:/images/images/logo.png</iconset>
+   <iconset resource="logo.qrc">
+    <normaloff>:/images/images/logo2.svg</normaloff>:/images/images/logo2.svg</iconset>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QHBoxLayout" name="horizontalLayout">
@@ -723,6 +723,8 @@
    <header>CustomOpenGLWidget.h</header>
   </customwidget>
  </customwidgets>
- <resources/>
+ <resources>
+  <include location="logo.qrc"/>
+ </resources>
  <connections/>
 </ui>

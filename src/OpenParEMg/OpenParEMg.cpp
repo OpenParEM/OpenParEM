@@ -83,14 +83,10 @@ int main(int argc, char *argv[])
 
 
 #ifdef Q_OS_LINUX
-  #include <X11/Xlib.h>   // keep after Qt headers (Xlib #defines None, Bool, etc.)
-#endif
-
-#ifdef Q_OS_LINUX
+    #include <X11/Xlib.h>   // keep after Qt headers (Xlib #defines None, Bool, etc.)
     qputenv("QT_QPA_PLATFORM","xcb");
     qputenv("QT_QPA_PLATFORMTHEME","generic");
     //qputenv("GTK_USE_PORTAL", "0");
-
 #endif
 
     // Must be set before QApplication is constructed.
@@ -100,12 +96,12 @@ int main(int argc, char *argv[])
     fmt.setStencilBufferSize(8);
     fmt.setRenderableType(QSurfaceFormat::OpenGL);   // desktop GL, not GLES/ANGLE
     QSurfaceFormat::setDefaultFormat(fmt);
+
 #ifdef Q_OS_WIN
     QCoreApplication::setAttribute(Qt::AA_UseDesktopOpenGL);
+    qputenv("QT_QPA_PLATFORM", "windows:fontengine=freetype");
 #endif
 
-//xxx
-qputenv("QT_QPA_PLATFORM", "windows:fontengine=freetype");
 
     QApplication a(argc, argv);
 //xxx
