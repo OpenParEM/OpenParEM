@@ -86,11 +86,7 @@ void SimOptions::set_projData (struct projectData *a)
     ui->referenceImpedance->setValue(referenceImpedance);
     if (referenceImpedance == 0) {
         ui->referenceImpedance->setEnabled(false);
-        ui->referenceImpedanceLabel->setEnabled(false);
-        ui->frequencyUnit->setEnabled(true);
-        ui->frequencyUnitLabel->setEnabled(true);
-        ui->touchstoneFormat->setEnabled(false);
-        ui->touchstoneFormatLabel->setEnabled(false);
+        ui->referenceImpedanceLabel->setEnabled(true);
         ui->normalizeSparam->setCheckState(Qt::Unchecked);
         if (simulationRunning) {
             ui->normalizeSparam->setEnabled(false);
@@ -101,10 +97,6 @@ void SimOptions::set_projData (struct projectData *a)
 
         ui->referenceImpedance->setEnabled(enabled);
         ui->referenceImpedanceLabel->setEnabled(true);
-        ui->frequencyUnit->setEnabled(enabled);
-        ui->frequencyUnitLabel->setEnabled(true);
-        ui->touchstoneFormat->setEnabled(enabled);
-        ui->touchstoneFormatLabel->setEnabled(true);
         ui->normalizeSparam->setCheckState(Qt::Checked);
         ui->normalizeSparam->setEnabled(enabled);
     }
@@ -277,6 +269,8 @@ void SimOptions::set_projData (struct projectData *a)
         ui->skipMixedModeConversion->setEnabled(false);
         ui->skipForcedReciprocity->setEnabled(false);
         ui->preconditioner->setEnabled(false);
+        ui->frequencyUnit->setEnabled(false);
+        ui->touchstoneFormat->setEnabled(false);
     }
 
     // Disable the Ok button until changes are made
@@ -548,10 +542,6 @@ void SimOptions::on_normalizeSparam_checkStateChanged (const Qt::CheckState &arg
     if (arg1 == Qt::Checked) {
         ui->referenceImpedance->setEnabled(true);
         ui->referenceImpedanceLabel->setEnabled(true);
-        ui->frequencyUnit->setEnabled(true);
-        ui->frequencyUnitLabel->setEnabled(true);
-        ui->touchstoneFormat->setEnabled(true);
-        ui->touchstoneFormatLabel->setEnabled(true);
         if (referenceImpedance == 0) {
             referenceImpedance=50;
         }
@@ -559,10 +549,6 @@ void SimOptions::on_normalizeSparam_checkStateChanged (const Qt::CheckState &arg
         referenceImpedance=0;
         ui->referenceImpedance->setEnabled(false);
         ui->referenceImpedanceLabel->setEnabled(false);
-        ui->frequencyUnit->setEnabled(false);
-        ui->frequencyUnitLabel->setEnabled(false);
-        ui->touchstoneFormat->setEnabled(false);
-        ui->touchstoneFormatLabel->setEnabled(false);
     }
 
     ui->referenceImpedance->setValue(referenceImpedance);

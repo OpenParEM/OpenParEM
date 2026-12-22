@@ -970,7 +970,6 @@ Materials::Materials (QWidget *parent)
     ui->materialsTreeView->setModel(materialsModel);
     connect(ui->materialsTreeView->selectionModel(),&QItemSelectionModel::selectionChanged,this,&Materials::selection_changed);
 
-
     // cell editing delegate
     LineEditDelegate *delegate = new LineEditDelegate(ui->materialsTreeView);
     ui->materialsTreeView->setItemDelegate(delegate);
@@ -1060,6 +1059,12 @@ Materials::~Materials ()
     delete ui;
 }
 
+void Materials::set_simulationRunning (bool simulationRunning_)
+{
+    if (simulationRunning_) ui->OkButton->setText("Close");
+    simulationRunning=simulationRunning_;
+}
+
 // courtesy of ChatGPT
 static int treeDepth (QModelIndex index)
 {
@@ -1125,6 +1130,10 @@ void Materials::set_projData (struct projectData *a)
     }
 
     materialsModel->set_unmodified();
+
+    if (simulationRunning) {
+        ui->checkLimits->setEnabled(false);
+    }
 }
 
 // courtesy of ChatGPT with the depth == 0 break added and required variable name edits
@@ -1693,6 +1702,8 @@ void Materials::exitAction_triggered ()
 
 void Materials::contextMenu_triggered(const QPoint& pnt)
 {
+    if (simulationRunning) return;
+
     QMenu menu(this);
     QModelIndex index = ui->materialsTreeView->indexAt(pnt);
     if (!index.isValid()) return;

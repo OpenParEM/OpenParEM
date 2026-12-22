@@ -1251,6 +1251,10 @@ void OpenParEMg::setMenusI (int placeIndex)
         ui->actionSimulateOptions->setEnabled(true);
         ui->actionFrequencyPlan->setEnabled(true);
         ui->actionAntennaPatterns->setEnabled(true);
+        ui->actionMacroLoad->setEnabled(false);
+        ui->actionMacroRun->setEnabled(false);
+        ui->actionMacroStop->setEnabled(false);
+        ui->actionMacroClose->setEnabled(false);
     }
 
     ui->actionUndo->setEnabled(itemChangesStack.hasUndo());
@@ -5089,6 +5093,7 @@ void OpenParEMg::on_actionRefinement_triggered ()
 void OpenParEMg::on_actionMaterials_triggered  ()
 {
     Materials *localMaterials=new Materials();
+    localMaterials->set_simulationRunning(simulationRunning);
     localMaterials->set_projData(&projData);
     localMaterials->setMaterialDatabase(&materialDatabase);
     localMaterials->setAbsolutePath(absolutePath);

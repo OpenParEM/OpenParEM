@@ -221,6 +221,7 @@ class Materials : public QDialog
 public:
     explicit Materials (QWidget *parent = nullptr);
     ~Materials ();
+    void set_simulationRunning (bool);
     void set_projData (struct projectData *);
     void setMaterialDatabase (MaterialDatabase **materialDatabase_) {materialDatabase=materialDatabase_;}
     void populate ();
@@ -298,6 +299,8 @@ private:
     char *materials_default_boundary;
     int materials_check_limits;
     bool projectDataModified;
+
+    bool simulationRunning;
 };
 
 #endif // MATERIALSg_H
