@@ -32,8 +32,8 @@
 #include "commandLine.hpp"
 
 int version_major=2;
-int version_minor=2;
-int version_patch=2;   
+int version_minor=3;
+int version_patch=0;
 
 void help () {   
    printf("usage: OpenParEMg  [--help] filename|macroname [logfile]\n");
@@ -65,36 +65,16 @@ int main(int argc, char *argv[])
        exit(0);
     }
 
-
-//    qputenv("QT_QPA_PLATFORM","xcb");
-//    qputenv("QT_QPA_PLATFORMTHEME","generic");
-//
-//    QApplication a(argc, argv);
-//
-//    OpenParEMg w;
-//    w.setWindowIcon(QIcon(":/images/images/logo2.svg"));
-//    a.setDesktopFileName("OpenParEMg");
-//
-//    // use X11 functions to change the color from black to white
-//    WId id=w.winId();
-//    Display *display=qApp->nativeInterface<QNativeInterface::QX11Application>()->display();
-//    XSetWindowBackground(display,id,WhitePixel(display,DefaultScreen(display)));
-//    XFlush(display);
-
-
 #ifdef Q_OS_LINUX
     #include <X11/Xlib.h>   // keep after Qt headers (Xlib #defines None, Bool, etc.)
     qputenv("QT_QPA_PLATFORM","xcb");
     qputenv("QT_QPA_PLATFORMTHEME","generic");
-    //qputenv("GTK_USE_PORTAL", "0");
 #endif
 
-    // Must be set before QApplication is constructed.
-    // OCCT wants a depth and stencil buffer in the Qt-provided FBO.
     QSurfaceFormat fmt;
     fmt.setDepthBufferSize(24);
     fmt.setStencilBufferSize(8);
-    fmt.setRenderableType(QSurfaceFormat::OpenGL);   // desktop GL, not GLES/ANGLE
+    fmt.setRenderableType(QSurfaceFormat::OpenGL);
     QSurfaceFormat::setDefaultFormat(fmt);
 
 #ifdef Q_OS_WIN
@@ -104,35 +84,17 @@ int main(int argc, char *argv[])
 
 
     QApplication a(argc, argv);
-//xxx
-QApplication::setStyle("Fusion");
+    QApplication::setStyle("Fusion");
 
-//xxx
-//a.setWindowIcon(QIcon(":/logo2.png"));
-const QString path = ":/images/images/logo2.ico";
-QIcon icon(path);
-std::cout << "exists: " << QFile::exists(path)
-          << "  sizes: " << icon.availableSizes().size() << std::endl;
-std::cout.flush();
-a.setWindowIcon(icon);
+    const QString path = ":/images/images/logo2.ico";
+    QIcon icon(path);
+    a.setWindowIcon(icon);
 
     OpenParEMg w;
     a.setDesktopFileName("OpenParEMg");   // harmless on Windows (no-op)
 
-
-
-    // QIcon::setThemeSearchPaths(
-    //     QStringList() << "/usr/share/icons"
-    //                   << QDir::homePath() + "/.local/share/icons"
-    //     );
-
-    // QIcon::setThemeName("Yaru");
-
     QIcon::setThemeSearchPaths(QStringList() << ":/icons");
     QIcon::setThemeName("Humanity");
-
-
-
 
 #ifdef Q_OS_LINUX
     // X11: change the window background from black to white
@@ -147,10 +109,6 @@ a.setWindowIcon(icon);
     w.setPalette(pal);
     w.setAutoFillBackground(true);
 #endif
-
-
-
-
 
     // valid input file
     if (commandLine.is_OpenParEM3D_project()) {

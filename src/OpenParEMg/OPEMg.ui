@@ -337,10 +337,16 @@
    <property name="text">
     <string>Open ...</string>
    </property>
+   <property name="shortcut">
+    <string>Ctrl+O</string>
+   </property>
   </action>
   <action name="actionNew">
    <property name="text">
     <string>New</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+N</string>
    </property>
   </action>
   <action name="actionMeshOptions">
@@ -357,6 +363,9 @@
    <property name="text">
     <string>About ...</string>
    </property>
+   <property name="shortcut">
+    <string>Ctrl+H</string>
+   </property>
   </action>
   <action name="actionLicense">
    <property name="text">
@@ -371,6 +380,9 @@
   <action name="actionSaveAs">
    <property name="text">
     <string>Save As ...</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+Shift+S</string>
    </property>
   </action>
   <action name="actionRefinement">
@@ -561,6 +573,9 @@
    <property name="text">
     <string>Save</string>
    </property>
+   <property name="shortcut">
+    <string>Ctrl+S</string>
+   </property>
   </action>
   <action name="actionAbortAndExit">
    <property name="text">
@@ -573,6 +588,9 @@
   <action name="actionClose">
    <property name="text">
     <string>Close</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+W</string>
    </property>
   </action>
   <action name="actionShowAll">
@@ -587,6 +605,9 @@
    <property name="toolTip">
     <string>Draw a line between two points.</string>
    </property>
+   <property name="shortcut">
+    <string>Ctrl+L</string>
+   </property>
   </action>
   <action name="actionDrawPolyline">
    <property name="text">
@@ -594,6 +615,9 @@
    </property>
    <property name="toolTip">
     <string>Draw a polyline.  Close it to obtain a polygon.</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+P</string>
    </property>
   </action>
   <action name="actionMaterialsOptions">
@@ -605,10 +629,16 @@
    <property name="text">
     <string>rectangle</string>
    </property>
+   <property name="shortcut">
+    <string>Ctrl+R</string>
+   </property>
   </action>
   <action name="actionDrawPolycircle">
    <property name="text">
     <string>polycircle</string>
+   </property>
+   <property name="shortcut">
+    <string>Ctrl+C</string>
    </property>
   </action>
   <action name="actionDrawingSetPlaneToXY">
@@ -690,6 +720,9 @@
    <property name="text">
     <string>Measure ...</string>
    </property>
+   <property name="shortcut">
+    <string>Ctrl+M</string>
+   </property>
   </action>
   <action name="actionMacroLoad">
    <property name="text">
@@ -719,8 +752,6 @@
    <header>CustomOpenGLWidget.h</header>
   </customwidget>
  </customwidgets>
- <resources>
-  <include location="logo.qrc"/>
- </resources>
+ <resources/>
  <connections/>
 </ui>
