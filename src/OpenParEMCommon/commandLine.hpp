@@ -50,6 +50,7 @@ class CommandLine {
 
    public:
       CommandLine ();
+      bool has_arguments () {if (arguments.size() == 1) return false; return true;} 
       void set_arguments (std::vector<std::string> *arguments_) {arguments=*arguments_;}
       bool parse ();
       bool is_OpenParEM2D_project () {return has_OpenParEM2D_project;}

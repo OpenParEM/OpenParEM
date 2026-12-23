@@ -371,7 +371,7 @@ public:
     void set_macro_file (std::string macro_file_) {has_macro_file=true; macro_file=macro_file_;}
     void set_directory (std::string directory_) {directory=directory_;}
     void set_batch () {batch=true;}
-    void execute ();
+    bool execute ();
 
 
     void enablePortBoundarySelections (BaseItem *, bool);

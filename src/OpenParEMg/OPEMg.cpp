@@ -4421,6 +4421,7 @@ void OpenParEMg::openProject (QString fullpath)
 
     // load the file
     if (QFile::exists(projectFile)) {
+
         int retVal=0;
 
         // ignore errors so that users can save incomplete project for safety and later work
@@ -4554,8 +4555,15 @@ void OpenParEMg::on_actionOpen_triggered ()
     QString testProjectFile=QFileDialog::getOpenFileName(this,tr("Open Project"),absolutePath,tr("Project Files (*.proj);;All Files (*)"),
                                                          nullptr,QFileDialog::DontUseNativeDialog);
 
-    // return if user cancels
-    if (testProjectFile.isNull()) return;
+    if (testProjectFile.isNull()) {
+        if (batch) {
+            // quit if batch - this path should not occur
+            on_actionExit_triggered ();
+        } else {
+            // return if user cancels
+            return;
+        }
+    }
 
     openProject(testProjectFile);
 }
@@ -8181,10 +8189,8 @@ void OpenParEMg::on_actionMacroClose_triggered ()
     setMenusI(1);
 }
 
-void OpenParEMg::execute ()
+bool OpenParEMg::execute ()
 {
-//xxx
-std::cout << "OpenParEMg::execute batch=" << batch << std::endl; std::cout.flush();
     QDir dir(QString::fromStdString(directory));
 
     if (has_project_file) {
@@ -8197,6 +8203,12 @@ std::cout << "OpenParEMg::execute batch=" << batch << std::endl; std::cout.flush
        on_actionMacroRun_triggered();
     }
 
+    if (!has_project_file && !has_macro_file) {
+        std::cout << "ERROR: Could not open the file." << std::endl;
+        return 1;
+    }
+
+    return 0;
 }
 
 // end of file

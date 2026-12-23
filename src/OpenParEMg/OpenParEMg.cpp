@@ -62,8 +62,10 @@ int main(int argc, char *argv[])
 
     // help
     if (commandLine.help()) {
-       help();
-       exit(0);
+        if (commandLine.has_arguments()) {
+            help();
+            exit(0);
+        }
     }
 
 #ifdef Q_OS_LINUX
@@ -154,7 +156,7 @@ int main(int argc, char *argv[])
 
 
     // execute if command line files are provided
-    w.execute();
+    if (w.execute()) return 1;
 
     return a.exec();
 }
