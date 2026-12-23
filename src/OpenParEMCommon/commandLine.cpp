@@ -23,6 +23,7 @@
 CommandLine::CommandLine ()
 {
    has_help=false;
+   has_batch=false;
    has_OpenParEM2D_project=false;
    has_OpenParEM3D_project=false;
    has_macro=false;
@@ -38,11 +39,27 @@ bool CommandLine::is_help (std::string value)
    return false;
 }
 
+bool CommandLine::is_batch (std::string value)
+{
+   if (value.compare("--batch") == 0) return true;
+   return false;
+}
+
 bool CommandLine::test_for_help ()
 {
    size_t i=1;
    while (i < arguments.size()) {
       if (is_help(arguments[i])) return true;
+      i++;
+   }
+   return false;
+}
+
+bool CommandLine::test_for_batch ()
+{
+   size_t i=1;
+   while (i < arguments.size()) {
+      if (is_batch(arguments[i])) return true;
       i++;
    }
    return false;
@@ -81,47 +98,59 @@ bool CommandLine::test_for_type ()
 
 bool CommandLine::parse ()
 {
-   if (arguments.size() == 0) {
+   // program name is arguments[0]
+
+   if (test_for_help()) has_help=true;
+   if (test_for_batch()) has_batch=true;
+
+
+   // 0 arguments - OpenParEM2D and OpenParEM3D
+   if (arguments.size() == 1) {
       has_help=true;
       return false;
    }
 
-   // check to see if help is requested
-   has_help=test_for_help();
+   // OpenParEM2D, OpenParEM3D, and OpenParEMg
 
-   // check for valid input count
-   if (has_help) {
-      // program name + help
-      if (arguments.size() == 2) return false;
-      return true;
-   } else {
+   // 1 argument
+   if (arguments.size() == 2) {
+      if (has_help) return false;
+      if (has_batch) return true;
 
-      // program name + project|macro 
-      if (arguments.size() == 2) {
-         full_path=arguments[1];
+      full_path=arguments[1];
+      directory=std::filesystem::path(full_path).parent_path().string();
+      filename=std::filesystem::path(full_path).filename().string();
+
+      if (test_for_type()) return true;
+      return false;
+   }
+
+
+   // 2 arguments
+   else if (arguments.size() == 3) {
+      if (has_batch) { // only OpenParEMg
+         if (!is_batch(arguments[1])) return true;
+
+         full_path=arguments[2];
          directory=std::filesystem::path(full_path).parent_path().string();
          filename=std::filesystem::path(full_path).filename().string();
-      }
 
-      // program name + project|macro + log file
-      else if (arguments.size() == 3) {
+         if (test_for_type()) return true;
+         return false;
+      } else {
          full_path=arguments[1];
          directory=std::filesystem::path(full_path).parent_path().string();
          filename=std::filesystem::path(full_path).filename().string();
 
          has_logfile=true;
          logfile=arguments[2];
-      }
 
-      else {
-         return true;
+         if (test_for_type()) return true;
+         return false;
       }
    }
 
-   // get the type and return on fail
-   if (test_for_type()) return true;
-
-   return false;
+   return true;
 }
 
 void CommandLine::print ()
@@ -138,6 +167,7 @@ void CommandLine::print ()
    std::cout << "   directory=" << directory << std::endl;
    std::cout << "   logfile=" << logfile << std::endl;
    std::cout << "   has_help = " << has_help << std::endl;
+   std::cout << "   has_batch = " << has_batch << std::endl;
    std::cout << "   has_OpenParEM2D_project = " << has_OpenParEM2D_project << std::endl;
    std::cout << "   has_OpenParEM3D_project = " << has_OpenParEM3D_project << std::endl;
    std::cout << "   has_macro = " << has_macro << std::endl;

@@ -305,11 +305,10 @@ OpenParEMg::OpenParEMg (QWidget *parent)
     styleText="QWidget { font-size: " + QString::number(configuration.getDefaultFontSize()) + "pt; }";
     setStyleSheet(styleText);
 
-//    QFont monoFont=QFontDatabase::systemFont(QFontDatabase::FixedFont);
-//    monoFont.setPointSizeF(configuration.getLogFontSize());
-QFont monoFont("Consolas");
-monoFont.setStyleHint(QFont::Monospace);  // fallback if unavailable
-monoFont.setPointSizeF(configuration.getLogFontSize());
+    // fatter font so that the logging windows do not appear so thin as to be gray
+    QFont monoFont("Consolas");
+    monoFont.setStyleHint(QFont::Monospace);  // fallback if unavailable
+    monoFont.setPointSizeF(configuration.getLogFontSize());
 
     ui->logText->setFont(monoFont);
     ui->logText->document()->setDefaultFont(monoFont);
@@ -337,6 +336,7 @@ void OpenParEMg::initialize ()
     simulationStopping=false;
     simulationAborting=false;
     meshingRunning=false;
+    batch=false;
 
     /////////////////////////////////////////////////////////////////////////////
     // main window setup
@@ -7172,6 +7172,10 @@ void OpenParEMg::checkFinish ()
         if (isAbort) {
             prefix(); PetscPrintf(PETSC_COMM_WORLD,"OpenParEM3D Job Aborted.\n");
         }
+
+        if (batch) {
+           on_actionExit_triggered();
+        }
     }
 }
 
@@ -8162,6 +8166,7 @@ void OpenParEMg::on_actionMacroRun_triggered ()
     macro->run();
     macro->setRunning(false);
     setMenusI(1);
+    if (batch) on_actionExit_triggered();
 }
 
 void OpenParEMg::on_actionMacroStop_triggered ()
@@ -8178,16 +8183,20 @@ void OpenParEMg::on_actionMacroClose_triggered ()
 
 void OpenParEMg::execute ()
 {
+//xxx
+std::cout << "OpenParEMg::execute batch=" << batch << std::endl; std::cout.flush();
     QDir dir(QString::fromStdString(directory));
 
     if (has_project_file) {
        openProject(QString::fromStdString(project_file));
+       if (batch) on_actionRun_triggered();
     }
 
     if (has_macro_file) {
        openMacro(QString::fromStdString(macro_file));
        on_actionMacroRun_triggered();
     }
+
 }
 
 // end of file

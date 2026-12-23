@@ -47,8 +47,8 @@ using namespace std;
 using namespace mfem;
 
 int version_major=2;
-int version_minor=2;
-int version_patch=2;
+int version_minor=3;
+int version_patch=0;
 
 extern "C" void init_project (struct projectData *);
 extern "C" int load_project_file(const char*, projectData*, const char*);
@@ -368,12 +368,10 @@ int main(int argc, char *argv[])
 
    // parse inputs
    if (commandLine.parse()) {
-      if (rank == 0) {
-         std::cout << "ERROR2000: Command line is incorrectly formatted." << std::endl;
-         help();
-         PetscFinalize();
-         exit(1);
-      }
+      prefix(); PetscPrintf(PETSC_COMM_WORLD,"ERROR2211: ERROR2000: Command line is incorrectly formatted.\n");
+      help();
+      PetscFinalize();
+      exit(1);
    }  
    //commandLine.print();
    
@@ -384,9 +382,16 @@ int main(int argc, char *argv[])
       exit(0);
    }
 
+   // no batch mode (it already is batch)
+   if (commandLine.batch()) {
+      prefix(); PetscPrintf(PETSC_COMM_WORLD,"ERROR2001: The --batch command line switch is not valid.\n");
+      PetscFinalize();
+      exit(1);
+   }
+
    // valid input file 
    if (!commandLine.is_OpenParEM3D_project()) {
-      std::cout << "ERROR3001: The supplied project file is not the correct format." << std::endl;
+      prefix(); PetscPrintf(PETSC_COMM_WORLD,"ERROR3001: The supplied project file is not the correct format.\n");
       PetscFinalize();
       exit(1);
    }

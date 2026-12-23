@@ -36,8 +36,9 @@ int version_minor=3;
 int version_patch=0;
 
 void help () {   
-   printf("usage: OpenParEMg  [--help] filename|macroname [logfile]\n");
+   printf("usage: OpenParEMg  [--help] [--batch] filename|macroname [logfile]\n");
    printf("       --help      : Print this help text; can also use -h, --h, and -help\n");
+   printf("       --batch     : Run the given project or macro then exit\n");
    printf("       filename    : Filename of an OpenParEM3D setup file or an OpenParEMg macro file.\n");
    printf("       logfile     : Output is redirected to the given file.  Note that the file is appended.\n");
    printf("\nOpenParEMg is a front-end graphical user interface for the OpenParEM3D electromagnetic solver.\n");
@@ -147,6 +148,10 @@ int main(int argc, char *argv[])
 
     // finish initialization
     w.initialize();
+
+    // set for batch processing where the input file is run and then exits
+    if (commandLine.batch()) w.set_batch();
+
 
     // execute if command line files are provided
     w.execute();

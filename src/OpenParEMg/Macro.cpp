@@ -1187,6 +1187,7 @@ int Macro::runSimulation (std::vector<std::string> &tokens)
     return 0;
 }
 
+/* Removing over security concerns
 int Macro::runScript (std::vector<std::string> &tokens)
 {
     if (tokens.size() == 2 && tokens[0].compare("runScript") == 0) {
@@ -1233,6 +1234,7 @@ int Macro::runScript (std::vector<std::string> &tokens)
     }
     return 0;
 }
+*/
 
 void Macro::run ()
 {
@@ -1622,11 +1624,11 @@ void Macro::run ()
                     i++; continue;
                 }
 
-                retVal=runScript(tokens);
-                if (retVal > 0) {
-                    if (retVal == 2) return;
-                    i++; continue;
-                }
+                //retVal=runScript(tokens);
+                //if (retVal > 0) {
+                //    if (retVal == 2) return;
+                //    i++; continue;
+                //}
 
                 std::string message="ERROR: Unrecognized macro command \"";
                 message.append(line.toStdString());

@@ -370,6 +370,7 @@ public:
     void set_project_file (std::string project_file_) {has_project_file=true; project_file=project_file_;}
     void set_macro_file (std::string macro_file_) {has_macro_file=true; macro_file=macro_file_;}
     void set_directory (std::string directory_) {directory=directory_;}
+    void set_batch () {batch=true;}
     void execute ();
 
 
@@ -927,6 +928,9 @@ private:
 
     // fonts, window sizes, etc.
     Configuration configuration;
+
+    // batch processing
+    bool batch;
 };
 
 #endif // OPEMG_H

@@ -32,6 +32,7 @@ class CommandLine {
    private:
       std::vector<std::string> arguments;
       bool has_help;
+      bool has_batch;
       std::string full_path;
       bool has_OpenParEM2D_project;
       bool has_OpenParEM3D_project;
@@ -42,7 +43,9 @@ class CommandLine {
       std::string logfile;
 
       bool is_help (std::string);
+      bool is_batch (std::string);
       bool test_for_help ();
+      bool test_for_batch ();
       bool test_for_type ();
 
    public:
@@ -54,6 +57,7 @@ class CommandLine {
       bool is_macro () {return has_macro;}
       bool has_logFilename () {return has_logfile;}
       bool help () {return has_help;}
+      bool batch () {return has_batch;}
       std::string get_filename () {return filename;}
       std::string get_directory () {return directory;}
       std::string get_logFilename () {return logfile;}

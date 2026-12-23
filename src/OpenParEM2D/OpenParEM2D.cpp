@@ -56,8 +56,8 @@ using namespace std;
 using namespace mfem;
 
 int version_major=2;
-int version_minor=2;
-int version_patch=2;
+int version_minor=3;
+int version_patch=0;
 
 extern "C" int eigensolve (struct projectData *, int, double, int, int, PetscInt *, int, PetscInt *, double **, double **, int *);
 extern "C" void init_project (struct projectData *);
@@ -470,12 +470,10 @@ int main(int argc, char *argv[])
 
    // parse inputs
    if (commandLine.parse()) {
-      if (rank == 0) {
-         std::cout << "ERROR2000: Command line is incorrectly formatted." << std::endl;
-         help();
-         PetscFinalize();
-         exit(1);
-      }
+      prefix(); PetscPrintf(PETSC_COMM_WORLD,"ERROR2000: Command line is incorrectly formatted.\n");
+      help();
+      PetscFinalize();
+      exit(1);
    }
    //commandLine.print();
 
@@ -486,9 +484,16 @@ int main(int argc, char *argv[])
       exit(0);
    }
 
+   // no batch mode (it already is batch)
+   if (commandLine.batch()) {
+      prefix(); PetscPrintf(PETSC_COMM_WORLD,"ERROR2001: The --batch command line switch is not valid.\n");
+      PetscFinalize();
+      exit(1);
+   }
+
    // valid input file
    if (!commandLine.is_OpenParEM2D_project()) {
-      std::cout << "ERROR2001: The supplied project file is not the correct format." << std::endl;
+      prefix(); PetscPrintf(PETSC_COMM_WORLD,"ERROR2001: The supplied project file is not the correct format.\n");
       PetscFinalize();
       exit(1);
    }
