@@ -76,7 +76,7 @@ cd ..\..
 cd WR90\straight-loaded-adaptive
 echo %CD%
 mpiexec -np 1 OpenParEMg --batch straight-loaded.proj
-#call check_results
+rem call check_results
 cd ..\..
 
 cd WR90\straight-loaded-adaptive
@@ -148,7 +148,7 @@ cd ..\..
 cd slotline\step
 echo %CD%
 mpiexec -np 1 OpenParEMg --batch step2.proj
-#call check_results
+rem call check_results
 cd ..\..
 
 cd slotline\step
@@ -184,7 +184,7 @@ cd ..\..
 cd WR90\shorted-adaptive
 echo %CD%
 mpiexec -np 1 OpenParEMg --batch shorted.proj
-#call check_results
+rem call check_results
 cd ..\..
 
 cd WR90\shorted-adaptive

@@ -29,8 +29,8 @@ if [ "$print_help" = 1 ]; then
    exit 1
 fi
 
-old_text="gui\.slot\.count "$2
-new_text="gui.slot.count "$3
+old_text="gui\.slot\.count $2\([^0-9]\|\$\)"
+new_text="gui.slot.count $3\1"
 
 root="${1:-.}"
 
