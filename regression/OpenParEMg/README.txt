@@ -4,11 +4,14 @@ Note that the macro language is not fully developed with all possible options,
 plus it has very limited error detection and reporting.
 
 --------------------------------------
-regression.sh
+regression
 --------------------------------------
 
-Script - execute as:
+Linux:
 $ regression.sh >& regression.log
+
+Windows:
+$ regression > regression.log 2>&1
 
 --------------------------------------
 stress_test.opm
