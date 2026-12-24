@@ -5807,18 +5807,24 @@ bool Port::solve (struct projectData *projData, string *directory, string *logFi
    MPI_Comm_set_errhandler(PETSC_COMM_WORLD,errorHandler);
 
    MPI_Comm MPI_PORT_COMM;
-   MPI_Comm_spawn ("OpenParEM2D",argv,size,info,0,PETSC_COMM_WORLD,&MPI_PORT_COMM,error_codes);
+   int rc=MPI_Comm_spawn ("OpenParEM2D",argv,size,info,0,PETSC_COMM_WORLD,&MPI_PORT_COMM,error_codes);
 
+   int fail = (rc != MPI_SUCCESS);
+   MPI_Allreduce(MPI_IN_PLACE, &fail, 1, MPI_INT, MPI_MAX,PETSC_COMM_WORLD);
+
+/*
    // check that all processes spawned
-   bool fail=false;
-   int i=0;
-   while (i < size) {
-       if (error_codes[i] == MPI_ERR_SPAWN) {
-           fail=true;
-           break;
-       }
-       i++;
+   if (!fail) {
+      int i=0;
+      while (i < size) {
+         if (error_codes[i] != MPI_SUCCESS) {
+            fail=true;
+            break;
+         }
+         i++;
+      }
    }
+*/
 
    if (error_codes) {free(error_codes); error_codes=nullptr;}
 
@@ -5838,6 +5844,7 @@ bool Port::solve (struct projectData *projData, string *directory, string *logFi
       }
    }
 
+
    // wait for the 2D simulations to finish
    //std::cout << "OpenParEM3D synchronize flush" << std::endl; std::cout.flush();
    PetscSynchronizedFlush(MPI_PORT_COMM,PETSC_STDOUT);
@@ -5846,6 +5853,7 @@ bool Port::solve (struct projectData *projData, string *directory, string *logFi
       std::this_thread::sleep_for(std::chrono::milliseconds(1));
       MPI_Iprobe(rank,100000,MPI_PORT_COMM,&flag,MPI_STATUS_IGNORE);
    } 
+
 
    // get the status of the 2D simulations 
    //std::cout << "OpenParEM3D receive 100000" << std::endl; std::cout.flush();

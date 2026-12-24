@@ -7050,20 +7050,18 @@ void OpenParEMg::on_actionRun_triggered ()
 
     MPI_Errhandler errorHandler;
     MPI_Comm_create_errhandler(eh3D,&errorHandler);
-    //MPI_Comm_set_errhandler(PETSC_COMM_WORLD,errorHandler);
+    MPI_Comm_set_errhandler(PETSC_COMM_WORLD,errorHandler);
     MPI_Comm_set_errhandler(PETSC_COMM_WORLD,MPI_ERRORS_RETURN);
 
     if (MPI_PORT_COMM) MPI_Comm_free(MPI_PORT_COMM);
     MPI_PORT_COMM=new MPI_Comm();
 
     int rc=MPI_Comm_spawn ("OpenParEM3D",argv,projData.gui_slot_count,info,0,PETSC_COMM_WORLD,MPI_PORT_COMM,error_codes);
-    if (rc != MPI_SUCCESS) {
-        char msg[MPI_MAX_ERROR_STRING]; int len;
-        MPI_Error_string(rc,msg,&len);
-        std::cout << "spawn rc=" << rc << ": " << msg << std::endl;
-        fail=1;
-    }
 
+    fail = (rc != MPI_SUCCESS);
+    MPI_Allreduce(MPI_IN_PLACE, &fail, 1, MPI_INT, MPI_MAX,PETSC_COMM_WORLD);
+
+/*
     // check that all processes spawned
     fail=0;
     int i=0;
@@ -7076,6 +7074,8 @@ void OpenParEMg::on_actionRun_triggered ()
         }
         i++;
     }
+*/
+
     if (fail) {
         QMessageBox mb;
         mb.critical(nullptr, "Error","Failed to launch OpenParEM3D.");
