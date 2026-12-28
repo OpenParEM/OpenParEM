@@ -8,6 +8,12 @@ case "$(uname -s)" in
       ;;
 esac
 
+if [ "$WINDOWS" = "1" ]; then
+   echo "***** Building for Windows *****"
+else
+   echo "***** Building for Linux *****"
+fi
+
 # unset some variables that would interfere with this build
 unset PETSC_DIR
 unset PETSC_ARCH
@@ -102,10 +108,12 @@ if [ $? -ne 0 ]; then
    missing_requirement=1
 fi
 
-which patchelf > /dev/null 2>&1
-if [ $? -ne 0 ]; then
-   echo "ERROR: \"patchelf\" must be installed on the system to compile OpenParEM"
-   missing_requirement=1
+if [ "$WINDOWS" != "1" ]; then
+   which patchelf > /dev/null 2>&1
+   if [ $? -ne 0 ]; then
+      echo "ERROR: \"patchelf\" must be installed on the system to compile OpenParEM"
+      missing_requirement=1
+   fi
 fi
 
 which shasum > /dev/null 2>&1
@@ -457,7 +465,7 @@ fblaslapack="https://bitbucket.org/petsc/pkg-fblaslapack/get/v3.4.2-p3.tar.gz"
 metis="https://bitbucket.org/petsc/pkg-metis/get/v5.1.0-p12.tar.gz"
 mumps="https://web.cels.anl.gov/projects/petsc/download/externalpackages/MUMPS_5.9.1.tar.gz"
 scalapack="https://github.com/Reference-ScaLAPACK/scalapack/archive/v2.2.3.tar.gz"
-scotch="https://gitlab.inria.fr/scotch/scotch/-/archive/v7.0.13/scotch-v7.0.13.tar.gz"
+scotch="https://web.cels.anl.gov/projects/petsc/download/externalpackages/scotch-v7.0.13.tar.gz"
 cmake="https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6.tar.gz"
 
 # Compile HYPRE separately because PETSc would compile it for complex, which
@@ -2674,8 +2682,8 @@ if [ "$with_hypre" = "1" ]; then
          -DHYPRE_ENABLE_OPENMP=OFF \
          -DBUILD_SHARED_LIBS=OFF \
          -DHYPRE_ENABLE_HYPRE_BLAS=ON \
-         -DHYPRE_ENABLE_HYPRE_LAPACK=ON
-
+         -DHYPRE_ENABLE_HYPRE_LAPACK=ON \
+         -DHYPRE_ENABLE_BIGINT=ON
       if [ $? -ne 0 ]; then
          echo "OpenParEM_ERROR: hypre failed to configure"
          exit 1
@@ -2698,7 +2706,7 @@ if [ "$with_hypre" = "1" ]; then
 
       cd src
 
-      ./configure --prefix="$install_path" --enable-shared="$enable_shared" --libdir="$install_path/lib"
+      ./configure --prefix="$install_path" --enable-shared="$enable_shared" --libdir="$install_path/lib --enable-bigint"
 
       if [ $? -ne 0 ]; then
          echo "OpenParEM_ERROR: hypre failed to configure"
@@ -3008,6 +3016,7 @@ if [ "$with_occt" = "1" ]; then
    unpack_and_enter "$occt"
 
    if [ "$WINDOWS" = "1" ]; then
+# added  -DCMAKE_C_COMPILER="$(cygpath -m /opt/gcc15/bin/gcc.exe)" and  -DCMAKE_CXX_COMPILER="$(cygpath -m /opt/gcc15/bin/g++.exe)"
       cmake -G "Unix Makefiles" \
         -S $PWD \
         -B $PWD/build \
@@ -3015,6 +3024,8 @@ if [ "$with_occt" = "1" ]; then
         -D CMAKE_PREFIX_PATH="$install_path" \
         -D CMAKE_SHARED_LINKER_FLAGS="-L$install_path/lib" \
         -D INSTALL_DIR:PATH="$install_path" \
+        -DCMAKE_C_COMPILER="$(cygpath -m /opt/gcc15/bin/gcc.exe)" \
+        -DCMAKE_CXX_COMPILER="$(cygpath -m /opt/gcc15/bin/g++.exe)" \
         -DCMAKE_BUILD_TYPE=Release \
         -D3RDPARTY_DIR=C:/msys64/ucrt64 \
         -D3RDPARTY_TCL_INCLUDE_DIR=C:/msys64/ucrt64/include \
@@ -3080,7 +3091,6 @@ if [ "$with_occt" = "1" ]; then
    cd ..
 fi
 
-#xxx
 # gmsh
 if [ "$with_gmsh" = "1" ]; then
 
@@ -3807,7 +3817,9 @@ echo "#-------------------------------------------------------------------------
 echo "# set RUNPATH for relocatable execution"
 echo "#------------------------------------------------------------------------------------"
 
-./set_relative_runpath.sh $install_path
+if [ "$WINDOWS" != "1" ]; then
+   ./set_relative_runpath.sh $install_path
+fi
 
 if [ "$create_binary_distribution" = "1" ]; then
    echo "#------------------------------------------------------------------------------------"
