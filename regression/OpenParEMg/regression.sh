@@ -10,6 +10,20 @@ cd ../OpenParEM3D
 
 find . -name ".*.lock" -exec rm {} \;
 
+#--------------------------------------------------------------------------
+# remove any Windows CR that may have been instroduced
+#--------------------------------------------------------------------------
+
+find .. -type f \( \
+    -name "*.proj" -o \
+    -name "*.msh" -o \
+    -name "*.opd" -o \
+    -name "*_ports.txt" -o \
+    -name "*_cases.csv" -o \
+    -name "*_modes.txt" -o \
+    -name "*_materials.txt" -o \
+    -name "*.sh" \
+\) -exec sed -i 's/\r$//' {} +
 
 #--------------------------------------------------------------------------
 # run cases

@@ -85,7 +85,6 @@ int main(int argc, char *argv[])
     qputenv("QT_QPA_PLATFORM", "windows:fontengine=freetype");
 #endif
 
-
     QApplication a(argc, argv);
     QApplication::setStyle("Fusion");
 
@@ -153,7 +152,6 @@ int main(int argc, char *argv[])
 
     // set for batch processing where the input file is run and then exits
     if (commandLine.batch()) w.set_batch();
-
 
     // execute if command line files are provided
     if (w.execute()) return 1;

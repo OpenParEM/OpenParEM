@@ -8191,8 +8191,6 @@ void OpenParEMg::on_actionMacroClose_triggered ()
 
 bool OpenParEMg::execute ()
 {
-    QDir dir(QString::fromStdString(directory));
-
     if (has_project_file) {
        openProject(QString::fromStdString(project_file));
        if (batch) on_actionRun_triggered();
@@ -8201,11 +8199,6 @@ bool OpenParEMg::execute ()
     if (has_macro_file) {
        openMacro(QString::fromStdString(macro_file));
        on_actionMacroRun_triggered();
-    }
-
-    if (!has_project_file && !has_macro_file) {
-        std::cout << "ERROR: Could not open the file." << std::endl;
-        return 1;
     }
 
     return 0;
