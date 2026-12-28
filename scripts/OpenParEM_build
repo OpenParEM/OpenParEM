@@ -461,12 +461,12 @@ gcc_version="gcc-13.3.0"
 # packages downloaded by petsc
 #----------------------------------------------------
 
-fblaslapack="https://bitbucket.org/petsc/pkg-fblaslapack/get/v3.4.2-p3.tar.gz"
-metis="https://bitbucket.org/petsc/pkg-metis/get/v5.1.0-p12.tar.gz"
-mumps="https://web.cels.anl.gov/projects/petsc/download/externalpackages/MUMPS_5.9.1.tar.gz"
-scalapack="https://github.com/Reference-ScaLAPACK/scalapack/archive/v2.2.3.tar.gz"
-scotch="https://web.cels.anl.gov/projects/petsc/download/externalpackages/scotch-v7.0.13.tar.gz"
-cmake="https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6.tar.gz"
+#fblaslapack="https://bitbucket.org/petsc/pkg-fblaslapack/get/v3.4.2-p3.tar.gz"
+#metis="https://bitbucket.org/petsc/pkg-metis/get/v5.1.0-p12.tar.gz"
+#mumps="https://web.cels.anl.gov/projects/petsc/download/externalpackages/MUMPS_5.9.1.tar.gz"
+#scalapack="https://github.com/Reference-ScaLAPACK/scalapack/archive/v2.2.3.tar.gz"
+#scotch="https://web.cels.anl.gov/projects/petsc/download/externalpackages/scotch-v7.0.13.tar.gz"
+#cmake="https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6.tar.gz"
 
 # Compile HYPRE separately because PETSc would compile it for complex, which
 # is incompatible with MFEM.
@@ -2789,9 +2789,9 @@ if [ "$with_petsc" = "1" ]; then
       # comment out some lines the cause problems
       sed -i 's/^[[:space:]]*!GCC\$ ATTRIBUTES DLLIMPORT/! !GCC$ ATTRIBUTES DLLIMPORT/ig' /ucrt64/include/mpif.h /ucrt64/include/mpi.F90
 
-      /usr/bin/python ./configure --prefix="$install_path" --libdir="$install_path/lib" PETSC_ARCH=linux_complex --with-cmake=1 --with-cmake-exec=/ucrt64/bin/cmake --with-clean --with-rpath=0 --with-shared-libraries=0 --with-debugging=0 --with-single-library=0 --with-scalar-type=complex --with-precision=double --with-64-bit-indices --download-cmake=no --download-zlib=no --download-openmpi=no --download-bison=no --download-hypre=no --download-metis="$metis" --download-metis-cmake-arguments="-DSHARED=OFF" --download-slepc=yes --download-mfem=no --download-mumps="$mumps" --download-scalapack="$scalapack" --download-scalapack-cmake-arguments="-DLAPACK_LIBRARIES=$install_path/lib/libflapack.a -DBLAS_LIBRARIES=$install_path/lib/libfblas.a" --download-ptscotch="$scotch" --download-fblaslapack="$fblaslapack" --with-fortran-bindings=1 --COPTFLAGS="-O3 -fcommon -D_DEFAULT_SOURCE" --CXXOPTFLAGS="-O3 -std=c++11" --FOPTFLAGS="-O3 -fallow-argument-mismatch"
+      /usr/bin/python ./configure --prefix="$install_path" --libdir="$install_path/lib" PETSC_ARCH=linux_complex --with-cmake=1 --with-cmake-exec=/ucrt64/bin/cmake --with-clean --with-rpath=0 --with-shared-libraries=0 --with-debugging=0 --with-single-library=0 --with-scalar-type=complex --with-precision=double --with-64-bit-indices --download-cmake=no --download-zlib=no --download-openmpi=no --download-bison=no --download-hypre=no --download-metis --download-metis-cmake-arguments="-DSHARED=OFF" --download-slepc --download-mfem=no --download-mumps --download-scalapack --download-scalapack-cmake-arguments="-DLAPACK_LIBRARIES=$install_path/lib/libflapack.a -DBLAS_LIBRARIES=$install_path/lib/libfblas.a" --download-ptscotch --download-fblaslapack --with-fortran-bindings=1 --COPTFLAGS="-O3 -fcommon -D_DEFAULT_SOURCE" --CXXOPTFLAGS="-O3 -std=c++11" --FOPTFLAGS="-O3 -fallow-argument-mismatch"
    else
-      ./configure --prefix="$install_path" --libdir="$install_path/lib" PETSC_ARCH=linux_complex --with-clean --with-shared-libraries="$enable_shared" --with-debugging=0 --with-single-library=0 --with-scalar-type=complex --with-precision=double --with-64-bit-indices --download-cmake=no --download-zlib=no --download-openmpi=no --download-bison=no --download-hypre=no --download-metis="$metis" --download-slepc=yes --download-mfem=no --download-mumps="$mumps" --download-scalapack="$scalapack" --download-ptscotch="$scotch" --download-fblaslapack="$fblaslapack" --with-fortran-bindings=1 --COPTFLAGS="-O3 -std=gnu89 -fcommon -D_DEFAULT_SOURCE" --CXXOPTFLAGS="-O3 -std=c++11" --FOPTFLAGS="-O3 -fallow-argument-mismatch"
+      ./configure --prefix="$install_path" --libdir="$install_path/lib" PETSC_ARCH=linux_complex --with-clean --with-shared-libraries="$enable_shared" --with-debugging=0 --with-single-library=0 --with-scalar-type=complex --with-precision=double --with-64-bit-indices --download-cmake=no --download-zlib=no --download-openmpi=no --download-bison=no --download-hypre=no --download-metis --download-slepc --download-mfem=no --download-mumps --download-scalapack --download-ptscotch --download-fblaslapack --with-fortran-bindings=1 --COPTFLAGS="-O3 -std=gnu89 -fcommon -D_DEFAULT_SOURCE" --CXXOPTFLAGS="-O3 -std=c++11" --FOPTFLAGS="-O3 -fallow-argument-mismatch"
    fi
 
    if [ $? -ne 0 ]; then
