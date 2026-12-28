@@ -53,9 +53,12 @@ patch_elf()
     rpath="$2"
 
     if readelf -h "$file" >/dev/null 2>&1; then
-        #echo "RUNPATH=$rpath"
-        #echo "  $file"
-        patchelf --set-rpath "$rpath" "$file" || exit 1
+        echo "Patching: $file"
+
+        if ! patchelf --set-rpath "$rpath" "$file"; then
+            echo "ERROR: Could not patch: $file" >&2
+            return 1
+        fi
     fi
 }
 
@@ -69,6 +72,7 @@ echo "  $bin_dir"
 find "$bin_dir" -type f -print |
 while IFS= read -r file
 do
+    chmod u+w "$file" || return 1
     patch_elf "$file" '$ORIGIN/../lib'
 done
 
@@ -82,6 +86,7 @@ echo "  $lib_dir"
 find "$lib_dir" -maxdepth 1 -type f -name '*.so*' -print |
 while IFS= read -r file
 do
+    chmod u+w "$file" || return 1
     patch_elf "$file" '$ORIGIN'
 done
 
@@ -99,6 +104,7 @@ if [ -d "$openmpi_dir" ]; then
     find "$openmpi_dir" -type f -name '*.so*' -print |
     while IFS= read -r file
     do
+        chmod u+w "$file" || return 1
         patch_elf "$file" '$ORIGIN/..'
     done
 fi
