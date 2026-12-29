@@ -36,6 +36,8 @@ Run as a macro inside OpenParEMg.
 memory usage logging
 --------------------------------------
 
+Linux only:
+
 To log memory consumtion during a long run, execute the following in a terminal while the macro is running:
 top -b -d 10 | grep --line-buffered "MiB Mem" > top.log
 
