@@ -8,10 +8,10 @@ regression
 --------------------------------------
 
 Linux:
-$ regression.sh >& regression.log
+$ ./regression.sh >& regression.log
 
 Windows:
-$ regression > regression.log 2>&1
+$ .\regression > regression.log 2>&1
 
 --------------------------------------
 stress_test.opm
