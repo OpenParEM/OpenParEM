@@ -1002,7 +1002,7 @@ if [ $print_help -eq 1 ]; then
    echo "  --clean-in-place              remove any prior in-place installation"
    echo "  --remove-helper-scripts       remove the FreeCAD and ParaView helper scripts and the .OpenParEMg configuration file"
    echo "                                forces --without-all and cancels --create-binary-distribution"
-   echo "  --create-binary-distribution  create a tar.gz binary distribution"
+   echo "  --create-binary-distribution  create a tar.gz binary distribution for Linux or an installer for Windows"
    echo "                                forces --without-all and cancels --remove-helper-scripts"
    exit $retval
 fi
@@ -3658,7 +3658,13 @@ if [ "$with_OpenParEM" = "1" ]; then
    fi
 
    if [ "$WINDOWS" = "1" ]; then
-       ./configure --prefix="$install_path" CC=mpicc CXX=mpicxx FC=mpif90 LIBS="-lmsmpifec -lmsmpi -lws2_32 -lgdi32 -luser32 -ladvapi32"
+      windres "$SCRIPT_DIR/../src/OpenParEMg/images/logo2.rc" \
+         -I "$SCRIPT_DIR/../src/OpenParEMg/images" \
+         -O coff -o "$PWD/openparem_icon.o"
+
+      ./configure --prefix="$install_path" CC=mpicc CXX=mpicxx FC=mpif90 \
+         LDFLAGS="$PWD/openparem_icon.o" \
+         LIBS="-lmsmpifec -lmsmpi -lws2_32 -lgdi32 -luser32 -ladvapi32"
    else
       ./configure --prefix="$install_path"
    fi 
@@ -3689,6 +3695,10 @@ if [ "$with_OpenParEM" = "1" ]; then
    if [ $? -ne 0 ]; then
       echo "OpenParEM_ERROR: OpenParEM failed to install"
       exit 1
+   fi
+
+   if [ "$WINDOWS" = "1" ]; then
+      rm -f openparem_icon.o
    fi
 
    make check
@@ -3786,6 +3796,23 @@ if [ "$with_OpenParEMg" = "1" ]; then
       cd ..
 
       echo "DLL bundling complete."
+
+
+      # create a wrapper so that the user does have to type mpiexec -np 1
+
+      echo "Creating wrapper ..."
+
+      mv "$install_path/bin/OpenParEMg.exe" "$install_path/bin/OpenParEMg_bin.exe" || exit 1
+
+      windres "$APP_SOURCE/images/logo2.rc" \
+         -I "$APP_SOURCE/images" \
+         -O coff -o "$APP_BUILD/wrapper_icon.o" || exit 1
+
+      g++ -O2 -std=c++17 -mwindows \
+         "$APP_SOURCE/OpenParEMg_wrapper.cpp" \
+         "$APP_BUILD/wrapper_icon.o" \
+         -lshell32 \
+         -o "$install_path/bin/OpenParEMg.exe" || exit 1
    fi
 
 fi
@@ -3822,66 +3849,97 @@ if [ "$WINDOWS" != "1" ]; then
 fi
 
 if [ "$create_binary_distribution" = "1" ]; then
+
+   VERSION="2.3.0"
+
    echo "#------------------------------------------------------------------------------------"
    echo "# create binary distribution"
    echo "#------------------------------------------------------------------------------------"
    echo ""
 
-   cd ..
 
-   echo "Simulation cleanup ..."
-   project_cleanup regression
-   project_cleanup tutorials
+   if [ "$WINDOWS" = "1" ]; then
 
-   echo "Regression log file cleanup ..."
-   rm -f regression/builder/*.archive
-   rm -f regression/builder/*.current
-   rm -f regression/OpenParEM2D/*.archive
-   rm -f regression/OpenParEM2D/*.current
-   rm -f regression/OpenParEM3D/*.archive
-   rm -f regression/OpenParEM3D/*.current
+      # MS-MPI
 
-   echo "Listing binaries ..."
-   echo "bin/OpenParEMg" > dependencies.txt
-   echo "bin/OpenParEM2D" >> dependencies.txt
-   echo "bin/OpenParEM3D" >> dependencies.txt
-   echo "bin/process2D" >> dependencies.txt
-   echo "bin/process3D" >> dependencies.txt
-   echo "bin/simplify2D" >> dependencies.txt
-   echo "bin/simplify3D" >> dependencies.txt
-   echo "bin/builder" >> dependencies.txt
-   echo "bin/ortecc" >> dependencies.txt
-   echo "bin/orte-clean" >> dependencies.txt
-   echo "bin/orted" >> dependencies.txt
-   echo "bin/orte-info" >> dependencies.txt
-   echo "bin/orterun" >> dependencies.txt
-   echo "bin/orte-server" >> dependencies.txt
-   echo "bin/opal_wrapper" >> dependencies.txt
-   echo "bin/mpirun" >> dependencies.txt
-   echo "LICENSE" >> dependencies.txt
-   echo "README.md" >> dependencies.txt
-   echo "INSTALL" >> dependencies.txt
+      # Ensure curl is installed in MSYS2
+      if ! command -v curl >/dev/null 2>&1; then
+          pacman -S --noconfirm curl
+      fi
 
-   echo "Creating tar file ..."
-   tar -czf build.tar.gz -T dependencies.txt scripts share lib plugins etc var regression tutorials doc/*.pdf
+      # Download the runtime installer
+      if [ ! -f "../external_packages/msmpisetup.exe" ]; then
+         echo "Downloading msmpisetup.exe..."
+         curl -fL "https://microsoft.com" -o "../external_packages/msmpisetup.exe"
+      fi
 
-   if [ -d "OpenParEM-2.2.2" ]; then
-      rm -Rf OpenParEM-2.2.2
+      # license file
+      cd ..
+      if [ ! -f "license_win.txt" ]; then
+         unix2dos -n LICENSE license_win.txt
+      fi
+      cd scripts
+
+      # build
+      makensis -DAPP_VERSION="$VERSION" installer.nsi
+
+   else
+      cd ..
+
+      echo "Simulation cleanup ..."
+      project_cleanup regression
+      project_cleanup tutorials
+
+      echo "Regression log file cleanup ..."
+      rm -f regression/builder/*.archive
+      rm -f regression/builder/*.current
+      rm -f regression/OpenParEM2D/*.archive
+      rm -f regression/OpenParEM2D/*.current
+      rm -f regression/OpenParEM3D/*.archive
+      rm -f regression/OpenParEM3D/*.current
+
+      echo "Listing binaries ..."
+      echo "bin/OpenParEMg" > dependencies.txt
+      echo "bin/OpenParEM2D" >> dependencies.txt
+      echo "bin/OpenParEM3D" >> dependencies.txt
+      echo "bin/process2D" >> dependencies.txt
+      echo "bin/process3D" >> dependencies.txt
+      echo "bin/simplify2D" >> dependencies.txt
+      echo "bin/simplify3D" >> dependencies.txt
+      echo "bin/builder" >> dependencies.txt
+      echo "bin/ortecc" >> dependencies.txt
+      echo "bin/orte-clean" >> dependencies.txt
+      echo "bin/orted" >> dependencies.txt
+      echo "bin/orte-info" >> dependencies.txt
+      echo "bin/orterun" >> dependencies.txt
+      echo "bin/orte-server" >> dependencies.txt
+      echo "bin/opal_wrapper" >> dependencies.txt
+      echo "bin/mpirun" >> dependencies.txt
+      echo "LICENSE" >> dependencies.txt
+      echo "README.md" >> dependencies.txt
+      echo "INSTALL" >> dependencies.txt
+
+      echo "Creating tar file ..."
+      tar -czf build.tar.gz -T dependencies.txt scripts share lib plugins etc var regression tutorials doc/*.pdf
+
+      if [ -d "OpenParEM-$VERSION" ]; then
+         rm -Rf "OpenParEM-$VERSION"
+      fi
+      mkdir "OpenParEM-$VERSION"
+      mv build.tar.gz "OpenParEM-$VERSION"
+      cd "OpenParEM-$VERSION"
+      tar -xf build.tar.gz
+      rm -f build.tar.gz
+      cd ..
+      tar -czf "OpenParEM-$VERSION-bin.tar.gz" "OpenParEM-$VERSION"
+      rm -Rf "OpenParEM-$VERSION"
+
+      rm -f dependencies.txt
+      echo ""
+
+      echo "Done. Created ../OpenParEM-$VERSION-bin.tar.gz"
+      echo ""
    fi
-   mkdir OpenParEM-2.2.2
-   mv build.tar.gz OpenParEM-2.2.2
-   cd OpenParEM-2.2.2
-   tar -xf build.tar.gz
-   rm -f build.tar.gz
-   cd ..
-   tar -czf OpenParEM-2.2.2-bin.tar.gz OpenParEM-2.2.2
-   rm -Rf OpenParEM-2.2.2
-
-   rm -f dependencies.txt
-   echo ""
-
-   echo "Done. Created ../OpenParEM-2.2.2-bin.tar.gz"
-   echo ""
 fi
 
 # finish up with elapsed time
