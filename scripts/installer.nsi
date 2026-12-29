@@ -143,7 +143,7 @@ Section "Tutorials" SecTutorials
   SetShellVarContext current
 
   SetOutPath "$PROFILE\${APP_NAME}\tutorials"
-  File /r "..\tutorials\*.*"
+  File /r /x *.sh "..\tutorials\*.*"
 
   ; User-specific Start Menu shortcut to their workspace
   SetOutPath "$PROFILE\${APP_NAME}"
@@ -158,7 +158,7 @@ Section "Regression Suite" SecRegression
   SetShellVarContext current
 
   SetOutPath "$PROFILE\${APP_NAME}\regression"
-  File /r "..\regression\*.*"
+  File /r /x *.sh "..\regression\*.*"
 
   ; User-specific Start Menu shortcut to their workspace (created if Tutorials wasn't selected)
   SetOutPath "$PROFILE\${APP_NAME}"

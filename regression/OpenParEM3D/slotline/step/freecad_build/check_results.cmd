@@ -1,3 +1,4 @@
+@echo off
 process3D step2.proj step2_test_cases.csv step2_results.csv
 type step2_test_results.csv
 
