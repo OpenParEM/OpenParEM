@@ -7,10 +7,17 @@ plus it has very limited error detection and reporting.
 regression
 --------------------------------------
 
+NOTE: Change the number of cores in the test cases to align with the physical
+      core count on the computer before running the regression suite.  In the
+      example below, the core counts are changed from the default 12 to 8 to 
+      run on a smaller machine.
+
 Linux:
+$ change_core_count.sh . 12 8
 $ ./regression.sh >& regression.log
 
 Windows:
+$ change_core_count . 12 8
 $ .\regression > regression.log 2>&1
 
 --------------------------------------

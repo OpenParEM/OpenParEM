@@ -34,6 +34,10 @@ Note: The regression tests are set up to exercise and to check setop options for
 
 4. To check errors in all projects, from the regression directory:
 
+   NOTE: Edit regression_case_list.txt and change the core counts
+         to align to the physical core count on the computer before
+         running the regression script.
+
    Linux:
    $ regression >& regression.log
 
