@@ -97,7 +97,7 @@ Section "Application Files" SecApp
   ; Scripts
   SetOutPath "$INSTDIR\scripts"
   File "..\scripts\*.cmd"
-  File "..\scripts\*.ps1"
+  File /r "..\scripts\*.ps1"
 
   ; Documents
   SetOutPath "$INSTDIR\docs"

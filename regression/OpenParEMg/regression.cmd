@@ -273,4 +273,4 @@ start "" /wait mpiexec -np 1 OpenParEMg_bin.exe --batch diffPair.proj
 call check_results
 cd ..\..
 
-cd ../start "" /wait mpiexec -np 1 OpenParEMg_bin.exe
+cd ..\OpenParEMg
