@@ -16,22 +16,36 @@ Note: The regression tests are set up to exercise and to check setop options for
 
 2. To set up a project:
 
-   mpirun -np N OpenParEM2D *.proj
-   mv *_prototype_test_cases.csv *_test_cases.csv
-   Edit the file *_test_cases.csv as desired.
-   Set test.create.cases to false
+   Linux:
+   $ mpirun -np N OpenParEM2D *.proj
+   $ mv *_prototype_test_cases.csv *_test_cases.csv
+   $ Edit the file *_test_cases.csv as desired.
+   $ Set test.create.cases to false
+
+   Windows:
 
 3. To check a project for errors:
 
-   process3D.sh project.proj N
+   Linux:
+   $ process3D.sh project.proj N
+
+   Windows:
+   $ process3D_sh project.proj N
 
 4. To check errors in all projects, from the regression directory:
 
-   regression >& regression.log
+   Linux:
+   $ regression >& regression.log
+
+   Windows:
+   $ regression > regression.log 2>&1
 
 5. To check the files for issues, run:
 
-   ./check.sh
+   Linux:
+   $ ./check.sh
+
+   Windows:
 
 6. To add projects to the regression suite, add a line to
 
@@ -39,7 +53,9 @@ Note: The regression tests are set up to exercise and to check setop options for
 
 7. To clean up directories after a regression run, from the regression directory:
 
-   find -type d -exec project_cleanup.sh {} \;
+   Linux:
+   $ find -type d -exec project_cleanup.sh {} \;
 
    WARNING: Will remove 'regression_results.csv' and 'regression.log', so save these first.
 
+   Windows:

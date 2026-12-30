@@ -13,26 +13,39 @@ Note: The regression tests are set up to exercise and to check setop options for
 
    Generally, these should be false to minimize disk usage.
 
-2. To set up a project:
+2. To set up a project
+
+   Linux:
 
    If derived comparisons are desired, then run with test.create.cases set to true.
    Then:
-      mpirun -np OpenParEM2D *.proj
-      mv *_prototype_test_cases.csv *_derived_test_cases.csv
-      Edit the file *_derived_test_cases.csv as desired.
-      Set test.create.cases to false
+      $ mpirun -np OpenParEM2D *.proj
+      $ mv *_prototype_test_cases.csv *_derived_test_cases.csv
+      $ Edit the file *_derived_test_cases.csv as desired.
+      $ Set test.create.cases to false
 
 3. To check a project for errors:
 
-   process2D.sh project.proj N
+   Linux:
+   $ process2D.sh project.proj N
+
+   Windows:
+   $ process2D_sh project.proj N
 
 4. To check errors in all projects, from the regression directory:
 
+   Linux:
    regression >& regression.log
+
+   Windows:
+   regression > regression.log 2>&1
 
 5. To check the files for issues, run:
 
+   Linux:
    ./check.sh
+
+   Windows:
 
 6. To add projects to the regression suite, add a line to
 
@@ -40,8 +53,11 @@ Note: The regression tests are set up to exercise and to check setop options for
 
 7. To clean up directories after a regression run, from the regression directory:
 
+   Linux:
+
    find -type d -exec project_cleanup.sh {} \;
 
    WARNING: Will remove 'regression_results.csv' and 'regression.log', so save these first.
 
+   Windows:
    
