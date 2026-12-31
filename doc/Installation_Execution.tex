@@ -27,9 +27,9 @@
    \vspace*{3cm}
    {\huge\bfseries OpenParEM Installation Manual} \\
    \vskip1cm
-   {\Large Version 2.1} \\
+   {\Large Version 2.3} \\
    \vskip1cm
-   {\Large November 2026} \\
+   {\Large January 2027} \\
    \vskip1cm
    {\Large Brian Young} \\
 
@@ -38,7 +38,7 @@
    \includegraphics[width=0.5\textwidth]{figures/logo-crop}
 
    \vspace*{\fill}
-   Copyright \copyright{} 2026 Brian Young. All Rights Reserved.
+   Copyright \copyright{} 2027 Brian Young. All Rights Reserved.
 \end{titlepage}
 
 %\newpage
@@ -56,7 +56,7 @@ OpenParEMg is not required to run OpenParEM3D.  The necessary files to run OpenP
 
 \section{Validated Operating Systems}
 
-OpenParEM is validated on a number of Linux flavors for the pre-compiled binary and for compiling from source. Validation in this context means that seven rigorous tests have been passed, and these tests are
+OpenParEM is validated both for the pre-compiled binary and for compiling from source. Validation in this context means that seven rigorous tests have been passed, and these tests are
 
 \begin{itemize}[nosep]
    \item OpenParEM2D regression suite
@@ -67,6 +67,8 @@ OpenParEM is validated on a number of Linux flavors for the pre-compiled binary 
    \item builder regression suite.  For the builder tool.
    \item hand-drawn complex geometry
 \end{itemize}
+
+\subsection{Linux}
 
 \noindent The validation results are summarized in Table~\ref{table:validatedLinux}, showing the results for each for the pre-compiled binary and for compiling from source.
 
@@ -107,8 +109,28 @@ Windows WSL2 & Ubuntu 26.04.1 LTS & pass & pass & See Notes 3 and 4.\\
 
 \noindent 4. For Windows WSL2, the window location cannot be set in the .OpenParEMg file.
 
+\subsection{Windows}
+
+\begin{table}[H]
+\small
+\caption{Validated Windows Versions for OpenParEM.}
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Linux & Version & Pre-compiled & Compiled From & Note \\
+      &         & Binary       & Source        &      \\
+\hline
+Windows & 11 & pass & pass & Source for the pre-compiled binary.\\
+\hline
+\end{tabular}
+\end{center}
+\label{table:validatedWindows}
+\end{table}
+
 
 \section{Installing Pre-compiled Binaries}
+
+\subsection{Linux}
 
 Pre-compiled binaries are available for x86 Linux and do not require administrator priviledges to install. See Table~\ref{table:validatedLinux} for Linux flavors for which the pre-compiled binaries have been validated.
 The basic steps for installing binaries are listed below.  See the INSTALL file for more details and installation options.
@@ -140,14 +162,30 @@ $ OpenParEM_test
 
 \noindent The pre-compiled binaries are compiled with OpenMPI.
 
+\subsection{Windows}
+
+Pre-compiled binaries are available for x86 Windows.   See Table~\ref{table:validatedWindows} for Windows versions for which the pre-compiled binaries have been validated.
+
+A converntional Windows installer is provided to automate the installation.
+\begin{itemize}[nosep]
+   \item Download the installation package OpenParEM-version-Setup.exe.
+   \item Double-click the installer and follow the prompts.
+\end{itemize}
+
+\noindent OpenParEM requires Microsoft's MS-MPI to run, and the installer installs their package, if needed.
+
+
 \section{Compiling from Source}
+
+
+\subsection{Linux}
 
 OpenParEM can be compiled for Linux-based operating systems and does not require administrator priviledges if the needed build tools installed such as g++ and make are installed on the system.  See Table~\ref{table:validatedLinux} for Linux flavors for which compiling has been validated.  The OpenParEM\_build script checks for the needed building tools and reports any missing tools.  After installing any missing tools, the build script can be re-run, and if all tools are found, then compilation proceeds.
 Note that when installing libtool, two packages are required to be installed: libtool and libtool-bin.
 
 When compiling, OpenMPI is the default, but MPICH can be used instead with a command-line switch.  Note that OpenParEM development, testing, and validation is done with OpenMPI.  Should issues occur when using MPICH, please contact the developers.
 
-\subsection{Downloaded Packages}
+\subsubsection{Downloaded Packages}
 
 OpenParEM requires many packages, such as OCCT and Qt, to compile.  These are downloaded and checked by the build script OpenParEM\_build.  Once downloaded, they are not re-downloaded on additional compilation runs, but they are re-checked.
 
@@ -165,7 +203,7 @@ When compiling, PETSc\cite{PETSc} downloads and compiles several packages, one o
 \end{verbatim}
 \noindent to restart the build at PETSc and then run to completion if no steps fail.
 
-\subsection{Ubuntu 22}
+\subsubsection{Ubuntu 22}
 \label{sec:Ubuntu22}
 
 The library \texttt{xkeyboard-config} requires Python 3.11, but due to its age, Ubuntu 22 uses Python 3.10.  To compile OpenParEM in Ubuntu 22 requires using Python 3.11 for compiling \texttt{xkeyboard-confg}.  Python 3.11 must be installed on the system, but it must not be installed for general system use to keep from breaking other applications.  The OpenParEM\_build script uses the installed Python 3.11 version in a virtual environment to avoid installing it for general use.
@@ -180,7 +218,7 @@ To install Python 3.11, issue the following commands (requires root priviledge):
 
 During execution, \texttt{OpenParEM\_build} checks for the presence of Python 3.10, and if it finds it, it checks for the availability of python3.11.  If it finds it, processing continues, otherwise an error is printed.  Note that this simple check is not intended to cover any of the many possible corner cases: it is just here to get Ubuntu 22 to compile.
 
-\subsection{Using a Downloaded Package}
+\subsubsection{Using a Downloaded Package}
 
 For installing using a downloaded installation package, the basic steps for installation are listed below.  See the INSTALL file for more details and options.
 \begin{itemize}[nosep]
@@ -210,7 +248,7 @@ $ OpenParEM_test
    \item If the two tests report \texttt{pass}, then the installation is verified.
 \end{itemize}
 
-\subsection{Cloning from GitHub}
+\subsubsection{Cloning from GitHub}
 
 For installing using using a cloned package from GitHub, the basic steps for installation are listed below.  See the INSTALL file for more details and options.
 \begin{itemize}[nosep]
@@ -238,9 +276,97 @@ $ OpenParEM_test
    \item If the two tests report \texttt{pass}, then the installation is verified.
 \end{itemize}
 
+
+\subsection{Windows}
+
+OpenParEM is developed under Linux then compiled for Windows using the MSYS2{\cite:msys2} building platform.  MSYS2 is a continuous-release system currently on gcc 16.2.2; however, OCCT 7.9 does not compile propely under 16.2.2.  It is expected that gcc 16.2.3 will resolve the issue in mid-2027.  Until then, a work-around is to compiled OCCT in gcc 15.
+
+1. Install MSYS2
+
+Download the installer from https://www.msys2.org and install to C:\msys64-gcc15
+
+2. install packages
+
+pacman -S git
+pacman -S texinfo
+pacman -S flex
+pacman -S python
+pacman -S bison
+pacman -S make autoconf libtool automake
+
+3. Install gcc 15 to a custom directory.
+
+pacman -S --needed \
+  git make autoconf automake libtool \
+  mingw-w64-ucrt-x86_64-binutils \
+  mingw-w64-ucrt-x86_64-crt-git \
+  mingw-w64-ucrt-x86_64-headers-git \
+  mingw-w64-ucrt-x86_64-winpthreads-git \
+  mingw-w64-ucrt-x86_64-cmake \
+  mingw-w64-ucrt-x86_64-meson \
+  mingw-w64-ucrt-x86_64-pkgconf \
+  mingw-w64-ucrt-x86_64-freetype \
+  mingw-w64-ucrt-x86_64-msmpi
+
+Once gcc 16.2.3 and higher is in MSYS2, then skip to the next section.
+
+Run the following commands in the terminal.
+
+mkdir -p /opt/gcc15 /tmp/gcc15-pkgs && cd /tmp/gcc15-pkgs
+
+BASE_URL="https://repo.msys2.org/mingw/ucrt64"
+PKGS=(
+  "mingw-w64-ucrt-x86_64-gcc-15.2.0-14-any.pkg.tar.zst"
+  "mingw-w64-ucrt-x86_64-gcc-fortran-15.2.0-14-any.pkg.tar.zst"
+  "mingw-w64-ucrt-x86_64-gcc-libs-15.2.0-14-any.pkg.tar.zst"
+  "mingw-w64-ucrt-x86_64-gcc-libgfortran-15.2.0-14-any.pkg.tar.zst"
+)
+
+for pkg in "${PKGS[@]}"; do
+  curl -fLO "${BASE_URL}/${pkg}"
+  tar -I zstd -xf "${pkg}" -C /opt/gcc15 --strip-components=1
+done
+
+
+cp -rn /ucrt64/include/* /opt/gcc15/include/
+cp -rn /ucrt64/lib/*.o /opt/gcc15/lib/
+
+rm -rf /tmp/gcc15-pkgs
+
+4. install Windows MS-MPI with the Windows installer
+
+https://www.microsoft.com/en-us/download/details.aspx?id=105289
+
+5. Clone OpenParEM
+
+git clone https://github.com/OpenParEM/OpenParEM
+
+6. Compile
+
+$ cd OpenParEM/scripts
+$ .\OpenParEM_build --jobs=N
+
+Set N to the number of logical cores or fewer.  Set it lower (perhaps half) if there is excessive fan noise.
+
+7. Create the installer
+
+$ .\OpenParEM_build --create-binary-distribution
+
+8. Run the installer
+
+Double-click on the created installer in the file system and follow the prompts.
+
+
 \section{Uninstalling}
 
+\subsection{Linux}
+
 See the INSTALL file for uninstallation instructions.
+
+\subsection{Windows}
+
+OpenParEM can be uninstalled from the "Apps > Installed apps" area.
+
 
 \section{OpenParEMg}
 
@@ -405,6 +531,8 @@ The program tline3 is a custom solver for the cascade of three transmission line
 
 \section{Execution}
 
+\subsection{Linux}
+
 OpenParEMg is simply started at the command line as
 \begin{verbatim}
    $ OpenParEMg
@@ -429,11 +557,32 @@ when running in serial on a single core.  Running on a single core is sometimes 
 
 When parallel processing, the \verb+-np+ option specifies the number of cores to use for the simulation, given by \verb+N+.  The \verb+-q+ option suppresses messages from the MPI infrastructure, which are rarely needed.  The \verb+--oversubscribe+ is required when using OpenMPI and when \verb+N+ is more than half the number of available cores.
 
+\subsection{Windows}
+
+OpenParEMg can be started by mouse clicks or at a command line.
+For mouse clicks, behavior follows convention by double-clicking its icon or by double-clicking a project file if that option was selected in the installer or an association is manually set.
+
+Applications are started at the command line as
+\begin{verbatim}
+   $ OpenParEMg [my_project.proj]
+   $ mpiexec_OpenParEM2D -np N my_project.proj
+   $ mpiexec_OpenParEM3D -np N my_project.proj
+\end{verbatim}
+
+The unusual names for OpenParEM2D and OpenParEM3D deserve some explanation.  Testing shows that starting the applications conventionally, such as with
+\begin{verbatim}
+   $ mpiexec -np N OpenParEM3D my_project.proj
+\end{verbatim}
+\noindent results in MPI ranks being placed in both logical cores of a single physical core, overloading the physical core and causing a very large run time hit of about 50-100%.  This behavior is normally addressed with affinity flags to mpiexec, but OpenParEMg and OpenParEM3D use MPI_Comm_spawn, and the affinity flags do not transfer to the spawned jobs.  The issue is resolved by probing hardware and setting affinity flags manually at the start of execution, using compiled code for OpenParEMg and PowerShell wrappers for OpenParEM2D and OpenParEM3D.  OpenParEMg is always run with one MPI slot, so no special command line is required.  For OpenParEM2D and OpenParEM3D, the number of slots needs to be specified, so the wrapper prepends mpiexec_ to act as a reminder that mpiexec is being run in the wrapper, with the -np N option being passed to it.
+
+
 \section{Specifying Core Counts}
 
-OpenParEM3D and OpenParEM2D can be run using parallel processing to reduce run times, and the user control for this is the number of cores specified for the simulation.  The number of cores is set in OpenParEMg in the \texttt{Simulation Setup/Options ...} window, and when running at the command line, by the \verb+-np+ command line option to \texttt{mpirun}. 
+OpenParEM3D and OpenParEM2D can be run using parallel processing to reduce run times, and the user control for this is the number of cores specified for the simulation.  The number of cores is set in OpenParEMg in the \texttt{Simulation Setup/Options ...} window, and when running at the command line, by the \verb+-np+ command line option to \texttt{mpirun}. The term \textit{slot} is used interchangeably with \textit{core} in OpenParEM documentation.
 
-The number of cores to specify requires some consideration.  For simulations on a single computer, \verb+N+ should always be set to equal to or less than the number of physical cores.  For high-performance computing, there is not sufficient left-over capacity for threads to be utilized.  Depending on the computer, setting \verb+N+ to the number of physical cores can (and probably will) run slower than if \verb+N+ is set to a lower number.  The reason is that the available bandwidth on the CPU itself and to/from memory becomes saturated, so adding more cores causes MPI messages to be delayed due to limited bandwidth, slowing overall performance.  Experimenting with the value of \verb+N+ can identify the value that produces the fastest run times for a given computer.  Different computers have different optimal values of \verb+N+.  See Sec.~\ref{sec:computer} for additional discussion.
+There are two architectural considerations when considering core counts.  The first is logical cores, where one physical core hosts two threads.  For Intel processors, this is called Hyper-Threading.  For high-performance computing, running two MPI ranks on two logical cores on one physical core costs approximately 50-100% performance, so only physical core counts should be considered.  The second consideration is performance cores (P-cores) and efficiency cores (E-cores).  For high-performance computing, only P-cores should be considered.
+
+For simulations on a single computer, \verb+N+ should always be set to equal to or less than the number of physical P-cores.  Depending on the computer, setting \verb+N+ to the number of physical P-cores can (and probably will) run slower than if \verb+N+ is set to a lower number.  The reason is that the available bandwidth on the CPU itself and to/from memory becomes saturated, so adding more cores causes MPI messages to be delayed due to limited bandwidth, slowing overall performance.  Experimenting with the value of \verb+N+ can identify the value that produces the fastest run times for a given computer.  Different computers have different optimal values of \verb+N+.  See Sec.~\ref{sec:computer} for additional discussion.
 
 When running OpenParEM2D with \verb+N+ cores, \verb+N+ copies of OpenParEM2D are run in parallel with one instance per core.  When running OpenParEM3D with \verb+N+ cores, \verb+N+ copies of OpenParEM3D are run with one instance per core, \textit{plus} \verb+N+ copies of OpenParEM2D are run with one instance per core while ports are being solved.  For some times during the simulation, 2*\verb+N+ cores are being utilized.  If running MPI with OpenMPI and if 2\verb+N+~\textgreater~the number of physical cores, then OpenMPI issues an error and exits.  Specifying \verb+--oversubscribe+ allows processing to continue without errors.  OpenParEM3D sleeps while OpenParEM2D runs, so the actual load on the computer is only slightly more than \verb+N+.
 
@@ -444,11 +593,11 @@ Ultimately, bandwidth saturation limits the performance gains available from inc
 
 For an existing computer, the primary upgrade to improving MPI parallel performance is to fully populate all memory channels with memory sticks.  The memory controller will take advantage of the additional memory channels, improving memory bandwidth and reducing run times.  This works even if the additional memory capacity is not actually needed.  For example, if a computer has two memory channels but only one memory stick, then 1/2 of the memory bandwidth is not being utilized, and adding a second memory stick on the other memory channel can gain significant performance benefits.
 
-If specifying a computer for high-performance computing with MPI, target computers with the largest number of memory channels.  For desktops, the number may max out at 4, while for workstations, the number of channels tend to max out at 8.  A dual-processor workstation will double the number of memory channels since each processor has its own set, and MPI is smart enough to split the processing across the processors to utilize the extra memory channels. As of this writing, a high-end desktop PC will have a single processor with 4 memory channels, while a high-end workstation will have two processors with 16 memory channels.  For parallel processing with MPI, such a workstation handily beats the high-end PC.
+If specifying a computer for high-performance computing with MPI, target computers with the largest number of memory channels.  For desktops, the number may max out at 4, while for workstations, the number of channels can be 8 or more.  A dual-processor workstation will double the number of memory channels since each processor has its own set, and MPI is smart enough to split the processing across the processors to utilize the extra memory channels.  Consider CPUs only by the number of physical P-cores.
 
 Maximum clock rate does play a role, and higher clock speeds do lead to faster run times for a given memory bandwidth.  High-end desktop PCs tend to have higher clock frequencies than workstations, and for simulations using low numbers of cores, the high-end PC may produce faster run times than a high-end workstation.  However, the PC saturates its bandwidth more quickly with increasing core count than the workstation due to memory bandwidth saturation, and at some number of cores, the workstation begins to produce faster run times, then it can continue driving run times down with increasing core counts until its memory bandwidth saturates.  For a workstation, more memory channels trumps higher clock rates.
 
-To recap, populate all memory channels with memory sticks to maximize bandwidth. If specifying a computer, prioritize memory channel counts over clock rates.  If budget allows, go for maximum memory channels \textit{and} maximum clock rate.
+To recap, populate all memory channels with memory sticks to maximize bandwidth. If specifying a computer, prioritize memory channel counts over clock rates and consider only the physical P-core count.  If budget allows, go for maximum memory channels \textit{and} maximum clock rate.
 
 \begin{thebibliography}{unsrt}
 
@@ -465,6 +614,8 @@ To recap, populate all memory channels with memory sticks to maximize bandwidth.
 \bibitem{paraview} \verb+https://www.paraview.org+
 
 \bibitem{github} \verb+https://github.com+
+
+\bibitem{msys2} \verb+https://www.msys2.org+
 
 \end{thebibliography}
 
