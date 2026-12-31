@@ -98,7 +98,7 @@ foreach ($rawLine in Get-Content -Path $testCaseFile) {
 
     # process
     if ($simulator -eq "OpenParEM2D") {
-        $null | & process2D_sh.exe $projectName $numProc
+        $null | & process2D_sh.cmd $projectName $numProc
         $resultFile = "${rootName}_test_test_results.csv"
         if (Test-Path -Path $resultFile -PathType Leaf) {
             Get-Content -Path $resultFile | Add-Content -Path $resultsFullPath
@@ -108,7 +108,7 @@ foreach ($rawLine in Get-Content -Path $testCaseFile) {
     }
 
     if ($simulator -eq "OpenParEM3D") {
-        $null | & process3D_sh.exe $projectName $numProc
+        $null | & process3D_sh.cmd $projectName $numProc
         $resultFile = "${rootName}_test_results.csv"
         if (Test-Path -Path $resultFile -PathType Leaf) {
             Get-Content -Path $resultFile | Add-Content -Path $resultsFullPath
