@@ -16,9 +16,10 @@ using System.Runtime.InteropServices;
 
 namespace OpenParEM {
     public class CpuTopology {
-B        [DllImport("kernel32.dll", SetLastError = true)]
+        [DllImport("kernel32.dll", SetLastError = true)]
         static extern bool GetLogicalProcessorInformationEx(int RelationshipType, IntPtr Buffer, ref uint ReturnedLength);
-c class CoreInfo {
+
+        public class CoreInfo {
             public ushort Group;
             public int BitIndex;
             public byte EfficiencyClass;
@@ -76,10 +77,7 @@ if ($args.Count -eq 0) {
 
 $projectFile = $args[0]
 
-
-
-B
-f the provided file exists
+# see if the provided file exists
 if (Test-Path -Path $projectFile -PathType Leaf) {
     Write-Host "Processing project file `"$projectFile`"."
 } else {
@@ -93,7 +91,9 @@ $projectName = [System.IO.Path]::GetFileNameWithoutExtension($projectFile)
 if ($args.Count -eq 1) {
     Write-Host "ERROR: The number of processors to use must be provided." -ForegroundColor Red
     exit 1
- for too many arguments
+}
+
+# check for too many arguments
 if ($args.Count -gt 2) {
     Write-Host "ERROR: process2D.ps1 has too many arguments." -ForegroundColor Red
     exit 1
@@ -109,6 +109,7 @@ if (-not [int]::TryParse($args[1], [ref]$numProc) -or $numProc -le 0) {
 # see if there are field points called out (exact word match)
 $matches = Select-String -Path $projectFile -Pattern "\bfield\.point\b"
 $hasFields = ($matches.Count -gt 0)
+
 # --------------------------------------------------------------------------
 # compute CPU affinity mask (physical cores only, P-cores first)
 # --------------------------------------------------------------------------
