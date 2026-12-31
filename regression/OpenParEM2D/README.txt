@@ -35,15 +35,15 @@ Note: The regression tests are set up to exercise and to check setop options for
 4. To check errors in all projects, from the regression directory:
 
    Linux:
-   regression >& regression.log
+   $ regression >& regression.log
 
    Windows:
-   regression > regression.log 2>&1
+   $ regression > regression.log 2>&1
 
 5. To check the files for issues, run:
 
    Linux:
-   ./check.sh
+   $ ./check.sh
 
    Windows:
 
@@ -55,7 +55,7 @@ Note: The regression tests are set up to exercise and to check setop options for
 
    Linux:
 
-   find -type d -exec project_cleanup.sh {} \;
+   $ find -type d -exec project_cleanup.sh {} \;
 
    WARNING: Will remove 'regression_results.csv' and 'regression.log', so save these first.
 
