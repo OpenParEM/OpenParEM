@@ -134,7 +134,7 @@ if ($groupsUsed.Count -eq 1) {
         $mask = $mask -bor ([uint64]1 -shl $core.BitIndex)
     }
     $hexMask = "{0:X}" -f $mask
-    Write-Host ("OpenParEM3D: Pinning {0} rank(s) to {1} physical core(s) [Group {2}, Mask: 0x{3}]" -f $numProc, $selectedCores.Count, $groupsUsed[0], $hexMask)
+    Write-Host ("OpenParEM2D: Pinning {0} rank(s) to {1} physical core(s) [Group {2}, Mask: 0x{3}]" -f $numProc, $selectedCores.Count, $groupsUsed[0], $hexMask)
     cmd.exe /c "start /wait /b /affinity $hexMask mpiexec -n $numProc $targetExe $quotedPassArgs"
 } else {
     Write-Host ("OpenParEM3D: Running {0} rank(s) across {1} Processor Groups (>64 logical threads detected)." -f $numProc, $groupsUsed.Count)
