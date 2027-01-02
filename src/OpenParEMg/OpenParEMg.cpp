@@ -1,7 +1,7 @@
 ////////////////////////////////////////////////////////////////////////////////
 //                                                                            //
 //    OpenParEMg - A GUI for OpenParEM3D                                      //
-//    Copyright (C) 2026 Brian Young                                          //
+//    Copyright (C) 2027 Brian Young                                          //
 //                                                                            //
 //    This program is free software: you can redistribute it and/or modify    //
 //    it under the terms of the GNU General Public License as published by    //
@@ -30,11 +30,6 @@
 #include <X11/Xlib.h>
 #include <X11/Xutil.h>
 #include "commandLine.hpp"
-
-//xxx
-#include <QTimer>
-#include "CustomOpenGLWidget.h"
-
 
 int version_major=2;
 int version_minor=3;
