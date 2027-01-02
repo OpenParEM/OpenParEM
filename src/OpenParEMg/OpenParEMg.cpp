@@ -31,6 +31,11 @@
 #include <X11/Xutil.h>
 #include "commandLine.hpp"
 
+//xxx
+#include <QTimer>
+#include "CustomOpenGLWidget.h"
+
+
 int version_major=2;
 int version_minor=3;
 int version_patch=0;
@@ -145,10 +150,14 @@ int main(int argc, char *argv[])
        }
     }
 
-    w.show();
+//xxx
+//    w.show();
 
     // finish initialization
     w.initialize();
+//xxx
+w.show();
+
 
     // set for batch processing where the input file is run and then exits
     if (commandLine.batch()) w.set_batch();

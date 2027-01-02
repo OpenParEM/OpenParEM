@@ -356,7 +356,8 @@ class OpenParEMg : public QMainWindow
     friend class Macro;
 
 protected:
-    void showEvent(QShowEvent *event) override;
+//xxx
+//    void showEvent(QShowEvent *event) override;
 
 public:
     OpenParEMg (QWidget *parent = nullptr);
@@ -524,7 +525,8 @@ public:
 
 private slots:
 
-    void applyStartupGeometry();
+//xxx
+//    void applyStartupGeometry();
 
     void onMenuAboutToShow ();
 

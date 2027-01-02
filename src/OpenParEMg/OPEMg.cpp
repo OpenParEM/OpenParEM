@@ -319,6 +319,13 @@ OpenParEMg::OpenParEMg (QWidget *parent)
     ui->antennaText->setFont(monoFont);
     ui->antennaText->document()->setDefaultFont(monoFont);
 
+//xxx
+    setGeometry(configuration.getMainWindowOriginX(),
+                configuration.getMainWindowOriginY(),
+                configuration.getMainWindowWidth(),
+                configuration.getMainWindowHeight());
+
+
     // for command line project/macro file loading on startup
     has_project_file=false;
     has_macro_file=false;
@@ -638,7 +645,8 @@ void OpenParEMg::initialize ()
     // show the drawing window as the very last step to get OCCT going
     // The sleep allows background processes to finish so the showing the drawing window does
     // show a flash display of a black window.
-    usleep(10000);
+//xxx
+//    usleep(10000);
     ui->drawingWindow->show();
 
     PetscInitializeNoArguments();
@@ -664,6 +672,8 @@ OpenParEMg::~OpenParEMg ()
     delete ui;
 }
 
+//xxx
+/*
 void OpenParEMg::showEvent(QShowEvent *event) 
 {
     QMainWindow::showEvent(event);
@@ -690,6 +700,7 @@ void OpenParEMg::applyStartupGeometry()
         this->centralWidget()->update();    
     }
 }
+*/
 
 void OpenParEMg::updateViewer ()
 {
