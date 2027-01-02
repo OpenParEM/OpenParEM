@@ -13,65 +13,15 @@ set(CMAKE_C_STANDARD 11)
 add_compile_options (-DHAS_GUI -DHAS_MPI)
 
 
-
-
 if(MINGW)
-    file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/win32_compat.h" [=[
-#ifndef WIN32_COMPAT_H
-#define WIN32_COMPAT_H
-
-#include <sys/types.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <errno.h>
-
-#ifndef CMPLX
-#define CMPLX(x, y) __builtin_complex((double)(x), (double)(y))
-#define CMPLXF(x, y) __builtin_complex((float)(x), (float)(y))
-#define CMPLXL(x, y) __builtin_complex((long double)(x), (long double)(y))
-#endif
-
-static inline ssize_t getline(char **lineptr, size_t *n, FILE *stream) {
-    if (!lineptr || !n || !stream) { errno = EINVAL; return -1; }
-    size_t pos = 0;
-    int c = fgetc(stream);
-    if (c == EOF) return -1;
-    if (!*lineptr) {
-        *n = 128;
-        *lineptr = (char *)malloc(*n);
-        if (!*lineptr) return -1;
-    }
-    while (c != EOF) {
-        if (pos + 1 >= *n) {
-            size_t new_size = *n * 2;
-            char *new_ptr = (char *)realloc(*lineptr, new_size);
-            if (!new_ptr) return -1;
-            *lineptr = new_ptr;
-            *n = new_size;
-        }
-        (*lineptr)[pos++] = (char)c;
-        if (c == '\n') break;
-        c = fgetc(stream);
-    }
-    (*lineptr)[pos] = '\0';
-    return (ssize_t)pos;
-}
-
-#endif
-]=])
     add_compile_definitions(
         _USE_MATH_DEFINES
         ffs=__builtin_ffs
         ffsl=__builtin_ffsl
         ffsll=__builtin_ffsll
     )
-    include_directories("${CMAKE_CURRENT_BINARY_DIR}")
-    add_compile_options(-include "${CMAKE_CURRENT_BINARY_DIR}/win32_compat.h")
+    add_compile_options(-include "${CMAKE_CURRENT_SOURCE_DIR}/../OpenParEMCommon/win32_compat.h")
 endif()
-
-
-
-
 
 
 find_package(Qt6 6.11 REQUIRED COMPONENTS Core Widgets Svg Concurrent)

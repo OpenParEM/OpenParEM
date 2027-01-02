@@ -31,6 +31,9 @@
 #include <X11/Xutil.h>
 #include "commandLine.hpp"
 
+//yyy
+#include <QTimer>
+
 int version_major=2;
 int version_minor=3;
 int version_patch=0;
@@ -98,6 +101,8 @@ int main(int argc, char *argv[])
     QIcon::setThemeSearchPaths(QStringList() << ":/icons");
     QIcon::setThemeName("Humanity");
 
+//yyy
+/*
 #ifdef Q_OS_LINUX
     // X11: change the window background from black to white
     WId id=w.winId();
@@ -111,6 +116,7 @@ int main(int argc, char *argv[])
     w.setPalette(pal);
     w.setAutoFillBackground(true);
 #endif
+*/
 
     // valid input file
     if (commandLine.is_OpenParEM3D_project()) {
@@ -159,6 +165,20 @@ w.show();
 
     // execute if command line files are provided
     if (w.execute()) return 1;
+
+//yyy
+#ifdef Q_OS_LINUX
+    // WORKAROUND: intermittent black border at startup on Ubuntu 22.
+    // Widen the window by 1 pixel and restore it. Remove when Ubuntu 22 is dropped.
+    const QSize startSize = w.size();
+    for (int delay : {100, 500}) {
+        QTimer::singleShot(delay, &w, [&w, startSize] {
+            if (w.isMaximized() || w.isFullScreen()) return;
+            w.resize(startSize.width() + 1, startSize.height());
+            QTimer::singleShot(50, &w, [&w, startSize] { w.resize(startSize); });
+        });
+    }
+#endif
 
     return a.exec();
 }
