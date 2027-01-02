@@ -642,11 +642,11 @@ void OpenParEMg::initialize ()
 
     close_event=nullptr;
 
+    // old: flash has been fixed elsewhere
     // show the drawing window as the very last step to get OCCT going
     // The sleep allows background processes to finish so the showing the drawing window does
     // show a flash display of a black window.
-//xxx
-//    usleep(10000);
+    // usleep(10000);
     ui->drawingWindow->show();
 
     PetscInitializeNoArguments();
